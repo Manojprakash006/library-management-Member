@@ -170,11 +170,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white p-4 sm:p-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {cards.map((item, index) => (
           <div
             key={index}
-            className={`${item.bg} text-white rounded-xl p-3  mx-auto sm:mx-0  flex flex-col w-60 h-35 justify-between`}
+            className={`${item.bg} text-white rounded-xl p-4
+             w-full min-h-35
+              flex flex-col justify-between`}
           >
             <div className="flex justify-between items-start">
               <img
@@ -183,10 +185,12 @@ export default function App() {
                 alt=""
                 aria-hidden="true"
               />
+
               <span className="text-2xl font-bold leading-tight">
                 {item.value}
               </span>
             </div>
+
             <div className="mt-2">
               <p
                 className="text-sm font-medium leading-tight"
@@ -194,6 +198,7 @@ export default function App() {
               >
                 {item.title}
               </p>
+
               <p
                 className="text-xs opacity-90 leading-tight mt-0.5"
                 style={{ ...FONTS.cardsub_heading }}
@@ -205,52 +210,57 @@ export default function App() {
         ))}
       </div>
 
-      {/* Header */}
-      <div className="mb-6 flex items-center gap-3 flex-wrap mt-5">
-        <img src={search} alt="icon" className="w-6 h-6" />
-        <h1
-          className="text-xl font-semibold "
-          style={{
-            ...FONTS.page_heading,
-            color: COLORS.black1,
-          }}
-        >
-          Browse Books
-        </h1>
-      </div>
-
-      {/* Search + Filter - ONLY CHANGE: removed mx-auto and added ml-0 */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6 w-full max-w-7xl ml-0">
-        <div className="relative grow">
-          <input
-            type="text"
-            placeholder="Search by title, author or ISBN..."
-            className="w-full rounded-lg shadow-[0_0_4px_0_rgba(0,0,0,0.25)] pl-10 pr-4 py-2 outline-none focus:ring-2 focus:ring-purple-500"
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
-          />
-          <img
-            src={isBlueSearch ? search : whitesearch}
-            alt="search"
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 cursor-pointer"
-            onClick={() => setIsBlueSearch(!isBlueSearch)}
-          />
+      <div
+        
+        className="rounded-lg px-4 py-4 flex flex-col gap-3 mb-6 mt-5 w-full sm:w-auto"
+        style={{
+          background: BACKGROUND.bg_lightblue,
+        }}
+       >
+        <div className="flex items-center gap-3">
+          <img src={search} alt="icon" className="w-6 h-6" />
+          <h1
+            className="text-xl font-semibold"
+            style={{
+              ...FONTS.page_heading,
+              color: COLORS.black1,
+            }}
+          >
+            Browse Books
+          </h1>
         </div>
 
-        <button
-          className="flex items-center justify-center gap-2 rounded-lg  px-4 py-2 w-full sm:w-auto"
-          style={{
-            ...FONTS.Filter,
-            color: COLORS.white,
-            background: BACKGROUND.bg_purple,
-          }}
-        >
-          <img src={filter} alt="filter" className="w-5 h-5" />
-          Filters
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3 w-full max-w-7xl ml-0">
+          <div className="relative grow">
+            <input
+              type="text"
+              placeholder="Search by title, author or ISBN..."
+              className="w-full bg-white rounded-lg shadow-[0_0_4px_0_rgba(0,0,0,0.25)] pl-10 pr-4 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+            />
+            <img
+              src={isBlueSearch ? search : whitesearch}
+              alt="search"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 cursor-pointer"
+              onClick={() => setIsBlueSearch(!isBlueSearch)}
+            />
+          </div>
+
+          <button
+            className="flex items-center justify-center gap-2 rounded-lg  px-4 py-2 w-full sm:w-auto"
+            style={{
+              ...FONTS.Filter,
+              color: COLORS.white,
+              background: BACKGROUND.bg_purple,
+            }}
+          >
+            <img src={filter} alt="filter" className="w-5 h-5" />
+            Filters
+          </button>
+        </div>
       </div>
 
-      {/* Books */}
       <div
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         style={{
@@ -273,7 +283,6 @@ export default function App() {
                   {book.title}
                 </h2>
                 <p
-                  className="text-sm text-gray-500"
                   style={{
                     ...FONTS.section_column2,
                     color: COLORS.sub_head,
@@ -285,7 +294,6 @@ export default function App() {
               <img src={heart} alt="heart" className="w-6 h-6" />
             </div>
 
-            {/* Rating */}
             <div className="flex items-center mt-2">
               {[...Array(5)].map((_, i) => (
                 <img key={i} src={star} className="w-4 h-4" />
@@ -300,10 +308,9 @@ export default function App() {
               </span>
             </div>
 
-            {/* Tags */}
             <div className="mt-3 flex gap-2 flex-wrap">
               <span
-                className="rounded-lg bg-purple-100 px-3 py-1 text-xs text-purple-700"
+                className="rounded-lg  px-3 py-1 text-xs "
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.sf_purple,
@@ -313,7 +320,7 @@ export default function App() {
                 {book.category}
               </span>
               <span
-                className="rounded-lg bg-[#DCE3FF] px-3 py-1 text-xs text-gray-600"
+                className="rounded-lg bg-[#DCE3FF] px-3 py-1 "
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.sf_blue,
@@ -324,7 +331,6 @@ export default function App() {
               </span>
             </div>
 
-            {/* Bottom Row */}
             <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <p className="text-sm">
                 <span
@@ -363,7 +369,7 @@ export default function App() {
                 </button>
 
                 <button
-                  className="w-full sm:w-auto bg-purple-600 text-white rounded-lg px-3 py-2 text-xs"
+                  className="w-full sm:w-auto  text-white rounded-lg px-3 py-2 text-xs"
                   style={{
                     ...FONTS.Request,
 
@@ -382,7 +388,7 @@ export default function App() {
         ))}
       </div>
 
-      {/* Stats */}
+      {/* stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div
@@ -414,7 +420,6 @@ export default function App() {
         ))}
       </div>
 
-      {/* Details Popup */}
       {showDetailsPopup && selectedBook && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div
@@ -423,7 +428,6 @@ export default function App() {
               background: BACKGROUND.bg_white,
             }}
           >
-            {/* Header */}
             <div
               className="flex items-center justify-between  px-5 py-3"
               style={{
@@ -451,13 +455,12 @@ export default function App() {
               </div>
               <button
                 onClick={() => setShowDetailsPopup(false)}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-gray-500 "
               >
                 <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Content */}
             <div className="px-5 py-4 text-sm">
               <h3
                 className="text-lg font-semibold"
@@ -476,7 +479,6 @@ export default function App() {
                 by {selectedBook.author.replace("by ", "")}
               </p>
 
-              {/* Rating + availability */}
               <div className="flex items-center gap-4 mb-3">
                 <div className="flex items-center gap-1">
                   <img src={star} alt="star" className="h-4 w-4" />
@@ -498,7 +500,6 @@ export default function App() {
                 </p>
               </div>
 
-              {/* Description */}
               <div
                 className="rounded-lg border border-[#99A1AF1A]
      p-3 mb-5"
@@ -512,7 +513,6 @@ export default function App() {
                 timeless principles.
               </div>
 
-              {/* Info grid */}
               <div className="grid grid-cols-2 gap-y-7 gap-x-6 text-sm  ">
                 <div>
                   <p
@@ -589,7 +589,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Footer buttons */}
             <div className="flex gap-3 px-5 pb-5">
               <button
                 onClick={() => setShowDetailsPopup(false)}
@@ -606,7 +605,7 @@ export default function App() {
                   setShowDetailsPopup(false);
                   setShowRequestPopup(true);
                 }}
-                className="w-1/2 rounded-lg                     hover:bg-purple-700"
+                className="w-1/2 rounded-lg"
                 style={{
                   ...FONTS.Request,
                   background: BACKGROUND.bg_purple,
@@ -620,7 +619,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Request Popup */}
       {showRequestPopup && selectedBook && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div
@@ -631,7 +629,6 @@ export default function App() {
               background: BACKGROUND.bg_white,
             }}
           >
-            {/* Header */}
             <div
               className="flex items-center justify-between  px-5 py-3 "
               style={{
@@ -665,8 +662,13 @@ export default function App() {
               </button>
             </div>
 
-            {/* Info box */}
-            <div className="m-4 flex gap-3 rounded-lg border border-blue-300 bg-blue-50 p-3 text-sm text-blue-700">
+            <div
+              className="m-4 flex gap-3 rounded-lg   shadow-[inset_0px_0px_4px_0px_#72B0FE66]
+  p-3 text-sm "
+              style={{
+                background: BACKGROUND.bg_lightblue3,
+              }}
+            >
               <div className="mt-1">
                 <img src={alerticon1} alt="info" className="h-5 w-5" />
               </div>
@@ -692,7 +694,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Details */}
             <div className="px-4 text-sm space-y-2">
               <div
                 className="flex justify-between gap-x-4 border-b border-[#ACACB280]
@@ -788,7 +789,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Request Type */}
             <div className="px-5 py-4">
               <label
                 className="block  mb-1 "
@@ -836,11 +836,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Success Popup */}
       {showSuccessPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="w-[95%] max-w-md rounded-xl bg-white shadow-lg overflow-hidden">
-            {/* Header */}
             <div
               className="flex items-center justify-between  px-4 py-3"
               style={{
@@ -875,7 +873,6 @@ export default function App() {
               </button>
             </div>
 
-            {/* Message */}
             <div className="px-4 py-5">
               <div
                 className="rounded-lg border border-[#00C950]   box-shadow: 0px 0px 4px 0px #00C950 inset;
@@ -892,7 +889,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Button */}
             <div className="px-4 pb-4">
               <button
                 onClick={() => setShowSuccessPopup(false)}

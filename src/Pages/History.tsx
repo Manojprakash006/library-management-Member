@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import historygreen from "../assets/historygreen.png";
 import star from "../assets/star.png";
+import star1 from "../assets/star1.png";
 import review from "../assets/review.png";
 import tick from "../assets/tick.png";
 import review1 from "../assets/review1.png";
@@ -104,11 +105,13 @@ export default function ReadingHistory() {
   return (
     <div className="min-h-screen bg-white">
       <div className="w-full  mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {cards.map((item, index) => (
             <div
               key={index}
-              className={`${item.bg} text-white rounded-xl p-3  mx-auto sm:mx-0  flex flex-col w-60 h-35 justify-between`}
+              className={`${item.bg} text-white rounded-xl p-4
+                    w-full min-h-35
+                     flex flex-col justify-between`}
             >
               <div className="flex justify-between items-start">
                 <img
@@ -117,10 +120,12 @@ export default function ReadingHistory() {
                   alt=""
                   aria-hidden="true"
                 />
+
                 <span className="text-2xl font-bold leading-tight">
                   {item.value}
                 </span>
               </div>
+
               <div className="mt-2">
                 <p
                   className="text-sm font-medium leading-tight"
@@ -128,6 +133,7 @@ export default function ReadingHistory() {
                 >
                   {item.title}
                 </p>
+
                 <p
                   className="text-xs opacity-90 leading-tight mt-0.5"
                   style={{ ...FONTS.cardsub_heading }}
@@ -155,7 +161,7 @@ export default function ReadingHistory() {
             Reading History (3 books)
           </h2>
         </div>
-        {/* Book Cards */}
+
         {[1, 2, 3].map((_, index) => (
           <div
             key={index}
@@ -163,7 +169,7 @@ export default function ReadingHistory() {
           >
             <div className="flex flex-col lg:flex-row lg:justify-between gap-4 lg:gap-6">
               <div className="space-y-2 flex-1">
-                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                <div className="flex flex-wrap items-center gap-1 sm:gap-3">
                   <h3
                     className=" text-sm sm:text-base"
                     style={{
@@ -178,7 +184,7 @@ export default function ReadingHistory() {
                         : "Working Effectively with Legacy Code"}
                   </h3>
                   <span
-                    className="px-2 py-0.5 text-xs  rounded-full whitespace-nowrap"
+                    className="px-5 py-0.5 text-xs  ml-9  rounded-full whitespace-nowrap"
                     style={{
                       ...FONTS.histort_home,
                       color: COLORS.locationtaghome,
@@ -187,16 +193,19 @@ export default function ReadingHistory() {
                   >
                     Home
                   </span>
+                  
+
                   <div className="flex gap-1">
                     {[...Array(4)].map((_, i) => (
                       <img
                         key={i}
-                        src={star}
+                        src={i < (index === 0 ? 4 : 3) ? star : star1}
                         className="w-3.5 h-3.5 sm:w-4 sm:h-4"
                         alt="star"
                       />
                     ))}
                   </div>
+
                   <span
                     className="px-2 py-0.5  rounded-full flex items-center gap-1"
                     style={{
@@ -210,13 +219,18 @@ export default function ReadingHistory() {
                   </span>
                 </div>
 
-                <p className="text-xs sm:text-sm text-gray-500">
+                <p
+                  className=" sm:text-sm "
+                  style={{
+                    ...FONTS.overdue_sub2,
+                    color: COLORS.information_subhead,
+                  }}
+                >
                   by Author Name
                 </p>
 
-                {/* Book Details Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-6 lg:gap-10 text-xs  mt-2">
-                  <div>
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.cardsub_heading,
@@ -226,7 +240,7 @@ export default function ReadingHistory() {
                       History ID
                     </p>
                     <p
-                      className=" sm:text-sm text-gray-800 mt-1 font-medium"
+                      className=" sm:text-sm "
                       style={{
                         ...FONTS.overdue_sub3,
                         color: COLORS.black1,
@@ -235,7 +249,7 @@ export default function ReadingHistory() {
                       HIST-089
                     </p>
                   </div>
-                  <div>
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.cardsub_heading,
@@ -254,7 +268,7 @@ export default function ReadingHistory() {
                       2023-12-01
                     </p>
                   </div>
-                  <div>
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.cardsub_heading,
@@ -276,12 +290,11 @@ export default function ReadingHistory() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row lg:flex-col gap-2 sm:gap-3 w-full lg:w-auto">
                 <div className="flex flex-col sm:flex-row gap-2 w-full">
                   <button
                     onClick={() => setShowPopup(true)}
-                    className="px-3 sm:px-4 py-2  hover:bg-gray-300  rounded-md whitespace-nowrap transition-colors w-full sm:w-auto"
+                    className="px-3 sm:px-4 py-2    rounded-md whitespace-nowrap transition-colors w-full sm:w-auto"
                     style={{
                       ...FONTS.overdue_sub3,
                       color: COLORS.black2,
@@ -292,7 +305,7 @@ export default function ReadingHistory() {
                   </button>
                   <button
                     onClick={() => setShowRequestPopup(true)}
-                    className="px-4 py-2  hover:bg-blue-700  rounded-md whitespace-nowrap transition-colors w-full sm:w-auto"
+                    className="px-4 py-2    rounded-md whitespace-nowrap transition-colors w-full sm:w-auto"
                     style={{
                       ...FONTS.overdue_sub3,
                       color: COLORS.white,
@@ -304,7 +317,7 @@ export default function ReadingHistory() {
                 </div>
                 <button
                   onClick={() => setShowReviewPopup(true)}
-                  className="px-4 py-2  hover:bg-green-700 rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
+                  className="px-4 py-2 mt-7  rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
                   style={{
                     ...FONTS.overdue_sub3,
                     color: COLORS.white,
@@ -318,7 +331,7 @@ export default function ReadingHistory() {
             </div>
           </div>
         ))}
-        {/*  Header */} R
+
         <div
           className=" p-3 sm:p-4 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-0"
           style={{
@@ -382,12 +395,13 @@ export default function ReadingHistory() {
                 {[...Array(4)].map((_, i) => (
                   <img
                     key={i}
-                    src={star}
+                    src={i < (index === 0 ? 4 : 3) ? star : star1}
                     className="w-3.5 h-3.5 sm:w-4 sm:h-4"
                     alt="star"
                   />
                 ))}
               </div>
+
               <span
                 style={{
                   ...FONTS.cardsub_heading,
@@ -408,7 +422,6 @@ export default function ReadingHistory() {
               </span>
             </div>
 
-            {/* Review Content */}
             <div className="bg-white border-t-[1.17px] border-t-[#E9D4FF] p-3 sm:p-4 rounded-md mb-3">
               <p
                 className=" mb-1"
@@ -468,7 +481,7 @@ export default function ReadingHistory() {
             </div>
           </div>
         ))}
-        {/* Stats Cards */}
+        {/* ststus */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
           {stats.map((item) => (
             <div
@@ -501,10 +514,8 @@ export default function ReadingHistory() {
         </div>
       </div>
 
-      {/* View Details Popup */}
       {showPopup && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          {/* CARD */}
           <div className="w-full max-w-xl bg-white rounded-xl shadow-xl flex flex-col max-h-[90vh]">
             <div
               className="flex items-center justify-between px-5 py-4  shrink-0"
@@ -632,7 +643,7 @@ export default function ReadingHistory() {
               </button>
 
               <button
-                className="flex-1  hover:bg-blue-700 text-white py-2.5 rounded-lg transition"
+                className="flex-1  text-white py-2.5 rounded-lg transition"
                 style={{
                   ...FONTS.overdue_sub3_pop,
                   background: BACKGROUND.bg_blue,
@@ -645,7 +656,6 @@ export default function ReadingHistory() {
         </div>
       )}
 
-      {/* Request Book Popup */}
       {showRequestPopup && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white w-full max-w-175 rounded-xl shadow-xl overflow-hidden mx-4">
@@ -674,11 +684,12 @@ export default function ReadingHistory() {
                   Request Book
                 </h2>
               </div>
+
               <button
                 onClick={() => setShowRequestPopup(false)}
-                className="text-white hover:text-gray-200 text-xl"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
@@ -718,7 +729,6 @@ export default function ReadingHistory() {
                 </div>
               </div>
 
-              {/* Book Details */}
               <div className="space-y-3 sm:space-y-4 text-sm">
                 <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
                   <span
@@ -860,7 +870,6 @@ export default function ReadingHistory() {
         </div>
       )}
 
-      {/* Success Popup */}
       {showSuccessPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
           <div className="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -925,7 +934,7 @@ export default function ReadingHistory() {
           </div>
         </div>
       )}
-      {/* View Review Popup */}
+
       {showReviewPopup && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white w-full max-w-175 rounded-xl overflow-hidden mx-4">
@@ -959,11 +968,12 @@ export default function ReadingHistory() {
                   </p>
                 </div>
               </div>
+
               <button
                 onClick={() => setShowReviewPopup(false)}
-                className="text-gray-600 hover:text-gray-800 text-lg self-end sm:self-auto"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
@@ -1169,7 +1179,6 @@ export default function ReadingHistory() {
         </div>
       )}
 
-      {/* Edit Review Popup */}
       {showEditPopup && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white w-full max-w-175 rounded-xl overflow-hidden mx-4">
@@ -1203,11 +1212,12 @@ export default function ReadingHistory() {
                   </p>
                 </div>
               </div>
+
               <button
                 onClick={() => setShowEditPopup(false)}
-                className="text-gray-600 hover:text-gray-800 text-lg self-end sm:self-auto"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 

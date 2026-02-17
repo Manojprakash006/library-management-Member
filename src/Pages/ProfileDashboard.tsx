@@ -187,7 +187,7 @@ const ProfileDashboard = () => {
 
   return (
     <div className="space-y-8 px-4 sm:px-6 lg:px-0">
-      {/*  TOP CARDS  */}
+    
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {cards.map((item, index) => (
           <div
@@ -207,7 +207,7 @@ const ProfileDashboard = () => {
         ))}
       </div>
 
-      {/*  PROFILE SECTION */}
+
       <div className="relative rounded-xl shadow-md overflow-hidden">
         <div
           className=" h-28 px-6 flex items-end pb-6"
@@ -275,7 +275,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-      {/* STATS GRID  */}
+      {/* status */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {statsData.map((item) => (
           <div
@@ -310,11 +310,11 @@ const ProfileDashboard = () => {
         ))}
       </div>
 
-      {/* MAIN GRID */}
+   
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/*  LEFT SIDE  */}
+     
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-[0px_0px_7px_-2px_#00000040]">
-          {/* Header */}
+       
           <div
             className="flex justify-between items-center px-6 py-4  rounded-t-2xl"
             style={{
@@ -362,10 +362,10 @@ const ProfileDashboard = () => {
             </button>
           </div>
 
-          {/* Content */}
+        
           <div className="p-6 space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* FULL NAME */}
+           
               <div
                 className=" border-[1.17px] border-[#BEDBFF] p-5 rounded-xl"
                 style={{
@@ -373,7 +373,7 @@ const ProfileDashboard = () => {
                 }}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <img src={profile1} className="w-4 h-4" />
+                  <img src={profile1} className="w-7 h-7" />
                   <p
                     style={{
                       ...FONTS.overdue_btn,
@@ -393,7 +393,7 @@ const ProfileDashboard = () => {
                 </p>
               </div>
 
-              {/* Member ID */}
+           
               <div
                 className=" border-[1.17px] border-[#E9D4FF] p-5 rounded-xl"
                 style={{
@@ -401,7 +401,7 @@ const ProfileDashboard = () => {
                 }}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <img src={member} className="w-4 h-4" />
+                  <img src={member} className="w-7 h-7" />
                   <p
                     style={{
                       ...FONTS.overdue_btn,
@@ -421,7 +421,7 @@ const ProfileDashboard = () => {
                 </p>
               </div>
 
-              {/* Email */}
+             
               <div
                 className=" border-[1.17px] border-[#B9F8CF] p-5 rounded-xl"
                 style={{
@@ -429,7 +429,7 @@ const ProfileDashboard = () => {
                 }}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <img src={email} className="w-4 h-4" />
+                  <img src={email} className="w-7 h-7" />
                   <p
                     style={{
                       ...FONTS.overdue_btn,
@@ -450,7 +450,7 @@ const ProfileDashboard = () => {
                 </p>
               </div>
 
-              {/* Phone */}
+            
               <div
                 className=" border-[1.17px] border-[#FFD6A7] p-5 rounded-xl"
                 style={{
@@ -458,7 +458,7 @@ const ProfileDashboard = () => {
                 }}
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <img src={phone} className="w-4 h-4" />
+                  <img src={phone} className="w-7 h-7" />
                   <p
                     style={{
                       ...FONTS.overdue_btn,
@@ -479,7 +479,7 @@ const ProfileDashboard = () => {
               </div>
             </div>
 
-            {/* Address */}
+         
             <div
               className=" border-[1.17px] border-[#C6D2FF] p-5 rounded-xl"
               style={{
@@ -487,7 +487,7 @@ const ProfileDashboard = () => {
               }}
             >
               <div className="flex items-center gap-2 mb-2">
-                <img src={location} className="w-4 h-4" />
+                <img src={location} className="w-7 h-7" />
                 <p
                   style={{
                     ...FONTS.cardsub_heading1,
@@ -508,9 +508,9 @@ const ProfileDashboard = () => {
               </p>
             </div>
 
-            {/* Info Note */}
+         
             <div className="bg-[EFF6FF] border-[1.17px] border-[#BEDBFF] p-4 rounded-xl flex items-start gap-3">
-              <img src={alerticon1} className="w-4 h-4 mt-1" />
+              <img src={alerticon1} className="w-5 h-5 mt-1" />
               <div>
                 <p
                   style={{
@@ -534,9 +534,9 @@ const ProfileDashboard = () => {
           </div>
         </div>
 
-        {/* RIGHT SIDE */}
+      
         <div className="flex flex-col gap-6">
-          {/* Quick Actions */}
+    
           <div className="bg-white rounded-2xl shadow-[0px_0px_4px_0px_#00000040] p-6">
             <h3
               className=" mb-4"
@@ -608,7 +608,7 @@ const ProfileDashboard = () => {
             </div>
           </div>
 
-          {/* Reading Progress */}
+         
           <div className="bg-white rounded-2xl shadow-[inset_0px_0px_4px_-2px_#00000033] p-6">
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-3">
@@ -688,7 +688,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-      {/*  BADGES */}
+     
       <div
         className=" rounded-2xl shadow-[0px_2px_4px_-2px_#0000001A,0px_4px_6px_-1px_#0000001A] p-6"
         style={{
@@ -702,7 +702,7 @@ const ProfileDashboard = () => {
               background: BACKGROUND.bg_lightyellow3,
             }}
           >
-            <img src={member1} className="w-4 h-4" />
+            <img src={member1} className="w-5 h-5" />
           </div>
           <h3
             style={{
@@ -751,7 +751,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-      {/* BOTTOM STATS */}
+      {/* ststus */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div

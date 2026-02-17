@@ -15,6 +15,7 @@ import bluebook from "../assets/bluebook.png";
 import arrow2 from "../assets/arrow2.png";
 import damage from "../assets/damage.png";
 import close from "../assets/close.png";
+import clockwhite from "../assets/clock white.png";
 
 import send from "../assets/send.png";
 import request from "../assets/request.png";
@@ -91,6 +92,18 @@ const DashboardTop = () => {
       location: "Home",
       status: "Active",
     },
+
+    {
+      title: "Design Patterns",
+      author: "Gang of Four",
+      issueId: "ISS-089",
+      issueDate: "2024-01-15",
+      dueDate: "2024-02-05",
+      rack: "A-12",
+      location: "Home",
+      status: "Active",
+    },
+
     {
       title: "Design Patterns",
       author: "Gang of Four",
@@ -101,6 +114,19 @@ const DashboardTop = () => {
       location: "In-Library",
       status: "Active",
     },
+
+    {
+      title: "You Don't Know JS",
+      author: "Kyle Simpson",
+      issueId: "ISS-089",
+      issueDate: "2024-01-15",
+      dueDate: "2024-02-05",
+      fine: "₹55",
+      rack: "A-12",
+      location: "Home",
+      status: "Overdue",
+    },
+
     {
       title: "You Don't Know JS",
       author: "Kyle Simpson",
@@ -133,7 +159,7 @@ const DashboardTop = () => {
       icon: request,
       bg: "bg-green-100",
       border: "border-green-300",
-      iconBg: "bg-green-500",
+      iconBg: "bg-[#00c950]",
       text: "text-green-700",
       subText: "text-green-600",
     },
@@ -144,7 +170,7 @@ const DashboardTop = () => {
       icon: send,
       bg: "bg-blue-100",
       border: "border-blue-300",
-      iconBg: "bg-blue-500",
+      iconBg: "bg-[#2B7FFF]",
       text: "text-blue-700",
       subText: "text-blue-600",
     },
@@ -155,7 +181,7 @@ const DashboardTop = () => {
       icon: profile,
       bg: "bg-purple-100",
       border: "border-purple-300",
-      iconBg: "bg-purple-500",
+      iconBg: "bg-[#AD46FF]",
       text: "text-purple-700",
       subText: "text-purple-600",
     },
@@ -168,11 +194,13 @@ const DashboardTop = () => {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {cards.map((item, index) => (
           <div
             key={index}
-            className={`${item.bg} text-white rounded-xl p-3  mx-auto sm:mx-0  flex flex-col w-60 h-35 justify-between`}
+            className={`${item.bg} text-white rounded-xl p-4
+             w-full min-h-35
+              flex flex-col justify-between`}
           >
             <div className="flex justify-between items-start">
               <img
@@ -181,10 +209,12 @@ const DashboardTop = () => {
                 alt=""
                 aria-hidden="true"
               />
+
               <span className="text-2xl font-bold leading-tight">
                 {item.value}
               </span>
             </div>
+
             <div className="mt-2">
               <p
                 className="text-sm font-medium leading-tight"
@@ -192,6 +222,7 @@ const DashboardTop = () => {
               >
                 {item.title}
               </p>
+
               <p
                 className="text-xs opacity-90 leading-tight mt-0.5"
                 style={{ ...FONTS.cardsub_heading }}
@@ -209,10 +240,15 @@ const DashboardTop = () => {
       >
         <div className="flex gap-3">
           <div
-            className="w-10 h-10 rounded-full bg-[#B30E16] flex items-center justify-center"
+            className="w-12 h-12 rounded-full  flex items-center justify-center"
             style={{ background: BACKGROUND.bg_red, color: COLORS.alert_bg }}
           >
-            <img src={alertIcon} className="w-6 h-6 shrink-0" alt="" />
+            <div
+              className="w-9 h-9 flex items-center justify-center rounded-full"
+              style={{ background: BACKGROUND.bg_brown }}
+            >
+              <img src={alertIcon} className="w-5 h-5 object-contain" alt="" />
+            </div>
           </div>
 
           <div>
@@ -237,7 +273,7 @@ const DashboardTop = () => {
                 Fine Rate: ₹5 per day
               </span>
               <span className="flex items-center gap-1">
-                <img src={pendingIcon} className="w-4 h-4" alt="" />
+                <img src={clockwhite} className="w-4 h-4" alt="" />
                 Please return immediately
               </span>
             </div>
@@ -256,7 +292,6 @@ const DashboardTop = () => {
         </button>
       </div>
 
-      {/*  OVERDUE BOOKS SECTION  */}
       <div className="p-4 bg-white rounded-lg shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] space-y-4">
         {showPopup && (
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
@@ -265,7 +300,6 @@ const DashboardTop = () => {
                 className="flex items-center justify-between px-5 py-3 
  shrink-0"
                 style={{
-                 
                   background: BACKGROUND.bookdetail_pop,
                 }}
               >
@@ -288,7 +322,6 @@ const DashboardTop = () => {
                 </button>
               </div>
 
-              {/* BODY (SCROLLABLE) */}
               <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto">
                 <div>
                   <h2
@@ -336,9 +369,8 @@ const DashboardTop = () => {
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:gap-x-8 text-xs">
-                  <div>
+                  <div className="mt-1">
                     <p
-                      className="text-gray-400"
                       style={{
                         ...FONTS.section_column1,
                         color: COLORS.gray,
@@ -478,7 +510,14 @@ const DashboardTop = () => {
                     >
                       Issue Type
                     </p>
-                    <p className="mt-1 text-blue-600 bg-[#DBEAFE] w-10 h-5 text-center">
+                    <p
+                      className="mt-1  w-10 h-5 text-center"
+                      style={{
+                        ...FONTS.overdue_sub3,
+                        color: COLORS.locationtaghome,
+                        background: BACKGROUND.bg_home1,
+                      }}
+                    >
                       Home
                     </p>
                   </div>
@@ -538,8 +577,8 @@ const DashboardTop = () => {
                   </div>
                   <div
                     className="border border-[#F0B100]
- rounded-md p-3 text-xs  shadow-[inset_0px_0px_14px_0px_#F0B100]
- bg-white"
+                             rounded-md p-3 text-xs  shadow-[inset_0px_0px_14px_0px_#F0B100]
+                        bg-white"
                   >
                     <div
                       className="flex items-center gap-2 "
@@ -562,7 +601,6 @@ const DashboardTop = () => {
                 </div>
 
                 <div className="mt-3">
-                  {/* Heading */}
                   <h3
                     className=" mb-2"
                     style={{
@@ -572,7 +610,6 @@ const DashboardTop = () => {
                     Damage Details
                   </h3>
 
-                  {/* Amount Box */}
                   <div className="bg-gray-100 rounded-md p-3 text-xs">
                     <p
                       className="flex justify-between"
@@ -591,7 +628,6 @@ const DashboardTop = () => {
                 </div>
               </div>
 
-              {/* FOOTER */}
               <div className="flex justify-end gap-3 px-6 py-4 bg-white shrink-0">
                 <button
                   onClick={() => setShowPopup(false)}
@@ -620,7 +656,6 @@ const DashboardTop = () => {
           </div>
         )}
 
-        {/* ---------- POPUP: CONFIRM (DAMAGE) ---------- */}
         {showConfirmPopup && (
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
             <div
@@ -1025,11 +1060,9 @@ const DashboardTop = () => {
           </div>
         )}
 
-        {/* ---------- POPUP: DAMAGE DETAILS ---------- */}
         {showDamagePopup && (
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
             <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[90vh]">
-              {/* HEADER */}
               <div
                 className="flex items-center justify-between px-5 py-3 bg-linear-to-r from-[#EEFBF5] to-[#DEEDFD]
  shrink-0"
@@ -1053,7 +1086,6 @@ const DashboardTop = () => {
                 </button>
               </div>
 
-              {/* BODY (SCROLLABLE) */}
               <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto">
                 <div>
                   <h2
@@ -1243,7 +1275,12 @@ const DashboardTop = () => {
                     >
                       Issue Type
                     </p>
-                    <p className="mt-1 text-blue-600 bg-[#DBEAFE] w-10 h-5 text-center">
+                    <p
+                      className="mt-1  bg-[#DBEAFE] w-10 h-5 text-center"
+                      style={{
+                        color: COLORS.blue,
+                      }}
+                    >
                       Home
                     </p>
                   </div>
@@ -1327,7 +1364,6 @@ const DashboardTop = () => {
                 </div>
 
                 <div className="mt-3">
-                  {/* Heading */}
                   <h3
                     className=" mb-2"
                     style={{
@@ -1337,7 +1373,6 @@ const DashboardTop = () => {
                     Damage Details
                   </h3>
 
-                  {/* Amount Box */}
                   <div className="bg-gray-100 rounded-md p-3 text-xs">
                     <p
                       className="flex justify-between"
@@ -1356,7 +1391,6 @@ const DashboardTop = () => {
                 </div>
               </div>
 
-              {/* FOOTER */}
               <div className="flex justify-end gap-3 px-6 py-4 bg-white shrink-0">
                 <button
                   onClick={() => setShowDamagePopup(false)}
@@ -1388,7 +1422,6 @@ const DashboardTop = () => {
           </div>
         )}
 
-        {/* ---------- POPUP: CONFIRM LOST ---------- */}
         {showConfirmLost && (
           <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
             <div
@@ -1562,10 +1595,11 @@ const DashboardTop = () => {
                         Issue Type
                       </p>
                       <span
-                        className="text-blue-600 bg-[#DBEAFE] px-2 py-0.5 rounded-full text-xs inline-block w-fit"
+                        className=" px-2 py-0.5 rounded-full text-xs inline-block w-fit"
                         style={{
                           ...FONTS.overdue_sub3_pop,
                           color: COLORS.blue,
+                          background: BACKGROUND.bg_home,
                         }}
                       >
                         Home
@@ -1790,17 +1824,18 @@ const DashboardTop = () => {
           </div>
         )}
 
-        {/* ---------- OVERDUE HEADER ---------- */}
         <div
           className="flex flex-col sm:flex-row sm:items-center sm:justify-between shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg px-4 py-2 gap-2 "
           style={{ background: BACKGROUND.bg_pink }}
         >
           <div
-            className="flex items-center gap-2  font-semibold pb-9"
+            className="flex items-center gap-2  pb-9"
             style={{ ...FONTS.overdue, color: COLORS.black }}
           >
-            <img src={warningicon} className="w-5 h-5" alt="" />
-            <span>Overdue Books (4)</span>
+            <img src={warningicon} className="w-7 h-7" alt="" />
+            <span style={{ ...FONTS.overdue, color: COLORS.black }}>
+              Overdue Books (4)
+            </span>
           </div>
           <div className="text-left sm:text-right">
             <p
@@ -1810,7 +1845,7 @@ const DashboardTop = () => {
               Total Outstanding Fines
             </p>
             <p
-              className=" font-bold text-lg py-7"
+              className=" px-6  py-7"
               style={{ ...FONTS.overdue_number, color: COLORS.red }}
             >
               ₹215
@@ -1818,7 +1853,7 @@ const DashboardTop = () => {
           </div>
         </div>
 
-        {/* ---------- BOOK CARD 1 ---------- */}
+        {/* card1 */}
         <div
           className="  shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg p-4 space-y-3"
           style={{ background: BACKGROUND.bg_litepink }}
@@ -1887,7 +1922,7 @@ const DashboardTop = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs ">
-            <div>
+            <div className="space-y-3">
               <p
                 className=""
                 style={{
@@ -1907,7 +1942,7 @@ const DashboardTop = () => {
                 ISS-082
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 className=""
                 style={{
@@ -1927,7 +1962,7 @@ const DashboardTop = () => {
                 2024-01-18
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 style={{
                   ...FONTS.cardsub_heading,
@@ -1945,7 +1980,7 @@ const DashboardTop = () => {
                 11 days
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 style={{
                   ...FONTS.cardsub_heading,
@@ -1963,7 +1998,7 @@ const DashboardTop = () => {
                 ₹55
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 style={{
                   ...FONTS.cardsub_heading,
@@ -1996,7 +2031,7 @@ const DashboardTop = () => {
           </div>
         </div>
 
-        {/* ---------- BOOK CARD 2 ---------- */}
+        {/* card2 */}
         <div
           className="  shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg p-4 space-y-3"
           style={{ background: BACKGROUND.bg_litepink }}
@@ -2011,7 +2046,7 @@ const DashboardTop = () => {
                   You Don't Know JS
                 </h3>
                 <span
-                  className="text-xs  px-2 py-0.5 rounded-full  border border-[#FFD0D2]"
+                  className="  px-2 py-0.5 rounded-full  border border-[#FFD0D2]"
                   style={{
                     ...FONTS.overdue_btn,
                     color: COLORS.brown,
@@ -2065,7 +2100,7 @@ const DashboardTop = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs ">
-            <div>
+            <div className="space-y-3">
               <p
                 style={{
                   ...FONTS.overdue_sub3,
@@ -2083,7 +2118,7 @@ const DashboardTop = () => {
                 ISS-082
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 style={{
                   ...FONTS.cardsub_heading,
@@ -2101,7 +2136,7 @@ const DashboardTop = () => {
                 2024-01-18
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 className=""
                 style={{
@@ -2121,7 +2156,7 @@ const DashboardTop = () => {
                 11 days
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 className=""
                 style={{
@@ -2141,7 +2176,7 @@ const DashboardTop = () => {
                 ₹55
               </p>
             </div>
-            <div>
+            <div className="space-y-3">
               <p
                 className=""
                 style={{
@@ -2181,7 +2216,6 @@ const DashboardTop = () => {
           </div>
         </div>
 
-        {/* ---------- FINE POLICY ---------- */}
         <div
           className="mt-6  shadow-[inset_0px_0px_4px_0px_#F8E41E]
  rounded-lg p-5 text-xs"
@@ -2212,7 +2246,6 @@ const DashboardTop = () => {
         </div>
       </div>
 
-      {/* ===== RECENT REQUESTS ===== */}
       <div
         className=" rounded-xl shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] p-4 space-y-4"
         style={{
@@ -2252,8 +2285,11 @@ const DashboardTop = () => {
           <div
             key={index}
             className="flex flex-wrap items-center justify-between  rounded-lg px-4 py-3 gap-3"
+            style={{
+              background: BACKGROUND.bg_litegray,
+            }}
           >
-            <div className="min-w-35">
+            <div className="min-w-35  ">
               <h3
                 style={{
                   ...FONTS.browseBooks_cardhead,
@@ -2263,7 +2299,7 @@ const DashboardTop = () => {
                 {item.title}
               </h3>
               <p
-                className="text-xs text-gray-500"
+                className=""
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.sub_head,
@@ -2273,7 +2309,7 @@ const DashboardTop = () => {
               </p>
             </div>
             <div
-              className="text-xs  text-center"
+              className="  text-center  space-y-3"
               style={{
                 ...FONTS.section_column1,
                 color: COLORS.gray,
@@ -2290,13 +2326,13 @@ const DashboardTop = () => {
               </p>
             </div>
             <div
-              className=" text-center"
+              className=" text-center  space-y-3"
               style={{
                 ...FONTS.section_column1,
                 color: COLORS.gray,
               }}
             >
-              <p className="">Date</p>
+              <p className=" space-y-3">Date</p>
               <p
                 style={{
                   ...FONTS.section_column1,
@@ -2325,14 +2361,12 @@ const DashboardTop = () => {
         ))}
       </div>
 
-      {/* ===== CURRENTLY BORROWED BOOKS ===== */}
       <div
         className=" rounded-xl p-4 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)]"
         style={{
           background: BACKGROUND.bg_white,
         }}
       >
-        {/* HEADER */}
         <div
           className="flex flex-wrap items-center justify-between mb-4 px-4 py-2 rounded-lg"
           style={{
@@ -2361,25 +2395,28 @@ const DashboardTop = () => {
           </button>
         </div>
 
-        {/* LIST */}
-        <div className="space-y-3">
+        <div className="space-y-2   ">
           {books.map((book, index) => {
             const isOverdue = book.status === "Overdue";
 
             return (
               <div
                 key={index}
-                className={`rounded-lg p-4 text-sm ${
+                className={`rounded-lg px-3 py-1 text-sm ${
                   isOverdue
-                    ? "bg-red-50 border-red-200"
-                    : "bg-gray-50 border-gray-200"
+                    ? "bg-[#FEF2F2] border border-red-200"
+                    : "bg-[#F9FAFB] border border-gray-200"
                 }`}
+                style={
+                  isOverdue
+                    ? { boxShadow: "inset 0px 0px 4px 0px #E7000B" }
+                    : {}
+                }
               >
-                {/* TOP: Title + Author + Status Badges */}
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
+                <div className="flex flex-wrap items-start justify-between gap-2   translate-y-5">
+                  <div className="mt-10 ">
                     <h3
-                      className={`font-semibold ${
+                      className={`font-semibold   ${
                         isOverdue ? "text-red-600" : ""
                       }`}
                       style={{
@@ -2391,6 +2428,7 @@ const DashboardTop = () => {
                     </h3>
 
                     <p
+                      className=" "
                       style={{
                         ...FONTS.section_column2,
                         color: COLORS.sub_head,
@@ -2399,9 +2437,9 @@ const DashboardTop = () => {
                       by {book.author}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2  translate-y-15 ">
                     <span
-                      className={`text-[14px] font-normal px-2 py-0.5 rounded-full ${
+                      className={`text-[14px] font-normal px-2   py-0.5 rounded-full ${
                         book.location === "Home"
                           ? "bg-[#DBEAFE] text-[#3F27FC]"
                           : "bg-[#FFD1D3] text-[#E7000B]"
@@ -2421,16 +2459,14 @@ const DashboardTop = () => {
                   </div>
                 </div>
 
-                {/* DETAILS GRID: Issue ID, Issue Date, Due Date, Fine, Rack */}
                 <div
-                  className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-3 mt-3 "
+                  className="grid grid-cols-2 sm:grid-cols-5 gap-x-1 ml-60  pb-4  gap-y-3 -translate-y-6.25 "
                   style={{
                     ...FONTS.section_column1,
                     color: COLORS.gray,
                   }}
                 >
-                  {/* Issue ID */}
-                  <div>
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.section_column1,
@@ -2448,8 +2484,8 @@ const DashboardTop = () => {
                       {book.issueId}
                     </p>
                   </div>
-                  {/* Issue Date */}
-                  <div>
+
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.section_column1,
@@ -2467,8 +2503,8 @@ const DashboardTop = () => {
                       {book.issueDate}
                     </p>
                   </div>
-                  {/* Due Date */}
-                  <div>
+
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.section_column1,
@@ -2489,8 +2525,8 @@ const DashboardTop = () => {
                       {book.dueDate}
                     </p>
                   </div>
-                  {/* Fine */}
-                  <div>
+
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.section_column1,
@@ -2501,7 +2537,6 @@ const DashboardTop = () => {
                     </p>
                     {book.fine ? (
                       <p
-                        className="text-red-600"
                         style={{
                           ...FONTS.section_column2,
                           color: COLORS.red,
@@ -2513,8 +2548,8 @@ const DashboardTop = () => {
                       <p className="text-transparent select-none">—</p>
                     )}
                   </div>
-                  {/* Rack (no extra badges here) */}
-                  <div>
+
+                  <div className="space-y-3">
                     <p
                       style={{
                         ...FONTS.section_column1,
@@ -2550,7 +2585,7 @@ const DashboardTop = () => {
             </div>
             <div>
               <p
-                className={`text-lg font-semibold ${item.text}`}
+                className={` ${item.text}`}
                 style={{
                   ...FONTS.value,
                 }}
@@ -2558,7 +2593,7 @@ const DashboardTop = () => {
                 {item.value}
               </p>
               <p
-                className={`text-xs ${item.subText}`}
+                className={` ${item.subText}`}
                 style={{
                   ...FONTS.section_column2,
                 }}

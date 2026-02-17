@@ -84,6 +84,8 @@ export const COLORS = {
   light_yellow: "#D08700",
   light_yellow1: "#E39E1D",
   cancel_request: "#BD1414",
+  fine:"#F9FAFB",
+
 };
 
 export const FONTS = {
@@ -438,7 +440,7 @@ export const BACKGROUND = {
   bg_litepink3: "#FDCED0",
   bg_litepink4: "#F7B9BC",
   bg_lightyellow: "#FEFCE8",
-
+   bg_brown:"#B30E16",
   bg_white: "#FFFFFF",
   bg_lightpurple: "#F8F5FF",
   bg_proceed_yellow: " #F0B100",
@@ -461,6 +463,7 @@ export const BACKGROUND = {
   browse_books: "linear-gradient(90deg, #F8F5FF 0%, #DFECFF 100%)",
   bg_success: "linear-gradient(90deg, #EFFDF3 0%, #D6FBE7 100%)",
   bg_home: "#C6D2FF",
+  bg_home1:"#E1E7FF",
   bg_home_history: "#DBEAFE",
   bg_active: "#D0FFE2",
   bg_gray: "#D1D5DC",

@@ -150,11 +150,13 @@ export default function MyBooks() {
       className="min-h-screen bg-white box-shadow: 0px 0px 4px 0px #00000040 inset;
  p-3 sm:p-4 space-y-4 sm:space-y-5"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {cards.map((item, index) => (
           <div
             key={index}
-            className={`${item.bg} text-white rounded-xl p-3  mx-auto sm:mx-0  flex flex-col w-60 h-35 justify-between`}
+            className={`${item.bg} text-white rounded-xl p-4
+                   w-full min-h-35
+                    flex flex-col justify-between`}
           >
             <div className="flex justify-between items-start">
               <img
@@ -163,10 +165,12 @@ export default function MyBooks() {
                 alt=""
                 aria-hidden="true"
               />
+
               <span className="text-2xl font-bold leading-tight">
                 {item.value}
               </span>
             </div>
+
             <div className="mt-2">
               <p
                 className="text-sm font-medium leading-tight"
@@ -174,6 +178,7 @@ export default function MyBooks() {
               >
                 {item.title}
               </p>
+
               <p
                 className="text-xs opacity-90 leading-tight mt-0.5"
                 style={{ ...FONTS.cardsub_heading }}
@@ -185,8 +190,13 @@ export default function MyBooks() {
         ))}
       </div>
 
-      {/*  HEADER */}
-      <div className="flex items-center gap-3 px-1">
+      <div
+        
+        className="  rounded-lg px-4 py-3 flex items-center gap-2 mb-6  mt-5  w-full sm:w-auto"
+        style={{
+          background: BACKGROUND.bg_lightblue,
+        }}
+      >
         <img src={book1} alt="icon" className="w-6 h-6" />
         <h1
           className="text-xl font-semibold "
@@ -195,7 +205,7 @@ export default function MyBooks() {
             color: COLORS.black1,
           }}
         >
-          My Books
+          My Books (7)
         </h1>
       </div>
 
@@ -285,7 +295,6 @@ export default function MyBooks() {
             </div>
           </div>
 
-          {/*  BOOK DETAILS MODAL  */}
           {showBookDetails && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-3 sm:px-0">
               <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -530,7 +539,6 @@ export default function MyBooks() {
             </div>
           </div>
 
-          {/*  WRITE REVIEW BUTTON */}
           <div className="flex justify-end mt-2">
             <button
               onClick={() => setShowReviewPopup(true)}
@@ -548,7 +556,6 @@ export default function MyBooks() {
         </div>
       ))}
 
-      {/* OVERDUE */}
       <div className="space-y-5">
         {Books.map((book, index) => (
           <div
@@ -573,7 +580,7 @@ rounded-xl p-4 sm:p-5 space-y-4"
                   </h2>
                   <span
                     className={`px-2.5 py-1  rounded-full  box-shadow: 0px 0px 7px 0px #4F39F640 inset
- ${book.locationColor}`}
+                    ${book.locationColor}`}
                     style={{
                       ...FONTS.overdue_sub4,
                       color: COLORS.locationtaghome,
@@ -640,7 +647,6 @@ rounded-xl p-4 sm:p-5 space-y-4"
               </div>
             </div>
 
-            {/*  OVERDUE DETAILS MODAL  */}
             {showOverdueDetails && (
               <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
                 <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -936,7 +942,6 @@ rounded-xl p-4 sm:p-5 space-y-4"
               </div>
             )}
 
-            {/* overdue alert box */}
             <div
               className="flex items-start gap-5  border-2 border-red-300 rounded-lg p-3 "
               style={{
@@ -982,7 +987,6 @@ rounded-xl p-4 sm:p-5 space-y-4"
                     Issue ID
                   </p>
                   <p
-                    className="font-medium text-gray-800"
                     style={{
                       ...FONTS.section_column2,
                       color: COLORS.black1,
@@ -1063,7 +1067,7 @@ rounded-xl p-4 sm:p-5 space-y-4"
         ))}
       </div>
 
-      {/* STATS CARDS  */}
+      {/* ststus */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div
@@ -1095,7 +1099,6 @@ rounded-xl p-4 sm:p-5 space-y-4"
         ))}
       </div>
 
-      {/*  WRITE REVIEW MODAL */}
       {showReviewPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
           <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg max-h-[90vh] flex flex-col mx-auto">
@@ -1323,7 +1326,6 @@ rounded-xl p-4 sm:p-5 space-y-4"
       {showRenewSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
           <div className="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
-            {/* header */}
             <div
               className="flex items-center justify-between  px-5 py-4"
               style={{
@@ -1383,7 +1385,6 @@ rounded-xl p-4 sm:p-5 space-y-4"
         </div>
       )}
 
-      {/*  RENEW POPUP MODAL  */}
       {showRenewPopup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
           <div
@@ -1456,7 +1457,7 @@ rounded-xl p-4 sm:p-5 space-y-4"
               <div className="space-y-3 text-sm">
                 <div
                   className="flex justify-between   border-b border-[#ACACB280]
- px-4 py-2.5"
+                  px-4 py-2.5"
                 >
                   <span
                     style={{

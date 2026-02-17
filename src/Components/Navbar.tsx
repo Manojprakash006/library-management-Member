@@ -22,47 +22,58 @@ const navItems = [
 
 const Navbar = () => {
   return (
-    <div className="py-3">
+    <div className="w-full py-3">
       <div
         className="
-        flex items-center gap-2
-         rounded-full p-2 shadow-sm
+        w-full flex items-center gap-20
+        rounded-full p-2 shadow-sm
         overflow-x-auto whitespace-nowrap
-        scrollbar-hide w-full
+        scrollbar-hide
         "
-        style={{
-          background: BACKGROUND.bg_white,
-        }}
+        style={{ background: BACKGROUND.bg_white }}
       >
         {navItems.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-2
+          <NavLink key={item.name} to={item.path}>
+            {({ isActive }) => (
+              <div
+                className="
+            flex items-center gap-2
               px-3 sm:px-4 py-2
-              rounded-full
-              text-xs sm:text-sm font-medium
-              transition
-          ${isActive ? "text-white" : "text-gray-600 hover:bg-purple-100"}`
-            }
-            style={({ isActive }) =>
-              isActive ? { background: BACKGROUND.primaryGradient_nav } : {}
-            }
-          >
-            <img
-              src={item.icon}
-              alt={item.name}
-              className="w-4 h-4 sm:w-5 sm:h-5"
-            />
+                rounded-full
+                    sm:text-sm 
+                      transition-all duration-200 "
+                style={{
+                  ...FONTS.section_column2,
+                  background: isActive
+                    ? BACKGROUND.primaryGradient_nav
+                    : "transparent",
+                  color: isActive ? COLORS.white : COLORS.information_subhead,
+                }}
+              >
+                <img
+                  src={item.icon}
+                  alt={item.name}
+                  className="w-4 h-4 sm:w-5 sm:h-5"
+                  style={{
+                    filter: isActive ? "brightness(0) invert(1)" : "none",
+                  }}
+                />
 
-            <div className="flex items-center gap-2">
-              <span>{item.name}</span>
-
-              {item.count && (
-                <span className="text-xs text-gray-700">({item.count})</span>
-              )}
-            </div>
+                <span className="flex items-center gap-1">
+                  {item.name}
+                  {item.count && (
+                    <span
+                      style={{
+                        ...FONTS.section_column2,
+                        color: COLORS.information_subhead,
+                      }}
+                    >
+                      ({item.count})
+                    </span>
+                  )}
+                </span>
+              </div>
+            )}
           </NavLink>
         ))}
       </div>

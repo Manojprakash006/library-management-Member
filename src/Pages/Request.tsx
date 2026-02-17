@@ -12,6 +12,7 @@ import python from "../assets/python.png";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 import close from "../assets/close.png";
 import cancel from "../assets/cancel.png";
+import { AiOutlineCheck } from "react-icons/ai";
 
 import booksIcon from "../assets/bookcard.png";
 import pendingIcon from "../assets/clockcard.png";
@@ -104,11 +105,13 @@ export default function MyRequests() {
 
   return (
     <div className="min-h-screen bg-white px-4 py-6 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {cards.map((item, index) => (
           <div
             key={index}
-            className={`${item.bg} text-white rounded-xl p-3  mx-auto sm:mx-0  flex flex-col w-60 h-35 justify-between`}
+            className={`${item.bg} text-white rounded-xl p-4
+                   w-full min-h-35
+                    flex flex-col justify-between`}
           >
             <div className="flex justify-between items-start">
               <img
@@ -117,10 +120,12 @@ export default function MyRequests() {
                 alt=""
                 aria-hidden="true"
               />
+
               <span className="text-2xl font-bold leading-tight">
                 {item.value}
               </span>
             </div>
+
             <div className="mt-2">
               <p
                 className="text-sm font-medium leading-tight"
@@ -128,6 +133,7 @@ export default function MyRequests() {
               >
                 {item.title}
               </p>
+
               <p
                 className="text-xs opacity-90 leading-tight mt-0.5"
                 style={{ ...FONTS.cardsub_heading }}
@@ -139,7 +145,6 @@ export default function MyRequests() {
         ))}
       </div>
 
-      {/* HEADER */}
       <div
         className="  rounded-lg px-4 py-3 flex items-center gap-2 mb-6  mt-5  w-full sm:w-auto"
         style={{
@@ -159,8 +164,13 @@ export default function MyRequests() {
       </div>
 
       <div className="space-y-4">
-        {/* CARD 1  */}
-        <div className="bg-white rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4">
+        {/* card1  */}
+        <div
+          className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
+          style={{
+            background: BACKGROUND.lite_gray,
+          }}
+        >
           <div className="w-full sm:w-auto">
             <div className="flex flex-wrap items-center gap-6">
               <h3
@@ -421,8 +431,13 @@ export default function MyRequests() {
           </div>
         </div>
 
-        {/* CARD 2 */}
-        <div className="bg-white rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4">
+        {/* card2*/}
+        <div
+          className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
+          style={{
+            background: BACKGROUND.lite_gray,
+          }}
+        >
           <div className="w-full sm:w-auto">
             <div className="flex flex-wrap items-center gap-2">
               <h3
@@ -510,8 +525,13 @@ export default function MyRequests() {
           </div>
         </div>
 
-        {/* CARD 3 - Rejected */}
-        <div className="bg-white rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4">
+        {/* card-3*/}
+        <div
+          className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
+          style={{
+            background: BACKGROUND.lite_gray,
+          }}
+        >
           <div className="w-full sm:w-auto">
             <div className="flex flex-wrap items-center gap-2">
               <h3
@@ -595,17 +615,6 @@ export default function MyRequests() {
           </div>
 
           <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-            {/* <button
-              onClick={() => setShowDeclineEmail(true)}
-              className="px-3 py-1.5  rounded-lg shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
-              style={{
-                ...FONTS.section_column2,
-                color: COLORS.black1,
-              }}
-            >
-              View Details
-            </button> */}
-
             <button
               onClick={() => setShowRejectedDetails(true)}
               className="px-3 py-1.5  rounded-lg shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
@@ -619,8 +628,13 @@ export default function MyRequests() {
           </div>
         </div>
 
-        {/* CARD 4 - Completed */}
-        <div className="bg-white rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4">
+        {/* card-4*/}
+        <div
+          className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
+          style={{
+            background: BACKGROUND.lite_gray,
+          }}
+        >
           <div className="w-full sm:w-auto">
             <div className="flex flex-wrap items-center gap-2">
               <h3
@@ -695,12 +709,9 @@ export default function MyRequests() {
           </div>
 
           <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-            {/* <button className="px-3 py-1.5  rounded-lg  shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto">
-              View Details
-            </button> */}
             <button
               onClick={() => setShowDeclineEmail(true)}
-              className="px-3 py-1.5  rounded-lg shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
+              className="px-3 py-1.5  rounded-lg shadow-[inset_0_0_7px_#00000059]    w-full sm:w-auto"
               style={{
                 ...FONTS.section_column2,
                 color: COLORS.black1,
@@ -712,7 +723,6 @@ export default function MyRequests() {
         </div>
       </div>
 
-      {/* REQUEST DETAIL MODAL (Approved) */}
       {showRequestDetails && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
           <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -736,11 +746,12 @@ export default function MyRequests() {
                   Request Details
                 </h2>
               </div>
+
               <button
                 onClick={() => setShowRequestDetails(false)}
-                className="text-gray-600 hover:text-gray-900"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
@@ -935,7 +946,6 @@ export default function MyRequests() {
         </div>
       )}
 
-      {/* CANCEL SUCCESS  */}
       {showCancelSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
           <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -1011,7 +1021,6 @@ export default function MyRequests() {
         </div>
       )}
 
-      {/* REJECTED DETAILS MODAL */}
       {showRejectedDetails && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
           <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -1029,11 +1038,12 @@ export default function MyRequests() {
                   Request Details
                 </h2>
               </div>
+
               <button
                 onClick={() => setShowRejectedDetails(false)}
-                className="text-gray-600 hover:text-gray-900"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
@@ -1199,7 +1209,6 @@ export default function MyRequests() {
         </div>
       )}
 
-      {/* EMAIL PREVIEW */}
       {showEmailPreview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
           <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -1224,11 +1233,12 @@ export default function MyRequests() {
                   Live preview of approval email
                 </p>
               </div>
+
               <button
                 onClick={() => setShowEmailPreview(false)}
-                className="text-gray-600 hover:text-gray-900"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
@@ -1327,12 +1337,13 @@ export default function MyRequests() {
                     Total No of Pages : 205
                   </p>
                   <span
-                    className="inline-block mt-2 px-3 py-1 text-xs  text-white rounded-md"
+                    className="inline-flex items-center gap-1 mt-2 px-3 py-1 text-xs text-white rounded-md"
                     style={{
                       background: BACKGROUND.bg_green,
                     }}
                   >
-                    ✓ Ready to Rent
+                    <AiOutlineCheck className="w-3 h-3" />
+                    Ready to Rent
                   </span>
                 </div>
               </div>
@@ -1341,7 +1352,6 @@ export default function MyRequests() {
         </div>
       )}
 
-      {/* DECLINE EMAIL PREVIEW */}
       {showDeclineEmail && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
           <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -1359,11 +1369,12 @@ export default function MyRequests() {
                   Live preview of Decline email
                 </p>
               </div>
+
               <button
                 onClick={() => setShowDeclineEmail(false)}
-                className="text-gray-600 hover:text-gray-900"
+                className="text-gray-500 "
               >
-                ✕
+                <img src={close} alt="close" className="w-4 h-4" />
               </button>
             </div>
 
@@ -1427,7 +1438,7 @@ export default function MyRequests() {
         </div>
       )}
 
-      {/* STATS CARDS */}
+      {/* ststus*/}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div
