@@ -1,13 +1,13 @@
 import { Outlet } from "react-router-dom";
 import header from "../assets/header.png";
-import Navbar from "../Components/Navbar";
+import Navbar from "../Shared/Navbar";
 import logoutIcon from "../assets/logout.png";
 import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import picture from "../assets/pictute.png";
 const DashboardLayout = () => {
   return (
     <div
-      className="px-4 sm:px-6 md:px-8 py-4 sm:py-5"
+      className="px-4 sm:px-6 m/d:px-8 py-4 sm:py-5"
       style={{ background: BACKGROUND.bg_white }}
     >
       <div className="-mx-4 sm:-mx-6 md:-mx-8">
