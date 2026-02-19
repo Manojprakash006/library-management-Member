@@ -1394,8 +1394,7 @@ const DashboardTop = () => {
               <div className="flex justify-end gap-3 px-6 py-4 bg-white shrink-0">
                 <button
                   onClick={() => setShowDamagePopup(false)}
-                  className="px-9 py-2  rounded-md  border border-[#99A1AF]
-"
+                  className="px-9 py-2  rounded-md  border border-[#99A1AF]"
                   style={{
                     ...FONTS.close,
                     color: COLORS.close,
