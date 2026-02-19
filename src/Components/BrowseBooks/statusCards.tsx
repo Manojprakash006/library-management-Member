@@ -1,10 +1,10 @@
-import React from 'react'
+
 import booksIcon from "../../assets/bookcard.png";
 import pendingIcon from "../../assets/clockcard.png";
 import reserveIcon from "../../assets/calendorcard.png";
 import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
-import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { FONTS } from "../../UiConstants";
 
 const statusCards = () => {
 

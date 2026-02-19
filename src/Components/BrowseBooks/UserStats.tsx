@@ -1,4 +1,4 @@
-import React from 'react'
+
 
 import { FONTS} from "../../UiConstants";
 import send from "../../assets/send.png";

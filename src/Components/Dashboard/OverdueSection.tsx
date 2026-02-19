@@ -1,4 +1,4 @@
-import React from "react";
+
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import warningicon from "../../assets/warningicon.png";
 import alerticon from "../../assets/alerticon.png";
