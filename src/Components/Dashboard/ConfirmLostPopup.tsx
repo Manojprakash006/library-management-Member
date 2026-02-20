@@ -8,9 +8,8 @@ interface Props {
 
 const ConfirmLostPopup: React.FC<Props> = ({ onClose }) => {
   return (
-    <div className="bg-white w-full max-w-2xl rounded-lg flex flex-col max-h-[90vh]">
+    <div className="bg-white w-full max-w-2xl rounded-lg flex flex-col max-h-[50vh]">
       <div className="overflow-y-auto px-6 py-3 space-y-6 text-sm">
-       
         <div className="flex items-center justify-between px-5 py-3 bg-[#EDF0F5] shrink-0">
           <h2
             style={{
@@ -395,20 +394,9 @@ const ConfirmLostPopup: React.FC<Props> = ({ onClose }) => {
           </div>
         </div>
 
-        <div className="flex justify-between px-6 py-4 bg-white border shrink-0">
+        <div className="w-full">
           <button
-            onClick={onClose}
-            className="px-8 py-2 text-xs rounded-md bg-gray-100"
-            style={{
-              ...FONTS.close,
-              color: COLORS.close,
-            }}
-          >
-            Back
-          </button>
-
-          <button
-            className="px-6 py-2 text-xs rounded-md"
+            className="mx-auto block px-6 py-2 text-xs rounded-md"
             style={{
               ...FONTS.requestbutton,
               color: COLORS.white,

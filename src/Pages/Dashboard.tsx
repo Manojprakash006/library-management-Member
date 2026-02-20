@@ -9,6 +9,8 @@ import BookDetailsPopup from "../Components/Dashboard/BooksDetailspopup";
 import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
 import DamagePopup from "../Components/Dashboard/DamagePopup";
 import ConfirmLostPopup from "../Components/Dashboard/ConfirmLostPopup";
+import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
+
 
 
 const DashboardTop = () => {
@@ -16,9 +18,11 @@ const DashboardTop = () => {
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [showDamagePopup, setShowDamagePopup] = useState(false);
   const [showConfirmLost, setShowConfirmLost] = useState(false);
+  const [showFinalConfirm, setShowFinalConfirm] = useState(false);
+
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 ">
       <StatsCards />
 
       <OverdueAlert onView={() => setShowPopup(true)} />
@@ -35,14 +39,19 @@ const DashboardTop = () => {
         <BookDetailsPopup
           onClose={() => setShowPopup(false)}
           onProcess={() => {
-            setShowPopup(false);
             setShowConfirmPopup(true);
           }}
         />
       )}
 
       {showConfirmPopup && (
-        <ConfirmPopup onClose={() => setShowConfirmPopup(false)} />
+        <ConfirmPopup
+          onClose={() => setShowConfirmPopup(false)}
+          onConfirm={() => {
+            setShowConfirmPopup(false);
+            setShowFinalConfirm(true);
+          }}
+        />
       )}
 
       {showDamagePopup && (
@@ -57,6 +66,10 @@ const DashboardTop = () => {
 
       {showConfirmLost && (
         <ConfirmLostPopup onClose={() => setShowConfirmLost(false)} />
+      )}
+
+      {showFinalConfirm && (
+        <FinalConfirmPopup onClose={() => setShowFinalConfirm(false)} />
       )}
     </div>
   );

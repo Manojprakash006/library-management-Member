@@ -1,10 +1,10 @@
-import React from "react";
+
 import booksIcon from "../../assets/bookcard.png";
 import pendingIcon from "../../assets/clockcard.png";
 import reserveIcon from "../../assets/calendorcard.png";
 import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
-import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { FONTS,  } from "../../UiConstants";
 
 const statusCards = () => {
   const cards = [
@@ -47,8 +47,8 @@ const statusCards = () => {
   ];
 
   return (
-    <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div className="-mx-6 md:-mx-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {cards.map((item, index) => (
           <div
             key={index}

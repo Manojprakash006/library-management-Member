@@ -29,6 +29,8 @@ export default function BrowsePage() {
         onView={(book) => {
           setSelectedBook(book);
           setShowDetailsPopup(true);
+
+        
         }}
         onRequest={(book) => {
           setSelectedBook(book);

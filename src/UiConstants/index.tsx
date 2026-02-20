@@ -443,7 +443,7 @@ export const BACKGROUND = {
    bg_brown:"#B30E16",
   bg_white: "#FFFFFF",
   bg_lightpurple: "#F8F5FF",
-  bg_proceed_yellow: " #F0B100",
+  bg_proceed_yellow: "#F0B100",
   bg_lightyellow1: "#FFF9EB",
   bg_lightyellow2: "#FFE8A8",
   bg_lightyellow3: "#FEF9C2",
