@@ -1,10 +1,10 @@
-import React from 'react'
+
 import booksIcon from "../../assets/bookcard.png";
 import pendingIcon from "../../assets/clockcard.png";
 import reserveIcon from "../../assets/calendorcard.png";
 import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
-import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { FONTS} from "../../UiConstants";
 
 const StatusCard = () => {
 
@@ -48,46 +48,48 @@ const cards = [
 
 
   return (
-     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {cards.map((item, index) => (
-              <div
-                key={index}
-                className={`${item.bg} text-white rounded-xl p-4
-                 w-full min-h-35
-                  flex flex-col justify-between`}
+    <div className="-mx-4 md:-mx-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        {cards.map((item, index) => (
+          <div
+            key={index}
+            className={`${item.bg} text-white rounded-xl p-6
+             w-full min-h-[150px]
+             flex flex-col justify-between`}
+          >
+            <div className="flex justify-between items-start">
+              <img
+                src={item.icon}
+                className="w-8 h-8"
+                alt=""
+                aria-hidden="true"
+              />
+
+              <span className="text-3xl font-bold leading-tight">
+                {item.value}
+              </span>
+            </div>
+
+            <div className="mt-3">
+              <p
+                className="text-base font-medium leading-tight"
+                style={{ ...FONTS.cardheading }}
               >
-                <div className="flex justify-between items-start">
-                  <img
-                    src={item.icon}
-                    className="w-7 h-7"
-                    alt=""
-                    aria-hidden="true"
-                  />
-    
-                  <span className="text-2xl font-bold leading-tight">
-                    {item.value}
-                  </span>
-                </div>
-    
-                <div className="mt-2">
-                  <p
-                    className="text-sm font-medium leading-tight"
-                    style={{ ...FONTS.cardheading }}
-                  >
-                    {item.title}
-                  </p>
-    
-                  <p
-                    className="text-xs opacity-90 leading-tight mt-0.5"
-                    style={{ ...FONTS.cardsub_heading }}
-                  >
-                    {item.subtitle}
-                  </p>
-                </div>
-              </div>
-            ))}
+                {item.title}
+              </p>
+
+              <p
+                className="text-sm opacity-90 leading-tight mt-1"
+                style={{ ...FONTS.cardsub_heading }}
+              >
+                {item.subtitle}
+              </p>
+            </div>
           </div>
-  )
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default StatusCard

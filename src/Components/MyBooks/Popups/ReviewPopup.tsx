@@ -20,27 +20,41 @@ export default function ReviewPopup({
   onSubmit,
 }: Props) {
   return (
+   
+
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
-      <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg max-h-[90vh] flex flex-col mx-auto">
+      <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg max-h-[50vh] flex flex-col mx-auto">
         <div
-          className="flex items-center justify-between px-5 py-4"
-          style={{ background: BACKGROUND.bg_renew }}
+          className="flex items-center justify-between  px-5 py-4"
+          style={{
+            background: BACKGROUND.bg_renew,
+          }}
         >
           <div className="flex items-center gap-3">
             <div
-              className="w-8 h-8 rounded-full flex items-center justify-center"
-              style={{ background: BACKGROUND.bg_purple }}
+              className="w-8 h-8  rounded-full flex items-center justify-center"
+              style={{
+                background: BACKGROUND.bg_purple,
+              }}
             >
-              <img src={review} className="w-4 h-4" />
+              <img src={review} className="w-4 h-4" alt="review" />
             </div>
             <div>
               <h2
                 className="text-lg font-semibold"
-                style={{ ...FONTS.page_heading, color: COLORS.black1 }}
+                style={{
+                  ...FONTS.page_heading,
+                  color: COLORS.black1,
+                }}
               >
                 Write a Review
               </h2>
-              <p style={{ ...FONTS.section_subhead1, color: COLORS.black1 }}>
+              <p
+                style={{
+                  ...FONTS.section_subhead1,
+                  color: COLORS.black1,
+                }}
+              >
                 Share your thoughts about this book
               </p>
             </div>
@@ -49,25 +63,43 @@ export default function ReviewPopup({
             onClick={onClose}
             className="p-1 hover:bg-gray-200 rounded-full"
           >
-            <img src={close} className="w-4 h-4" />
+            <img src={close} className="w-4 h-4" alt="close" />
           </button>
         </div>
 
         <div className="p-6 space-y-5 overflow-y-auto">
           <div
             className="flex items-center gap-3 shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-lg p-4 bg-blue-50"
-            style={{ background: BACKGROUND.bg_lightblue2 }}
+            style={{
+              background: BACKGROUND.bg_lightblue2,
+            }}
           >
-            <img src={book2} className="w-7 h-7 mb-8" />
+            <img src={book2} className="w-7 h-7 mb-8" alt="book" />
             <div>
-              <p className="font-semibold">Design Patterns</p>
+              <p
+                className="font-semibold"
+                style={{
+                  ...FONTS.sub_head,
+                  color: COLORS.black1,
+                }}
+              >
+                Design Patterns
+              </p>
               <p className="text-xs text-gray-500">Gang of Four</p>
               <p className="text-xs text-gray-400">Issue Date: 2024-01-15</p>
             </div>
           </div>
 
           <div>
-            <p className="mb-2">Your Rating</p>
+            <p
+              className=" mb-2"
+              style={{
+                ...FONTS.section_column3,
+                color: COLORS.black2,
+              }}
+            >
+              Your Rating
+            </p>
             <div className="flex gap-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <img
@@ -75,35 +107,132 @@ export default function ReviewPopup({
                   src={star <= rating ? success : whitestar}
                   onClick={() => setRating(star)}
                   className="w-6 h-6 cursor-pointer"
+                  alt="star"
                 />
               ))}
             </div>
+            <p
+              className=" mt-1"
+              style={{
+                ...FONTS.section_column1,
+                color: COLORS.gray,
+              }}
+            >
+              Click stars to rate (1-5 stars)
+            </p>
           </div>
 
-          <input
-            type="text"
-            placeholder="Sum up your experience..."
-            className="w-full shadow rounded-lg px-4 py-2.5"
-          />
+          <div>
+            <p
+              className=" mb-2"
+              style={{
+                ...FONTS.section_column3,
+                color: COLORS.black2,
+              }}
+            >
+              Review Title *
+            </p>
+            <input
+              type="text"
+              placeholder="Sum up your experience in a few words..."
+              className="w-full shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+          </div>
 
-          <textarea
-            rows={4}
-            placeholder="Write your review..."
-            className="w-full shadow rounded-lg px-4 py-2.5"
-          />
+          <div>
+            <p
+              className=" mb-2"
+              style={{
+                ...FONTS.section_column3,
+                color: COLORS.black2,
+              }}
+            >
+              Your Review *
+            </p>
+            <textarea
+              rows={4}
+              placeholder="What did you think about this book? Share your honest opinion to help other readers..."
+              className="w-full shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+            />
+            <p
+              className="text-xs text-gray-400 mt-1"
+              style={{
+                ...FONTS.section_column1,
+                color: COLORS.gray,
+              }}
+            >
+              Minimum 50 characters (Current: 0)
+            </p>
+          </div>
+
+          <div className="flex items-start gap-2">
+            <input type="checkbox" className="mt-1" />
+            <div>
+              <p
+                className="text-sm font-medium"
+                style={{
+                  ...FONTS.Request,
+                  color: COLORS.black,
+                }}
+              >
+                I would recommend this book to others
+              </p>
+              <p
+                className="text-xs text-gray-400"
+                style={{
+                  ...FONTS.overdue_sub6,
+                  color: COLORS.gray4,
+                }}
+              >
+                Check this if you think others would enjoy reading this book
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-blue-50 border border-blue-300 rounded-lg p-4 text-sm text-purple-700">
+            <p
+              className="font-semibold mb-1"
+              style={{
+                ...FONTS.section_column2,
+                color: COLORS.text_blue2,
+              }}
+            >
+              Review Guidelines
+            </p>
+            <ul
+              className="list-disc pl-5 space-y-1 text-xs"
+              style={{
+                ...FONTS.overdue_sub3,
+                color: COLORS.sf_blue,
+              }}
+            >
+              <li>Be respectful and constructive in your feedback</li>
+              <li>Avoid spoilers or reveal major plot points</li>
+              <li>Focus on your reading experience and opinions</li>
+            </ul>
+          </div>
         </div>
 
         <div className="flex gap-4 p-6 pt-0">
-          <button onClick={onClose} className="w-1/2 border rounded-lg py-2">
+          <button
+            onClick={onClose}
+            className="w-1/2 border border-[#99A1AF] hover:bg-gray-50 rounded-lg py-2 "
+            style={{
+              ...FONTS.section_column2,
+            }}
+          >
             Cancel
           </button>
-
           <button
             onClick={onSubmit}
-            className="w-1/2 rounded-lg py-2 text-white flex items-center justify-center gap-2"
-            style={{ background: BACKGROUND.bg_purple }}
+            className="w-1/2  hover:bg-blue-700  rounded-lg py-2 flex items-center justify-center gap-2  transition-colors"
+            style={{
+              ...FONTS.Request,
+              color: COLORS.white,
+              background: BACKGROUND.bg_purple,
+            }}
           >
-            <img src={send} className="w-4 h-4" />
+            <img src={send} alt="renew" className="w-4 h-4" />
             submit Renewal
           </button>
         </div>

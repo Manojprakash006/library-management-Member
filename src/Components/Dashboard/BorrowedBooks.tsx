@@ -2,7 +2,11 @@
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import bluebook from "../../assets/bluebook.png";
 import arrow2 from "../../assets/arrow2.png";
+import { useNavigate } from "react-router-dom";
+
 const CurrentlyBorrowed = () => {
+const navigate = useNavigate();
+
 
 
 
@@ -77,7 +81,7 @@ const CurrentlyBorrowed = () => {
        },
      ];
   return (
-    <div>
+    <div className="-mx-3 md:-mx-5">
       <div
         className=" rounded-xl p-4 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)]"
         style={{
@@ -101,6 +105,7 @@ const CurrentlyBorrowed = () => {
             Currently Borrowed Books
           </div>
           <button
+            onClick={() => navigate("/my-books")}
             className="flex items-center gap-3 "
             style={{
               ...FONTS.cardheading,

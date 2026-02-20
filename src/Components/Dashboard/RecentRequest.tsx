@@ -2,8 +2,12 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import send1 from "../../assets/send1.png";
 import arrow from "../../assets/arrow.png";
 import viewall from "../../assets/viewall.png";
+import { useNavigate } from "react-router-dom";
+
 
 const RecentRequest = () => {
+  const navigate = useNavigate();
+
   const requests = [
     {
       title: "The Art of Computer Programming",
@@ -24,7 +28,7 @@ const RecentRequest = () => {
   ];
 
   return (
-    <div>
+    <div className="-mx-3 md:-mx-5">
       <div
         className=" rounded-xl shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] p-4 space-y-4"
         style={{
@@ -48,6 +52,7 @@ const RecentRequest = () => {
             Recent Requests
           </div>
           <button
+            onClick={() => navigate("/requests")}
             className="flex items-center gap-2 ext-xs font-medium"
             style={{
               ...FONTS.cardheading,

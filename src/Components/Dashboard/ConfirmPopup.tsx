@@ -4,14 +4,16 @@ import close from "../../assets/close.png";
 
 interface Props {
   onClose: () => void;
+  onConfirm: () => void;
 }
 
-const ConfirmPopup: React.FC<Props> = ({ onClose }) => {
+
+const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm }) => {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div
         className="bg-white w-full max-w-2xl rounded-lg border-b border-b-[#99A1AF]
- flex flex-col max-h-[90vh]"
+ flex flex-col max-h-[50vh]"
       >
         <div className="flex items-center justify-between px-5 py-3 border-b border-[#99A1AF]">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
@@ -37,7 +39,6 @@ const ConfirmPopup: React.FC<Props> = ({ onClose }) => {
             <div className="bg-gray-100 rounded-lg p-4 grid grid-cols-2 gap-y-4 gap-x-6 sm:gap-x-10 text-xs">
               <div>
                 <p
-                 
                   style={{
                     ...FONTS.section_column1,
                     color: COLORS.gray3,
@@ -375,16 +376,11 @@ const ConfirmPopup: React.FC<Props> = ({ onClose }) => {
           </div>
         </div>
 
-        <div className="flex justify-between px-6 py-4 ">
-          <button
-            onClick={onClose}
-            className="px-8 py-2 text-xs rounded-md bg-gray-100"
-            style={{ ...FONTS.close, color: COLORS.close }}
-          >
-            Back
-          </button>
+        <div className="text-center px-6 py-4 ">
+         
 
           <button
+            onClick={onConfirm}
             className="px-6 py-2 text-xs rounded-md"
             style={{
               ...FONTS.requestbutton,

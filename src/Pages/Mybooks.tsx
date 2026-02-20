@@ -1,4 +1,5 @@
 import { useState } from "react";
+import book1 from "../assets/book1.png";
 import StatsCards from "../Components/MyBooks/StatusCard";;
 import ActiveBookCard from "../Components/MyBooks/ActivebookCard";
 import OverdueBookCard from "../Components/MyBooks/OverdueBookCard";
@@ -9,6 +10,7 @@ import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
 import ReviewPopup from "../Components/MyBooks/Popups/ReviewPopup";
 import BookDetailsPopup from "../Components/MyBooks/Popups/BookDetailsPopup";
 import OverdueDetailsPopup from "../Components/MyBooks/Popups/OverdueDetailsPopup";
+import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 
 
 export default function MyBooks() {
@@ -23,58 +25,77 @@ export default function MyBooks() {
   return (
     <div className="min-h-screen p-4 space-y-6">
       <StatsCards />
-
-      <ActiveBookCard
-        onRenew={() => setShowRenew(true)}
-        onView={() => setShowBookDetails(true)}
-        onReview={() => setShowReview(true)}
-      />
-
-      <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
-
-      <UserStats />
-
-      {showRenew && (
-        <RenewPopup
-          onClose={() => setShowRenew(false)}
-          onConfirm={() => {
-            setShowRenew(false);
-            setShowRenewSuccess(true);
+      <div className="-mx-6 md:-mx-10">
+        <div
+          className="  rounded-lg px-4 py-3 flex items-center gap-2 mb-6  mt-5  w-full sm:w-auto"
+          style={{
+            background: BACKGROUND.bg_lightblue,
           }}
+        >
+          <img src={book1} alt="icon" className="w-6 h-6" />
+          <h1
+            className="text-xl font-semibold "
+            style={{
+              ...FONTS.page_heading,
+              color: COLORS.black1,
+            }}
+          >
+            My Books (7)
+          </h1>
+        </div>
+
+        <ActiveBookCard
+          onRenew={() => setShowRenew(true)}
+          onView={() => setShowBookDetails(true)}
+          onReview={() => setShowReview(true)}
         />
-      )}
 
-      {showRenewSuccess && (
-        <RenewSuccessPopup onClose={() => setShowRenewSuccess(false)} />
-      )}
+        <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
 
-      
+        <UserStats />
 
-      {showReview && (
-        <ReviewPopup
-          rating={rating}
-          setRating={setRating}
-          onClose={() => setShowReview(false)}
-          onSubmit={() => {
-            setShowReview(false);
-            setShowRenewSuccess(true);
-          }}
-        />
-      )}
+        {showRenew && (
+          <RenewPopup
+            onClose={() => setShowRenew(false)}
+            onConfirm={() => {
+              setShowRenew(false);
+              setShowRenewSuccess(true);
+            }}
+          />
+        )}
 
-      {showBookDetails && (
-        <BookDetailsPopup
-          onClose={() => setShowBookDetails(false)}
-          onRenew={() => {
-            setShowBookDetails(false);
-            setShowRenew(true);
-          }}
-        />
-      )}
+        {showRenewSuccess && (
+          <RenewSuccessPopup onClose={() => setShowRenewSuccess(false)} />
+        )}
 
-      {showOverdueDetails && (
-        <OverdueDetailsPopup onClose={() => setShowOverdueDetails(false)} />
-      )}
+        {showReview && (
+          <ReviewPopup
+            rating={rating}
+            setRating={setRating}
+            onClose={() => setShowReview(false)}
+            onSubmit={() => {
+              setShowReview(false);
+              setShowRenewSuccess(true);
+            }}
+          />
+        )}
+
+        {showBookDetails && (
+          <BookDetailsPopup
+            onClose={() => setShowBookDetails(false)}
+            onRenew={() => {
+              setShowBookDetails(false);
+              setShowRenew(true);
+            }}
+          />
+        )}
+
+        {showOverdueDetails && (
+          <OverdueDetailsPopup onClose={() => setShowOverdueDetails(false)} />
+        )}
+      </div>
     </div>
   );
 }
+
+

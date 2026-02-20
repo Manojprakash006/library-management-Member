@@ -12,7 +12,8 @@ interface Props {
 
 const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+    
       <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[90vh]">
         <div
           className="flex items-center justify-between px-5 py-3 shrink-0"
@@ -279,29 +280,13 @@ const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 Book has been lost or reported as theft
               </p>
             </div>
-            <div
-              className="border border-[#F0B100]
-                             rounded-md p-3 text-xs  shadow-[inset_0px_0px_14px_0px_#F0B100]
-                        bg-white"
+            <button
+              type="button"
+              onClick={() => alert("CLICK WORKING")}
+              className="bg-red-500 text-white p-4 w-full"
             >
-              <div
-                className="flex items-center gap-2 "
-                style={{
-                  ...FONTS.Know_js,
-                }}
-              >
-                <img src={damage} className="w-4 h-4" alt="" />
-                DAMAGED
-              </div>
-              <p
-                className=" mt-2"
-                style={{
-                  ...FONTS.overdue_sub3,
-                }}
-              >
-                Book requires maintenance or repair
-              </p>
-            </div>
+              TEST BUTTON
+            </button>
           </div>
 
           <div className="mt-3">

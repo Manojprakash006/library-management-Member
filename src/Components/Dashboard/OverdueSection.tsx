@@ -1,4 +1,4 @@
-import React from "react";
+
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import warningicon from "../../assets/warningicon.png";
 import alerticon from "../../assets/alerticon.png";
@@ -10,9 +10,9 @@ type Props = {
 
 const OverdueSection = ({ onViewDetails }: Props) => {
   return (
-    <div>
+    <div className="-mx-3 md:-mx-5">
       <div
-        className=" rounded-xl p-4 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] space-y-3"
+        className=" rounded-xl p-4 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] space-y-8"
         style={{
           background: BACKGROUND.bg_white,
         }}
