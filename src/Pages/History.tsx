@@ -193,7 +193,6 @@ export default function ReadingHistory() {
                   >
                     Home
                   </span>
-                  
 
                   <div className="flex gap-1">
                     {[...Array(4)].map((_, i) => (

@@ -187,7 +187,6 @@ const ProfileDashboard = () => {
 
   return (
     <div className="space-y-8 px-4 sm:px-6 lg:px-0">
-    
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
         {cards.map((item, index) => (
           <div
@@ -206,7 +205,6 @@ const ProfileDashboard = () => {
           </div>
         ))}
       </div>
-
 
       <div className="relative rounded-xl shadow-md overflow-hidden">
         <div
@@ -310,11 +308,8 @@ const ProfileDashboard = () => {
         ))}
       </div>
 
-   
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-     
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-[0px_0px_7px_-2px_#00000040]">
-       
           <div
             className="flex justify-between items-center px-6 py-4  rounded-t-2xl"
             style={{
@@ -362,10 +357,8 @@ const ProfileDashboard = () => {
             </button>
           </div>
 
-        
           <div className="p-6 space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-           
               <div
                 className=" border-[1.17px] border-[#BEDBFF] p-5 rounded-xl"
                 style={{
@@ -393,7 +386,6 @@ const ProfileDashboard = () => {
                 </p>
               </div>
 
-           
               <div
                 className=" border-[1.17px] border-[#E9D4FF] p-5 rounded-xl"
                 style={{
@@ -421,7 +413,6 @@ const ProfileDashboard = () => {
                 </p>
               </div>
 
-             
               <div
                 className=" border-[1.17px] border-[#B9F8CF] p-5 rounded-xl"
                 style={{
@@ -450,7 +441,6 @@ const ProfileDashboard = () => {
                 </p>
               </div>
 
-            
               <div
                 className=" border-[1.17px] border-[#FFD6A7] p-5 rounded-xl"
                 style={{
@@ -479,7 +469,6 @@ const ProfileDashboard = () => {
               </div>
             </div>
 
-         
             <div
               className=" border-[1.17px] border-[#C6D2FF] p-5 rounded-xl"
               style={{
@@ -508,7 +497,6 @@ const ProfileDashboard = () => {
               </p>
             </div>
 
-         
             <div className="bg-[EFF6FF] border-[1.17px] border-[#BEDBFF] p-4 rounded-xl flex items-start gap-3">
               <img src={alerticon1} className="w-5 h-5 mt-1" />
               <div>
@@ -534,9 +522,7 @@ const ProfileDashboard = () => {
           </div>
         </div>
 
-      
         <div className="flex flex-col gap-6">
-    
           <div className="bg-white rounded-2xl shadow-[0px_0px_4px_0px_#00000040] p-6">
             <h3
               className=" mb-4"
@@ -608,7 +594,6 @@ const ProfileDashboard = () => {
             </div>
           </div>
 
-         
           <div className="bg-white rounded-2xl shadow-[inset_0px_0px_4px_-2px_#00000033] p-6">
             <div className="flex justify-between items-center">
               <div className="flex items-center gap-3">
@@ -688,7 +673,6 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-     
       <div
         className=" rounded-2xl shadow-[0px_2px_4px_-2px_#0000001A,0px_4px_6px_-1px_#0000001A] p-6"
         style={{
