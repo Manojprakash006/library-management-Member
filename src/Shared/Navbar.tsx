@@ -26,7 +26,7 @@ const Navbar = () => {
         <div
           
 
-          className="flex items-center gap-2 sm:gap-4 lg:gap-8 
+          className="flex items-center justify-around gap-2 sm:gap-4 lg:gap-8 
              overflow-x-auto
              whitespace-nowrap
              rounded-full p-2 shadow-sm"
