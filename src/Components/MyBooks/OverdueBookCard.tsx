@@ -1,5 +1,5 @@
-import warningicon from "../../assets/warningicon.png";
 
+import warningicon from "../../assets/warningicon.png";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import review from "../../assets/review.png";
 
@@ -37,17 +37,17 @@ function OverdueBookCard({ onView }: Props) {
       {Books.map((book, index) => (
         <div
           key={`overdue-${index}`}
-          className=" box-shadow: 0px 0px 4px 0px #00000040 inset;
-rounded-xl p-4 sm:p-5 space-y-3"
+          className="rounded-xl p-4 sm:p-5 space-y-3 shadow-[inset_0_0_4px_#00000040]"
           style={{
             background: BACKGROUND.bg_litegray,
           }}
         >
           <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
-            <div className="space-y-2">
+           
+            <div className="space-y-2 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h2
-                  className="text-base sm:text-lg "
+                  className="text-base sm:text-lg truncate"
                   style={{
                     ...FONTS.section_head,
                     color: COLORS.black1,
@@ -55,19 +55,19 @@ rounded-xl p-4 sm:p-5 space-y-3"
                 >
                   {book.title}
                 </h2>
+
                 <span
-                  className={`px-2.5 py-1  rounded-full  box-shadow: 0px 0px 7px 0px #4F39F640 inset
-                    ${book.locationColor}`}
+                  className={`px-2.5 py-1 rounded-full ${book.locationColor}`}
                   style={{
                     ...FONTS.overdue_sub4,
-                    color: COLORS.locationtaghome,
                     background: BACKGROUND.bg_home,
                   }}
                 >
                   {book.locationTag}
                 </span>
+
                 <span
-                  className="px-2.5 py-1 text-xs rounded-full  whitespace-nowrap box-shadow: 0px 0px 7px 0px #4F39F640 inset"
+                  className="px-2.5 py-1 text-xs rounded-full whitespace-nowrap"
                   style={{
                     ...FONTS.overdue_sub4,
                     color: COLORS.red,
@@ -76,8 +76,9 @@ rounded-xl p-4 sm:p-5 space-y-3"
                 >
                   Overdue
                 </span>
+
                 <span
-                  className="px-2.5 py-1 text-xs rounded-full  whitespace-nowrap  box-shadow: 0px 0px 7px 0px #4F39F640 inset"
+                  className="px-2.5 py-1 text-xs rounded-full whitespace-nowrap"
                   style={{
                     ...FONTS.overdue_sub4,
                     color: COLORS.red,
@@ -86,8 +87,9 @@ rounded-xl p-4 sm:p-5 space-y-3"
                 >
                   11 days overdue
                 </span>
+
                 <span
-                  className="px-2.5 py-1 text-xs rounded-full  whitespace-nowrap  shadow-[inset_0_0_4px_#00000040]"
+                  className="px-2.5 py-1 text-xs rounded-full whitespace-nowrap shadow-[inset_0_0_4px_#00000040]"
                   style={{
                     ...FONTS.overdue_sub5,
                     color: COLORS.red,
@@ -97,8 +99,9 @@ rounded-xl p-4 sm:p-5 space-y-3"
                   Fine: ₹55
                 </span>
               </div>
+
               <p
-                className="text-sm text-gray-500"
+                className="text-sm"
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.sub_head,
@@ -108,39 +111,39 @@ rounded-xl p-4 sm:p-5 space-y-3"
               </p>
             </div>
 
-            <div className="flex gap-2 sm:gap-3 w-full md:w-auto">
+            
+            <div className="flex gap-2 sm:gap-3 w-full md:w-auto shrink-0">
               <button
                 onClick={onView}
-                className="flex-1 md:flex-none  hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                className="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-red-700"
                 style={{
                   background: BACKGROUND.bg_red,
+                  color: COLORS.white,
                 }}
               >
                 Pay Fine ₹55
               </button>
+
               <button
                 onClick={onView}
-                className="flex-1 md:flex-none shadow-[inset_0_0_7px_#00000059] hover:bg-gray-50 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                className="flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-[inset_0_0_7px_#00000059] hover:bg-gray-50"
               >
                 View Details
               </button>
             </div>
           </div>
 
+        
           <div
-            className="flex items-start gap-5  border-2 border-red-300 rounded-lg p-3 "
+            className="flex items-start gap-5 border-2 border-red-300 rounded-lg p-3"
             style={{
               background: BACKGROUND.bg_litepink,
             }}
           >
             <img src={warningicon} alt="alert" className="w-5 h-5 mt-0.5" />
-            <div
-              style={{
-                ...FONTS.section_column2,
-              }}
-            >
+
+            <div style={{ ...FONTS.section_column2 }}>
               <p
-                className="space-y-3"
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.alertoverdue_popup,
@@ -148,96 +151,60 @@ rounded-xl p-4 sm:p-5 space-y-3"
               >
                 Book Overdue!
               </p>
+
               <p
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.dark_red,
                 }}
               >
-                {" "}
                 Please return immediately. Fine: ₹55 (₹5/day × 11 days)
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 ">
+         
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-2 gap-x-6 text-sm">
               <div className="space-y-3">
-                <p
-                  style={{
-                    ...FONTS.section_column1,
-                    color: COLORS.gray,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                   Issue ID
                 </p>
-                <p
-                  style={{
-                    ...FONTS.section_column2,
-                    color: COLORS.black1,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
                   ISS-087
                 </p>
               </div>
+
               <div className="space-y-3">
-                <p
-                  style={{
-                    ...FONTS.section_column1,
-                    color: COLORS.gray,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                   Issue Date
                 </p>
-                <p
-                  style={{
-                    ...FONTS.section_column2,
-                    color: COLORS.black1,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
                   2024-01-12
                 </p>
               </div>
+
               <div className="space-y-3">
-                <p
-                  style={{
-                    ...FONTS.section_column1,
-                    color: COLORS.gray,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                   Due Date
                 </p>
-                <p
-                  style={{
-                    ...FONTS.section_column2,
-                    color: COLORS.red,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column2, color: COLORS.red }}>
                   2024-02-02
                 </p>
               </div>
-              <div className="space-y-3  ">
-                <p
-                  style={{
-                    ...FONTS.section_column1,
-                    color: COLORS.gray,
-                  }}
-                >
+
+              <div className="space-y-3">
+                <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                   Rack Location
                 </p>
-                <p
-                  style={{
-                    ...FONTS.section_column2,
-                    color: COLORS.black1,
-                  }}
-                >
+                <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
                   B-07
                 </p>
               </div>
             </div>
 
             <button
-              className="inline-flex items-center gap-2  hover:opacity-90  px-5 py-2 rounded-lg text-sm font-medium self-start sm:self-center transition-opacity"
+              className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-medium transition-opacity hover:opacity-90 self-start sm:self-center"
               style={{
                 ...FONTS.section_column3,
                 color: COLORS.white,

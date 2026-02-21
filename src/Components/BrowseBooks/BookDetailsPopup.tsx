@@ -12,30 +12,28 @@ interface Props {
 
 const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-4">
+    
       <div
-        className="w-[95%] max-w-lg rounded-xl  shadow-lg overflow-hidden"
-        style={{
-          background: BACKGROUND.bg_white,
-        }}
+        className="w-full max-w-sm sm:max-w-md md:max-w-lg 
+        rounded-xl shadow-lg overflow-hidden 
+        max-h-[90vh] flex flex-col"
+        style={{ background: BACKGROUND.bg_white }}
       >
+       
         <div
-          className="flex items-center justify-between  px-5 py-3"
-          style={{
-            background: BACKGROUND.browse_books,
-          }}
+          className="flex items-center justify-between px-4 sm:px-5 py-3"
+          style={{ background: BACKGROUND.browse_books }}
         >
           <div className="flex items-center gap-2">
             <div
-              className="flex h-8 w-8 items-center justify-center rounded-full "
-              style={{
-                background: BACKGROUND.bg_purple,
-              }}
+              className="flex h-8 w-8 items-center justify-center rounded-full"
+              style={{ background: BACKGROUND.bg_purple }}
             >
               <img src={whitebook} alt="book" className="h-4 w-4" />
             </div>
             <h2
-              className="font-semibold "
+              className="font-semibold text-sm sm:text-base"
               style={{
                 ...FONTS.page_heading,
                 color: COLORS.black1,
@@ -44,53 +42,37 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
               Book Details
             </h2>
           </div>
-          <button onClick={onClose} className="text-gray-500 ">
+
+          <button onClick={onClose}>
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="px-5 py-4 text-sm">
+       
+        <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-4 text-sm">
           <h3
-            className="text-lg font-semibold"
-            style={{
-              ...FONTS.sub_head1,
-            }}
+            className="text-base sm:text-lg font-semibold"
+            style={FONTS.sub_head1}
           >
             {book.title}
           </h3>
-          <p
-            className=" mb-2"
-            style={{
-              color: COLORS.sub_head,
-            }}
-          >
+
+          <p className="mb-2" style={{ color: COLORS.sub_head }}>
             by {book.author.replace("by ", "")}
           </p>
 
-          <div className="flex items-center gap-4 mb-3">
+          <div className="flex flex-wrap items-center gap-4 mb-3">
             <div className="flex items-center gap-1">
               <img src={star} alt="star" className="h-4 w-4" />
-              <span
-                style={{
-                  color: COLORS.close,
-                }}
-              >
-                {book.rating}
-              </span>
+              <span style={{ color: COLORS.close }}>{book.rating}</span>
             </div>
-            <p
-              className=""
-              style={{
-                color: COLORS.green,
-              }}
-            >
+            <p style={{ color: COLORS.green }}>
               {book.available} of 4 available
             </p>
           </div>
 
           <div
-            className="rounded-lg border border-[#99A1AF1A]
-     p-3 mb-5"
+            className="rounded-lg border border-[#99A1AF1A] p-3 mb-5 text-xs sm:text-sm"
             style={{
               ...FONTS.overdue_sub3,
               color: COLORS.black2,
@@ -101,96 +83,55 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
             timeless principles.
           </div>
 
-          <div className="grid grid-cols-2 gap-y-7 gap-x-6 text-sm  ">
+         
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-6 text-sm">
             <div>
-              <p
-                style={{
-                  ...FONTS.overdue_sub4,
-                  color: COLORS.gray,
-                }}
-              >
+              <p style={{ ...FONTS.overdue_sub4, color: COLORS.gray }}>
                 Book ID
               </p>
-              <p
-                style={{
-                  ...FONTS.Filter,
-                  color: COLORS.black1,
-                }}
-              >
-                BOOK-089
-              </p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>BOOK-089</p>
             </div>
+
             <div>
-              <p
-                style={{
-                  ...FONTS.overdue_sub4,
-                  color: COLORS.gray,
-                }}
-              >
+              <p style={{ ...FONTS.overdue_sub4, color: COLORS.gray }}>
                 Category
               </p>
-              <p
-                style={{
-                  ...FONTS.Filter,
-                  color: COLORS.black1,
-                }}
-              >
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>
                 {book.category}
               </p>
             </div>
+
             <div>
-              <p
-                style={{
-                  ...FONTS.overdue_sub4,
-                  color: COLORS.gray,
-                }}
-              >
-                ISBN
-              </p>
-              <p
-                style={{
-                  ...FONTS.Filter,
-                  color: COLORS.black1,
-                }}
-              >
+              <p style={{ ...FONTS.overdue_sub4, color: COLORS.gray }}>ISBN</p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>
                 978-0135957059
               </p>
             </div>
+
             <div>
-              <p
-                style={{
-                  ...FONTS.overdue_sub4,
-                  color: COLORS.gray,
-                }}
-              >
+              <p style={{ ...FONTS.overdue_sub4, color: COLORS.gray }}>
                 Rack Location
               </p>
-              <p
-                style={{
-                  ...FONTS.Filter,
-                  color: COLORS.black1,
-                }}
-              >
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>
                 {book.rack}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex gap-3 px-5 pb-5">
+       
+        <div className="flex flex-col sm:flex-row gap-3 px-4 sm:px-5 pb-5">
           <button
             onClick={onClose}
-            className="w-1/2 rounded-lg border border-[#99A1AF]
- py-2"
-            style={{
-              ...FONTS.section_column2,
-            }}
+            className="w-full sm:w-1/2 rounded-lg border border-[#99A1AF] py-2"
+            style={FONTS.section_column2}
           >
             Close
           </button>
+
           <button
             onClick={onRequest}
-            className="w-1/2 rounded-lg"
+            className="w-full sm:w-1/2 rounded-lg py-2"
             style={{
               ...FONTS.Request,
               background: BACKGROUND.bg_purple,

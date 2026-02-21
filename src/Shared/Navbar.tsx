@@ -24,10 +24,12 @@ const Navbar = () => {
     <div className="w-full py-2 sm:py-3">
       <div className="w-full">
         <div
-          className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 
-                     overflow-x-auto md:overflow-visible 
-                     rounded-full p-2 shadow-sm 
-                     whitespace-nowrap scrollbar-hide"
+          
+
+          className="flex items-center gap-2 sm:gap-4 lg:gap-8 
+             overflow-x-auto
+             whitespace-nowrap
+             rounded-full p-2 shadow-sm"
           style={{ background: BACKGROUND.bg_white }}
         >
           {navItems.map((item) => (
@@ -55,7 +57,6 @@ const Navbar = () => {
                     }}
                   />
 
-                
                   <span className="sm:hidden">
                     {item.name === "Browse Books"
                       ? "Browse"
@@ -70,7 +71,6 @@ const Navbar = () => {
                               : item.name}
                   </span>
 
-                 
                   <span className="hidden sm:flex items-center gap-1">
                     {item.name}
                     {item.count && (

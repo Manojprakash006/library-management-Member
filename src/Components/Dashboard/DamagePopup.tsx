@@ -1,5 +1,5 @@
 import React from "react";
-import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { FONTS, COLORS} from "../../UiConstants";
 import close from "../../assets/close.png";
 import warningicon from "../../assets/warningicon.png";
 import damage from "../../assets/damage.png";
@@ -19,7 +19,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
   
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[50vh]">
+      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[70vh]">
         <div className="flex items-center justify-between px-5 py-3 border-b">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
             Damage Book Details

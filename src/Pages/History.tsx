@@ -31,13 +31,14 @@ export default function ReadingHistory() {
           onBorrow={() => setShowRequestPopup(true)}
           onReview={() => setShowReviewPopup(true)}
         />
-        </div>
-        
+      </div>
 
+      <ReviewsSection
+        onViewReview={() => setShowReviewPopup(true)}
+        onEditReview={() => setShowEditPopup(true)}
+      />
+      <UserStats />
 
-        <ReviewsSection />
-        <UserStats />
-      
       {showPopup && <BookDetailsPopup onClose={() => setShowPopup(false)} />}
 
       {showRequestPopup && (
@@ -64,9 +65,21 @@ export default function ReadingHistory() {
         />
       )}
 
-      {showEditPopup && (
+      {/* {showEditPopup && (
         <EditReviewPopup onClose={() => setShowEditPopup(false)} />
+      )} */}
+
+      {showEditPopup && (
+        <EditReviewPopup
+          onClose={() => setShowEditPopup(false)}
+          onSave={() => {
+            setShowEditPopup(false);
+            setShowSuccessPopup(true);
+          }}
+        />
       )}
     </div>
   );
 }
+
+

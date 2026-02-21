@@ -5,7 +5,12 @@ import eye from "../../assets/eye.png";
 import edit from "../../assets/edit.png";
 import tick from "../../assets/tick.png";
 
-const ReviewsSection = () => {
+interface Props {
+  onViewReview: () => void;
+  onEditReview: () => void;
+}
+
+const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
   return (
     <div className="space-y-4">
       {[1, 2, 3].map((_, index) => (
@@ -104,6 +109,7 @@ const ReviewsSection = () => {
 
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
             <button
+              onClick={onViewReview}
               className="px-4 py-2 0 hover:bg-purple-700  rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
               style={{
                 ...FONTS.overdue_sub3,
@@ -115,6 +121,7 @@ const ReviewsSection = () => {
               View Full Review
             </button>
             <button
+              onClick={onEditReview}
               className="bg-gray-200 hover:bg-gray-300 text-gray-600 text-xs px-4 py-2 rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
               style={{
                 ...FONTS.overdue_sub3,
@@ -127,9 +134,8 @@ const ReviewsSection = () => {
             </button>
           </div>
         </div>
-        
       ))}
-   </div>
+    </div>
   );
 };
 

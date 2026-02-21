@@ -13,8 +13,9 @@ const DashboardLayout = () => {
   const [showToast, setShowToast] = useState(false);
 
   return (
+    
     <div
-      className=" flex flex-col w-full min-h-screen"
+      className="flex flex-col w-full min-h-screen overflow-x-hidden"
       style={{ background: BACKGROUND.bg_white }}
     >
       <div className="sticky top-0 z-50 bg-white">
@@ -22,7 +23,6 @@ const DashboardLayout = () => {
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
           style={{ background: BACKGROUND.bg_white }}
         >
-         
           <div className="flex items-center justify-between flex-wrap md:flex-nowrap gap-4">
             <div className="flex items-center gap-4">
               <div className="rounded-2xl  flex items-center justify-center">
@@ -46,8 +46,8 @@ const DashboardLayout = () => {
               </div>
             </div>
 
-         
-            <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap ml-auto">
+            
+            <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap">
               <div className="text-right">
                 <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
                   MEM-2024-0042
@@ -90,12 +90,12 @@ const DashboardLayout = () => {
         </div>
       </div>
 
-      <div className="flex-1 px-3 sm:px-4 md:px-6">
+     
+      <div className="flex-1 w-full px-3 sm:px-4 md:px-6 overflow-x-hidden">
         <div className="w-full p-4 sm:p-6">
           <Outlet />
         </div>
       </div>
-     
 
       {showToast && (
         <div

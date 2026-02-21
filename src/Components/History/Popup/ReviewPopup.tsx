@@ -15,7 +15,8 @@ interface Props {
 const ReviewPopup = ({ onClose, onEdit }: Props) => {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-175 rounded-xl overflow-hidden mx-4">
+      
+      <div className="bg-white w-full max-w-lg rounded-xl overflow-hidden mx-4 flex flex-col max-h-[90vh]">
         <div
           className="bg-green-100 px-5 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0"
           style={{
@@ -47,15 +48,12 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            className="text-gray-500 "
-          >
+          <button onClick={onClose} className="text-gray-500 ">
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-4 sm:space-y-5">
+        <div className="p-5 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1">
           <div
             className="border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-center gap-4"
             style={{

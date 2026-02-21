@@ -14,7 +14,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div
         className="bg-white w-full max-w-2xl rounded-lg border-b border-b-[#99A1AF]
- flex flex-col max-h-[50vh]"
+ flex flex-col max-h-[60vh]"
       >
         <div className="flex items-center justify-between px-5 py-3 border-b border-[#99A1AF]">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
