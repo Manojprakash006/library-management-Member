@@ -8,7 +8,7 @@ interface Props {
 
 const ConfirmLostPopup: React.FC<Props> = ({ onClose }) => {
   return (
-    <div className="bg-white w-full max-w-2xl rounded-lg flex flex-col max-h-[50vh]">
+    <div className="bg-white w-full max-w-2xl rounded-lg flex flex-col max-h-[60vh]">
       <div className="overflow-y-auto px-6 py-3 space-y-6 text-sm">
         <div className="flex items-center justify-between px-5 py-3 bg-[#EDF0F5] shrink-0">
           <h2

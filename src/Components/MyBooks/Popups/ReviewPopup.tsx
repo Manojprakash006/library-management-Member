@@ -23,7 +23,7 @@ export default function ReviewPopup({
    
 
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
-      <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg max-h-[50vh] flex flex-col mx-auto">
+      <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg max-h-[60vh] flex flex-col mx-auto">
         <div
           className="flex items-center justify-between  px-5 py-4"
           style={{
