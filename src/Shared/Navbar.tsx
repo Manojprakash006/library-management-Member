@@ -21,11 +21,9 @@ const navItems = [
 
 const Navbar = () => {
   return (
-    <div className="w-full py-2 sm:py-3">
+    <div className="w-full py-2 sm:py-3 sticky top-0 z-50">
       <div className="w-full">
         <div
-          
-
           className="flex items-center  justify-around gap-2 sm:gap-4 lg:gap-8 
              overflow-x-auto
              whitespace-nowrap

@@ -13,11 +13,11 @@ const DashboardLayout = () => {
   const [showToast, setShowToast] = useState(false);
 
   return (
-    
     <div
-      className="flex flex-col w-full min-h-screen overflow-x-hidden"
+      className="flex flex-col w-full min-h-screen "
       style={{ background: BACKGROUND.bg_white }}
     >
+     
       <div className="sticky top-0 z-50 bg-white">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
@@ -46,7 +46,6 @@ const DashboardLayout = () => {
               </div>
             </div>
 
-            
             <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap">
               <div className="text-right">
                 <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
@@ -90,8 +89,8 @@ const DashboardLayout = () => {
         </div>
       </div>
 
-     
-      <div className="flex-1 w-full px-3 sm:px-4 md:px-6 overflow-x-hidden">
+      
+      <div className="flex-1 w-full px-3 sm:px-4 md:px-6">
         <div className="w-full p-4 sm:p-6">
           <Outlet />
         </div>
