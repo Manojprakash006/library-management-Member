@@ -1,8 +1,8 @@
 
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import cancel from "../../assets/cancel.png";
-import close from "../assets/close.png";
-import warningicon from "../assets/warningicon.png";
+import close from "../../assets/close.png";
+import warningicon from "../../assets/warningicon.png";
 
 interface Props {
   onClose: () => void;
@@ -35,7 +35,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
             </h2>
           </div>
           <button
-            onClick={onclose}
+            onClick={onClose}
             className="p-1 "
           >
             <img src={close} alt="close" className="w-4 h-4" />

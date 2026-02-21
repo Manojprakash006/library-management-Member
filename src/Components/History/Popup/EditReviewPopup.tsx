@@ -13,134 +13,233 @@ interface Props {
 const EditReviewPopup = ({ onClose }: Props) => {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-2xl rounded-xl overflow-hidden">
-        
+      <div className="bg-white w-full max-w-175 rounded-xl overflow-hidden mx-4 flex flex-col max-h-[50vh]">
         <div
-          className="px-6 py-4 flex justify-between items-center"
-          style={{ background: BACKGROUND.bg_his_pop2 }}
+          className=" px-5 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-0"
+          style={{
+            background: BACKGROUND.bg_his_pop2,
+          }}
         >
           <div className="flex items-center gap-3">
-            <div className="bg-green-600 p-2 rounded-full">
-              <img src={review} className="w-4 h-4" />
+            <div className="bg-[linear-gradient(135deg,#00A63E_0%,#009966_100%)] p-2 rounded-full">
+              <img src={review} className="w-4 h-4" alt="review" />
             </div>
-            <h2 style={{ ...FONTS.sub_head, color: COLORS.black1 }}>
-              Edit Review
-            </h2>
+            <div>
+              <h2
+                className=" font-semibold text-base sm:text-lg"
+                style={{
+                  ...FONTS.sub_head,
+                  color: COLORS.black1,
+                }}
+              >
+                Your Review
+              </h2>
+              <p
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Review submitted on 2023-12-21
+              </p>
+            </div>
           </div>
 
-          <button onClick={onClose}>
-            <img src={close} className="w-4 h-4" />
+          <button onClick={onClose} className="text-gray-500 ">
+            <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
 
-      
-        <div className="p-6 space-y-5">
-        
+        <div className="p-5 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1">
           <div
-            className="border rounded-lg p-4 flex items-center gap-4"
-            style={{ background: BACKGROUND.bg_his_pop3 }}
+            className="border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-center gap-4"
+            style={{
+              background: BACKGROUND.bg_his_pop3,
+            }}
           >
             <div
-              className="p-3 rounded-lg"
-              style={{ background: BACKGROUND.bg_blue }}
+              className=" p-3 rounded-lg shrink-0"
+              style={{
+                background: BACKGROUND.bg_blue,
+              }}
             >
-              <img src={request} className="w-5 h-5" />
+              <img src={request} className="w-5 h-5" alt="book" />
             </div>
-
-            <div>
-              <p style={{ ...FONTS.Request, color: COLORS.black1 }}>
+            <div className="min-w-0">
+              <p
+                className=" truncate"
+                style={{
+                  ...FONTS.Request,
+                  color: COLORS.black1,
+                }}
+              >
                 The Pragmatic Programmer
               </p>
-              <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>
+              <p
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
                 Andrew Hunt
+              </p>
+              <p
+                style={{
+                  ...FONTS.cardsub_heading,
+                  color: COLORS.gray,
+                }}
+              >
+                Read: 2023-12-01 - 2023-12-20
               </p>
             </div>
           </div>
 
-        
           <div
-            className="border rounded-lg p-4"
-            style={{ background: BACKGROUND.bg_lightyellow }}
+            className=" border-[1.17px] border-[#FFF085] rounded-lg p-4"
+            style={{
+              background: BACKGROUND.bg_lightyellow,
+            }}
           >
-            <p style={{ ...FONTS.cardheading, color: COLORS.black2 }}>
-              Your Rating
-            </p>
-
-            <div className="flex gap-2 mt-2">
-              {[...Array(5)].map((_, i) => (
-                <img key={i} src={star} className="w-5 h-5" />
-              ))}
-            </div>
-          </div>
-
-          {/* Review Title */}
-          <div className="bg-[#F9FAFB] border rounded-lg p-4">
-            <p style={{ ...FONTS.cardheading, color: COLORS.black2 }}>
-              Review Title
-            </p>
-
-            <input
-              type="text"
-              defaultValue="Comprehensive guide to writing better code"
-              className="w-full mt-2 border rounded-md px-3 py-2 text-sm"
-            />
-          </div>
-
-          {/* Review Content */}
-          <div className="bg-white border rounded-lg p-4">
-            <p style={{ ...FONTS.cardheading, color: COLORS.black2 }}>
-              Your Review
-            </p>
-
-            <textarea
-              rows={4}
-              defaultValue="Incredibly thorough coverage of software construction..."
-              className="w-full mt-2 border rounded-md px-3 py-2 text-sm"
-            />
-          </div>
-
-         
-          <div
-            className="border rounded-lg p-4 flex items-start gap-3"
-            style={{ background: BACKGROUND.bg_lightgreen3 }}
-          >
-            <img src={tick} className="w-5 h-5 mt-1" />
-            <p style={{ ...FONTS.cardsub_heading, color: COLORS.green }}>
-              You recommended this book
-            </p>
-          </div>
-
-       
-          <div
-            className="border rounded-lg p-4 flex items-start gap-3"
-            style={{ background: BACKGROUND.bg_lightblue3 }}
-          >
-            <img src={alerticon1} className="w-5 h-5 mt-1" />
-            <p style={{ ...FONTS.cardsub_heading, color: COLORS.blue }}>
-              Review Status: Published
-            </p>
-          </div>
-
-       
-          <div className="flex gap-3 pt-4">
-            <button
-              onClick={onClose}
-              className="flex-1 py-2.5 rounded-md"
+            <p
+              className=" mb-2"
               style={{
-                background: BACKGROUND.bg_dark_gray,
+                ...FONTS.cardheading,
                 color: COLORS.black2,
               }}
             >
-              Cancel
-            </button>
+              Your Rating
+            </p>
+            <div className="flex items-center gap-2">
+              {[...Array(4)].map((_, i) => (
+                <img key={i} src={star} className="w-5 h-5" alt="star" />
+              ))}
+              <span className="text-base sm:text-lg font-semibold text-yellow-600">
+                5/5
+              </span>
+            </div>
+          </div>
 
-            <button
-              className="flex-1 py-2.5 rounded-md text-white"
+          <div className="bg-[#F9FAFB] border-[1.17px] border-[#E5E7EB] rounded-lg p-4">
+            <p
+              className=" mb-1"
               style={{
+                ...FONTS.cardheading,
+                color: COLORS.black2,
+              }}
+            >
+              Review Title
+            </p>
+            <p
+              style={{
+                ...FONTS.Request,
+                color: COLORS.black1,
+              }}
+            >
+              Comprehensive guide to writing better code
+            </p>
+          </div>
+
+          <div className="bg-white border-[1.17px] border-[#E9D4FF] rounded-lg p-4">
+            <p
+              style={{
+                ...FONTS.cardheading,
+                color: COLORS.black2,
+              }}
+            >
+              Your Review
+            </p>
+            <p
+              style={{
+                ...FONTS.historypara,
+                color: COLORS.black2,
+              }}
+            >
+              Incredibly thorough coverage of software construction. Some
+              sections feel a bit dated, but the core principles remain
+              relevant. Great reference book to have on your shelf.
+            </p>
+          </div>
+
+          <div
+            className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-start gap-3"
+            style={{
+              background: BACKGROUND.bg_lightgreen3,
+            }}
+          >
+            <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+            <div>
+              <p
+                style={{
+                  ...FONTS.cardheading,
+                  color: COLORS.green3,
+                }}
+              >
+                You recommended this book
+              </p>
+              <p
+                style={{
+                  ...FONTS.cardsub_heading,
+                  color: COLORS.green,
+                }}
+              >
+                You marked this book as recommended to other readers
+              </p>
+            </div>
+          </div>
+
+          <div
+            className=" border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-start gap-3"
+            style={{
+              background: BACKGROUND.bg_lightblue3,
+            }}
+          >
+            <img
+              src={alerticon1}
+              className="w-5 h-5 mt-1 shrink-0"
+              alt="alert"
+            />
+            <div>
+              <p
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.blue_text2,
+                }}
+              >
+                Review Status: Published
+              </p>
+              <p
+                style={{
+                  ...FONTS.cardsub_heading,
+                  color: COLORS.blue,
+                }}
+              >
+                Your review is visible to other library members and helps them
+                discover great books!
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+            <button
+              onClick={onClose}
+              className="flex-1  hover:bg-gray-300  py-2.5 rounded-md transition-colors"
+              style={{
+                ...FONTS.overdue_sub3_pop,
+                color: COLORS.black2,
+                background: BACKGROUND.bg_dark_gray,
+              }}
+            >
+              Close
+            </button>
+            <button
+              className="flex-1    py-2.5 rounded-md transition-colors"
+              style={{
+                ...FONTS.overdue_sub3_pop,
+                color: COLORS.white,
                 background: BACKGROUND.bg_his_pop4,
               }}
             >
-              Save Changes
+              Edit Review
             </button>
           </div>
         </div>

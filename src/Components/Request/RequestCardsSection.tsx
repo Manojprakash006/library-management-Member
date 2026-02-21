@@ -1,4 +1,3 @@
-
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 
 interface Props {
@@ -17,7 +16,7 @@ const RequestCardsSection = ({
   onViewDecline,
 }: Props) => {
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pt-1 ">
       {/* card1  */}
       <div
         className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
@@ -416,7 +415,6 @@ const RequestCardsSection = ({
       </div>
     </div>
   );
-
 };
 
 export default RequestCardsSection;

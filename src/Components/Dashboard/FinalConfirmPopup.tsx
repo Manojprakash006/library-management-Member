@@ -9,7 +9,7 @@ interface Props {
 
 const FinalConfirmPopup: React.FC<Props> = ({ onClose }) => {
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-[70] p-4">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-70 p-4">
       <div className="bg-white w-full max-w-md rounded-lg shadow-xl flex flex-col">
         
         <div className="flex items-center justify-between px-5 py-3 border-b border-[#E5E7EB]">

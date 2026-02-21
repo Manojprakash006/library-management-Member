@@ -7,7 +7,7 @@ import tick from "../../assets/tick.png";
 
 const ReviewsSection = () => {
   return (
-    <div className="-mx-6 md:-mx-8 space-y-4">
+    <div className="space-y-4">
       {[1, 2, 3].map((_, index) => (
         <div
           key={index}
@@ -127,8 +127,9 @@ const ReviewsSection = () => {
             </button>
           </div>
         </div>
+        
       ))}
-    </div>
+   </div>
   );
 };
 

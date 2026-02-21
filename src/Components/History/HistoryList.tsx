@@ -12,7 +12,7 @@ interface Props {
 
  const HistoryList = ({ onView, onBorrow, onReview }: Props) => {
   return (
-    <div className="-mx-6 md:-mx-8 space-y-4">
+    <div className=" space-y-3">
       {[1, 2, 3].map((_, index) => (
         <div
           key={index}

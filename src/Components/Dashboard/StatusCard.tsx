@@ -48,13 +48,13 @@ const cards = [
 
 
   return (
-    <div className="-mx-4 md:-mx-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+    
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-6">
         {cards.map((item, index) => (
           <div
             key={index}
             className={`${item.bg} text-white rounded-xl p-6
-             w-full min-h-[150px]
+             w-full min-h-37.5
              flex flex-col justify-between`}
           >
             <div className="flex justify-between items-start">
@@ -88,7 +88,7 @@ const cards = [
           </div>
         ))}
       </div>
-    </div>
+   
   );
 }
 

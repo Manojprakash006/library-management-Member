@@ -20,7 +20,7 @@ export default function BrowsePage() {
   
 
   return (
-    <div className="min-h-screen bg-white p-4 sm:p-6">
+   <div className=" space-y-6  ">
       <StatsCards />
 
       <BrowseHeader searchText={searchText} setSearchText={setSearchText} />

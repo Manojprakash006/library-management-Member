@@ -8,29 +8,64 @@ interface Props {
 
 const SuccessPopup = ({ onClose }: Props) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="w-full max-w-lg bg-white rounded-xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
+      <div className="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
         <div
-          className="flex justify-between px-5 py-4"
-          style={{ background: BACKGROUND.bg_success }}
+          className="flex items-center justify-between  px-5 py-4"
+          style={{
+            background: BACKGROUND.bg_success,
+          }}
         >
-          <div className="flex items-center gap-2">
-            <img src={tick} className="w-5 h-5" />
-            <h2 style={{ ...FONTS.page_heading }}>Success!</h2>
+          <div className="flex items-center gap-3">
+            <img src={tick} className="w-5 h-5" alt="tick" />
+            <h2
+              className=""
+              style={{
+                ...FONTS.page_heading,
+                color: COLORS.black1,
+              }}
+            >
+              Success!
+            </h2>
           </div>
-
-          <button onClick={onClose}>
-            <img src={close} className="w-4 h-4" />
+          <button
+            onClick={onClose}
+            className="p-1 hover:bg-green-200 rounded-full"
+          >
+            <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5">
+          <div
+            className="flex items-start gap-3  border-[#00C950]  rounded-lg p-4 text-sm "
+            style={{
+              ...FONTS.overdue_sub3,
+              color: COLORS.green,
+              background: BACKGROUND.bg_lightgreen,
+            }}
+          >
+            <img src={tick} className="w-4 h-4 mt-1 shrink-0" alt="tick" />
+            <p>
+              Book Request Submitted Successfully! You Will BE NOtified When{" "}
+              <span className="font-semibold">
+                "WORKING Effectively With LEgacy Code"{" "}
+              </span>{" "}
+              is Ready to Pickup
+            </p>
+          </div>
+        </div>
+
+        <div className="p-5 pt-0">
           <button
             onClick={onClose}
-            className="w-full py-2.5 text-white rounded-lg"
-            style={{ background: BACKGROUND.bg_green }}
+            className="w-full  hover:bg-green-700  py-2.5 rounded-lg text-sm font-medium transition-colors"
+            style={{
+              background: BACKGROUND.bg_green,
+              color: COLORS.white,
+            }}
           >
-            Close
+            Cancel
           </button>
         </div>
       </div>

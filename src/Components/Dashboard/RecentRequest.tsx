@@ -28,7 +28,7 @@ const RecentRequest = () => {
   ];
 
   return (
-    <div className="-mx-3 md:-mx-5">
+    
       <div
         className=" rounded-xl shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] p-4 space-y-4"
         style={{
@@ -144,7 +144,7 @@ const RecentRequest = () => {
           </div>
         ))}
       </div>
-    </div>
+ 
   );
 };
 
