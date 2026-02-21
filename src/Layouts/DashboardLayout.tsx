@@ -1,6 +1,3 @@
-
-
-
 import { Outlet } from "react-router-dom";
 import header from "../assets/header.png";
 import Navbar from "../Shared/Navbar";
@@ -8,22 +5,25 @@ import logoutIcon from "../assets/logout.png";
 import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import picture from "../assets/pictute.png";
 import { useNavigate } from "react-router-dom";
-
+import { useState } from "react";
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
 
+  const [showToast, setShowToast] = useState(false);
+
   return (
     <div
-      className="w-full min-h-screen overflow-y-hidden"
+      className=" flex flex-col w-full min-h-screen"
       style={{ background: BACKGROUND.bg_white }}
     >
-      <div className="fixed top-0 left-0 right-0 z-50">
+      <div className="sticky top-0 z-50 bg-white">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
           style={{ background: BACKGROUND.bg_white }}
         >
-          <div className="flex items-center justify-between flex-wrap gap-4">
+         
+          <div className="flex items-center justify-between flex-wrap md:flex-nowrap gap-4">
             <div className="flex items-center gap-4">
               <div className="rounded-2xl  flex items-center justify-center">
                 <img src={header} alt="logo" className="w-15 h-12.5" />
@@ -46,7 +46,8 @@ const DashboardLayout = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 sm:gap-6 flex-wrap sm:flex-nowrap ml-auto overflow-hidden">
+         
+            <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap ml-auto">
               <div className="text-right">
                 <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
                   MEM-2024-0042
@@ -68,6 +69,13 @@ const DashboardLayout = () => {
               />
 
               <button
+                onClick={() => {
+                  setShowToast(true);
+                  setTimeout(() => {
+                    setShowToast(false);
+                    navigate("/");
+                  }, 2000);
+                }}
                 className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:text-base rounded-lg border border-[#D12323]"
                 style={{ background: BACKGROUND.bg_red, color: COLORS.white }}
               >
@@ -78,20 +86,35 @@ const DashboardLayout = () => {
         </div>
 
         <div className="px-3 sm:px-4 md:px-6">
-          <Navbar  />
+          <Navbar />
         </div>
       </div>
 
-      <div
-        className="w-full px-3 sm:px-4 md:px-6"
-        style={{ paddingTop: "140px" }}
-      >
-        <div className="w-full p-4 mt-10 sm:p-6 overflow-y-hidden">
+      <div className="flex-1 px-3 sm:px-4 md:px-6">
+        <div className="w-full p-4 sm:p-6">
           <Outlet />
         </div>
       </div>
+     
+
+      {showToast && (
+        <div
+          className="fixed top-5 right-5  px-6 py-3 rounded-lg shadow-lg z-999"
+          style={{ background: BACKGROUND.bg_green, color: COLORS.white }}
+        >
+          Logged out successfully
+        </div>
+      )}
     </div>
   );
 };
 
 export default DashboardLayout;
+
+
+
+
+
+
+
+

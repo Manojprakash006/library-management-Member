@@ -19,6 +19,7 @@ const AppRoutes = () => {
         <Route index element={<Dashboard />} />
 
         <Route path="dashboard" element={<Dashboard />} />
+
         <Route path="profile" element={<ProfileDashboard />} />
         <Route path="books" element={<Books />} />
         <Route path="my-books" element={<MyBooks />} />

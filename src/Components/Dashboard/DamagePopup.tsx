@@ -3,17 +3,23 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import close from "../../assets/close.png";
 import warningicon from "../../assets/warningicon.png";
 import damage from "../../assets/damage.png";
+import { useState } from "react";
 
 
 interface Props {
   onClose: () => void;
-  onProcess: () => void;
+  onProcess: (type: "damaged" | "lost") => void;
 }
 
 const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
+
+  const [selectedType, setSelectedType] = useState<"damaged" | "lost" | null>(
+    null,
+  );
+  
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col">
+      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[50vh]">
         <div className="flex items-center justify-between px-5 py-3 border-b">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
             Damage Book Details
@@ -24,7 +30,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto">
+        <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto flex-1">
           <div>
             <h2
               className="text-base font-semibold text-gray-900"
@@ -255,11 +261,17 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
             <div
-              className="border border-[#E7000B]
- rounded-md p-3 text-xs bg-white"
+              onClick={() => setSelectedType("lost")}
+              className={`cursor-pointer rounded-md p-4 text-xs transition-all bg-white
+    ${
+      selectedType === "lost"
+        ? "border border-[#E7000B] shadow-[inset_0px_0px_14px_0px_#E7000B]"
+        : "border border-gray-300"
+    }
+  `}
             >
               <div
-                className="flex items-center gap-2 "
+                className="flex items-center gap-2"
                 style={{
                   ...FONTS.Know_js,
                 }}
@@ -267,8 +279,9 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 <img src={warningicon} className="w-4 h-4" alt="" />
                 Lost
               </div>
+
               <p
-                className=" mt-2"
+                className="mt-2"
                 style={{
                   ...FONTS.overdue_sub3,
                 }}
@@ -276,13 +289,19 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 Book has been lost or reported as theft
               </p>
             </div>
+
             <div
-              className="border border-[#F0B100]
-           rounded-md p-3 text-xs  shadow-[inset_0px_0px_14px_0px_#F0B100]
-        bg-white"
+              onClick={() => setSelectedType("damaged")}
+              className={`cursor-pointer rounded-md p-4 text-xs transition-all bg-white
+    ${
+      selectedType === "damaged"
+        ? "border-[#F0B100] shadow-[inset_0px_0px_14px_0px_#F0B100]"
+        : "border-gray-300 border"
+    }
+  `}
             >
               <div
-                className="flex items-center gap-2 "
+                className="flex items-center gap-2"
                 style={{
                   ...FONTS.Know_js,
                 }}
@@ -290,8 +309,9 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 <img src={damage} className="w-4 h-4" alt="" />
                 DAMAGED
               </div>
+
               <p
-                className=" mt-2"
+                className="mt-2"
                 style={{
                   ...FONTS.overdue_sub3,
                 }}
@@ -300,7 +320,6 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
               </p>
             </div>
           </div>
-
           <div className="mt-3">
             <h3
               className=" mb-2"
@@ -339,15 +358,23 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
           </button>
 
           <button
-            onClick={onProcess}
-            className="px-8 py-2 text-xs rounded-md"
-            style={{
-              ...FONTS.requestbutton,
-              color: COLORS.white,
-              background: BACKGROUND.bg_red,
+            disabled={!selectedType}
+            onClick={() => {
+              if (selectedType) {
+                onProcess(selectedType);
+              }
             }}
+            className={`px-5 py-2 rounded-md text-white transition-all duration-200
+    ${
+      selectedType === "lost"
+        ? "bg-red-600 "
+        : selectedType === "damaged"
+          ? "bg-yellow-500 "
+          : "bg-gray-400 cursor-not-allowed"
+    }
+  `}
           >
-            Processed
+            Proceed
           </button>
         </div>
       </div>
@@ -356,3 +383,5 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
 };
 
 export default DamagePopup;
+
+

@@ -5,9 +5,10 @@ import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 
 type Props = {
   onClose: () => void;
+  onPayFine: () => void;
 };
 
-export default function OverdueDetailsPopup({ onClose }: Props) {
+export default function OverdueDetailsPopup({ onClose, onPayFine }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -299,6 +300,7 @@ export default function OverdueDetailsPopup({ onClose }: Props) {
           </button>
 
           <button
+            onClick={onPayFine}
             className="w-1/2 hover:bg-red-700 rounded-lg py-2 text-sm font-medium"
             style={{
               ...FONTS.requestbutton,

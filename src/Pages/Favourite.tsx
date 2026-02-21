@@ -51,7 +51,7 @@ const stats = [
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-white p-4 sm:p-6">
+    <div className=" bg-white p-4  space-y-2  sm:p-6">
       <div className="flex items-center gap-3 -ml-9">
         <img src={blueheart} alt="icon" className="w-6 h-6" />
         <h1
@@ -73,9 +73,9 @@ export default function App() {
         />
       </div>
 
-      {/* status */}
-      <div className="-mx-6 md:-mx-10">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+     
+      <div className="space-y-4 pt-4  -mx-3 sm:-mx-4 md:-mx-6 px-3 sm:px-4 md:px-6 ">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 ">
           {stats.map((item) => (
             <div
               key={item.id}

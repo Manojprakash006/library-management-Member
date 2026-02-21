@@ -5,12 +5,12 @@ import alerticon from "../../assets/alerticon.png";
 import finealert from "../../assets/finealert.png";
 
 type Props = {
-  onViewDetails: () => void;
+  onViewDetails: (type: "damaged" | "lost") => void;
 };
 
 const OverdueSection = ({ onViewDetails }: Props) => {
   return (
-    <div className="-mx-3 md:-mx-5">
+   
       <div
         className=" rounded-xl p-4 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] space-y-8"
         style={{
@@ -48,7 +48,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
 
         {/* card1 */}
         <div
-          className="  shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg p-4 space-y-3"
+          className="  shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg p-4 "
           style={{ background: BACKGROUND.bg_litepink }}
         >
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
@@ -102,7 +102,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
                 Pay Fine ₹55
               </button>
               <button
-                onClick={onViewDetails}
+                onClick={() => onViewDetails("damaged")}
                 className=" text-xs px-3 py-1.5   shadow-[inset_0_0_7px_rgba(0,0,0,0.35)]  rounded-md  sm:mt-2 mt-0"
                 style={{
                   ...FONTS.overdue_sub3,
@@ -226,7 +226,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
 
         {/* card2 */}
         <div
-          className="  shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg p-4 space-y-3"
+          className="  shadow-[inset_0px_0px_4px_0px_#E7000B] rounded-lg p-4 "
           style={{ background: BACKGROUND.bg_litepink }}
         >
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3">
@@ -280,7 +280,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
                 Pay Fine ₹55
               </button>
               <button
-                onClick={onViewDetails}
+                onClick={() => onViewDetails("lost")}
                 className=" text-xs px-3 py-1.5   shadow-[inset_0_0_7px_rgba(0,0,0,0.35)]  rounded-md  sm:mt-2 mt-0"
                 style={{
                   ...FONTS.overdue_sub3,
@@ -438,7 +438,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
           </p>
         </div>
       </div>
-    </div>
+   
   );
 };
 

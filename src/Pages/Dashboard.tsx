@@ -8,26 +8,34 @@ import UserStats from "../Components/Dashboard/userStatus";
 import BookDetailsPopup from "../Components/Dashboard/BooksDetailspopup";
 import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
 import DamagePopup from "../Components/Dashboard/DamagePopup";
-import ConfirmLostPopup from "../Components/Dashboard/ConfirmLostPopup";
+
 import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
 
 
 
 const DashboardTop = () => {
+  const [damageType, setDamageType] = useState<"damaged" | "lost" | null>(null);
   const [showPopup, setShowPopup] = useState(false);
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [showDamagePopup, setShowDamagePopup] = useState(false);
-  const [showConfirmLost, setShowConfirmLost] = useState(false);
+  
   const [showFinalConfirm, setShowFinalConfirm] = useState(false);
 
 
   return (
-    <div className="space-y-6 ">
+    <div className="   space-y-6  ">
       <StatsCards />
 
-      <OverdueAlert onView={() => setShowPopup(true)} />
+      <OverdueAlert />
 
-      <OverdueSection onViewDetails={() => setShowDamagePopup(true)} />
+      
+
+      <OverdueSection
+        onViewDetails={(type) => {
+          setDamageType(type);
+          setShowDamagePopup(true);
+        }}
+      />
 
       <RecentRequests />
 
@@ -44,8 +52,11 @@ const DashboardTop = () => {
         />
       )}
 
+      
+
       {showConfirmPopup && (
         <ConfirmPopup
+          damageType={damageType}
           onClose={() => setShowConfirmPopup(false)}
           onConfirm={() => {
             setShowConfirmPopup(false);
@@ -54,19 +65,20 @@ const DashboardTop = () => {
         />
       )}
 
+      
+
       {showDamagePopup && (
         <DamagePopup
           onClose={() => setShowDamagePopup(false)}
-          onProcess={() => {
+          onProcess={(type) => {
+            setDamageType(type);
             setShowDamagePopup(false);
             setShowConfirmPopup(true);
           }}
         />
       )}
 
-      {showConfirmLost && (
-        <ConfirmLostPopup onClose={() => setShowConfirmLost(false)} />
-      )}
+      
 
       {showFinalConfirm && (
         <FinalConfirmPopup onClose={() => setShowFinalConfirm(false)} />

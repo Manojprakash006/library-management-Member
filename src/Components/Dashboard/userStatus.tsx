@@ -42,7 +42,7 @@ const FooterStatusCard = () => {
   ];
 
   return (
-    <div className="-mx-3 md:-mx-5">
+    
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div
@@ -73,7 +73,7 @@ const FooterStatusCard = () => {
           </div>
         ))}
       </div>
-    </div>
+   
   );
 };
 

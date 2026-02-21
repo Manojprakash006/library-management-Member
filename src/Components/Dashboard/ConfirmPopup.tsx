@@ -5,10 +5,11 @@ import close from "../../assets/close.png";
 interface Props {
   onClose: () => void;
   onConfirm: () => void;
+  damageType: "damaged" | "lost" | null;
 }
 
 
-const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm }) => {
+const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div
@@ -314,7 +315,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm }) => {
                     color: COLORS.black1,
                   }}
                 >
-                  Damaged
+                  {damageType === "lost" ? "Lost" : "Damaged"}
                 </span>
               </div>
               <div className="flex justify-between px-3 py-3  border-b border-b-[#90A1B9]">
@@ -377,8 +378,6 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm }) => {
         </div>
 
         <div className="text-center px-6 py-4 ">
-         
-
           <button
             onClick={onConfirm}
             className="px-6 py-2 text-xs rounded-md"

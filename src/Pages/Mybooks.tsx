@@ -10,6 +10,9 @@ import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
 import ReviewPopup from "../Components/MyBooks/Popups/ReviewPopup";
 import BookDetailsPopup from "../Components/MyBooks/Popups/BookDetailsPopup";
 import OverdueDetailsPopup from "../Components/MyBooks/Popups/OverdueDetailsPopup";
+
+import FinePaidpopup from"../Components/MyBooks/Popups/FinePaidpopup"
+import OverdueViewDetailsPopup from "../Components/MyBooks/Popups/OverdueViewDetailsPopup";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 
 
@@ -19,15 +22,18 @@ export default function MyBooks() {
   const [showReview, setShowReview] = useState(false);
   const [showBookDetails, setShowBookDetails] = useState(false);
   const [showOverdueDetails, setShowOverdueDetails] = useState(false);
+  const [showFinePaid, setShowFinePaid] = useState(false);
+  
+  const [showOverdueViewDetails, setShowOverdueViewDetails] = useState(false);
 
   const [rating, setRating] = useState(0);
 
   return (
-    <div className="min-h-screen p-4 space-y-6">
+    <div className="  space-y-6">
       <StatsCards />
-      <div className="-mx-6 md:-mx-10">
+     
         <div
-          className="  rounded-lg px-4 py-3 flex items-center gap-2 mb-6  mt-5  w-full sm:w-auto"
+          className="  rounded-lg px-4 py-3 flex items-center  gap-2   w-full "
           style={{
             background: BACKGROUND.bg_lightblue,
           }}
@@ -50,8 +56,9 @@ export default function MyBooks() {
           onReview={() => setShowReview(true)}
         />
 
-        <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
-
+        <div className="">
+          <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
+        </div>
         <UserStats />
 
         {showRenew && (
@@ -91,10 +98,26 @@ export default function MyBooks() {
         )}
 
         {showOverdueDetails && (
-          <OverdueDetailsPopup onClose={() => setShowOverdueDetails(false)} />
+          <OverdueDetailsPopup
+            onClose={() => setShowOverdueDetails(false)}
+            onPayFine={() => {
+              setShowOverdueDetails(false);
+              setShowFinePaid(true);
+            }}
+          />
+        )}
+
+        {showFinePaid && (
+          <FinePaidpopup onClose={() => setShowFinePaid(false)} />
+        )}
+
+        {showOverdueViewDetails && (
+          <OverdueViewDetailsPopup
+            onClose={() => setShowOverdueViewDetails(false)}
+          />
         )}
       </div>
-    </div>
+   
   );
 }
 

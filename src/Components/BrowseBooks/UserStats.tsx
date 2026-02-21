@@ -46,7 +46,7 @@ import profile from "../../assets/profile.png";
       },
     ];
   return (
-    <div className="-mx-9 md:-mx-11">
+    
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div
@@ -77,7 +77,7 @@ import profile from "../../assets/profile.png";
           </div>
         ))}
       </div>
-    </div>
+   
   );
 }
 export default UserStats

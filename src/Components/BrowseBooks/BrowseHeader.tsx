@@ -18,7 +18,7 @@ const BrowseHeader = ({ searchText, setSearchText }: Props) => {
   const [isBlueSearch, setIsBlueSearch] = useState(true);
 
   return (
-    <div className="-mx-9 md:-mx-11">
+  
       <div
         className="rounded-lg px-4 py-4 flex flex-col gap-3 mb-6 mt-5 w-full sm:w-auto"
         style={{ background: BACKGROUND.bg_lightblue }}
@@ -33,7 +33,7 @@ const BrowseHeader = ({ searchText, setSearchText }: Props) => {
           </h1>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 w-full max-w-7xl ml-0">
+        <div className="flex flex-col sm:flex-row gap-3 w-full">
           <div className="relative grow">
             <input
               type="text"
@@ -51,7 +51,7 @@ const BrowseHeader = ({ searchText, setSearchText }: Props) => {
           </div>
         </div>
       </div>
-    </div>
+    
   );
 };
 

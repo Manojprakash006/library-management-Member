@@ -5,13 +5,11 @@ import doller from "../../assets/doller.png";
 import clockwhite from "../../assets/clock white.png";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 
-type Props = {
-  onView: () => void;
-};
 
-const OverdueAlert = ({ onView }: Props) => {
+
+const OverdueAlert = () => {
   return (
-    <div className="-mx-4 md:-mx-6">
+    
       <div
         className="rounded-xl p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
         style={{ background: BACKGROUND.bg_red, color: COLORS.white }}
@@ -60,20 +58,8 @@ const OverdueAlert = ({ onView }: Props) => {
             </div>
           </div>
         </div>
-
-        {/* <button
-          onClick={onView}
-          className="px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-red-100 transition w-full sm:w-auto text-center"
-          style={{
-            ...FONTS.requestbutton,
-            color: COLORS.red,
-            background: BACKGROUND.bg_white,
-          }}
-        >
-          View Overdue Books
-        </button> */}
       </div>
-    </div>
+   
   );
 };
 

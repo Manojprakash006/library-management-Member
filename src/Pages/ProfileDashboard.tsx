@@ -186,22 +186,43 @@ const ProfileDashboard = () => {
   ];
 
   return (
-    <div className="space-y-8 px-4 sm:px-6 lg:px-0">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+    <div className="space-y-8 px-4 sm:px-6 lg:px-0 ">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
         {cards.map((item, index) => (
           <div
             key={index}
-            className={`${item.bg}  rounded-xl p-4 min-h-30`}
-            style={{
-              color: COLORS.white,
-            }}
+            className={`${item.bg} text-white rounded-xl p-4
+                 w-full min-h-35
+                  flex flex-col justify-between`}
           >
             <div className="flex justify-between items-start">
-              <img src={item.icon} className="w-6 h-6" />
-              <h2 className="text-2xl font-bold">{item.value}</h2>
+              <img
+                src={item.icon}
+                className="w-7 h-7"
+                alt=""
+                aria-hidden="true"
+              />
+
+              <span className="text-2xl font-bold leading-tight">
+                {item.value}
+              </span>
             </div>
-            <p className="text-sm font-medium mt-4">{item.title}</p>
-            <p className="text-xs mt-1 opacity-90">{item.subtitle}</p>
+
+            <div className="mt-2">
+              <p
+                className="text-sm font-medium leading-tight"
+                style={{ ...FONTS.cardheading }}
+              >
+                {item.title}
+              </p>
+
+              <p
+                className="text-xs opacity-90 leading-tight mt-0.5"
+                style={{ ...FONTS.cardsub_heading }}
+              >
+                {item.subtitle}
+              </p>
+            </div>
           </div>
         ))}
       </div>
@@ -214,7 +235,7 @@ const ProfileDashboard = () => {
           }}
         >
           <h2
-            className=" sm:text-2xl lg:text-3xl font-semibold  ml-28 sm:ml-32"
+            className=" sm:text-2xl lg:text-3xl font-semibold  ml-0 sm:ml-32"
             style={{
               ...FONTS.maincontent,
               color: COLORS.white,
@@ -245,7 +266,7 @@ const ProfileDashboard = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4   ml-28 sm:ml-32">
-            <div className="relative z-10 flex items-center gap-2 -mt-18 ml-0">
+            <div className="relative z-10 flex items-center gap-2 mt-2 sm:-mt-18">
               <img src={mail} className="w-4 h-4" />
 
               <p
@@ -260,7 +281,7 @@ const ProfileDashboard = () => {
             </div>
 
             <span
-              className=" text-xs px-4 py-1 rounded-full font-medium  -mt-20 w-fit"
+              className="text-xs px-4 py-1 rounded-full font-medium mt-2 sm:-mt-20 w-fit"
               style={{
                 ...FONTS.overdue_sub3,
                 color: COLORS.green,
@@ -273,7 +294,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-      {/* status */}
+      
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {statsData.map((item) => (
           <div
@@ -735,7 +756,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-      {/* ststus */}
+     
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
         {stats.map((item) => (
           <div

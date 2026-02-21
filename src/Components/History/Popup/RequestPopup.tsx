@@ -1,6 +1,7 @@
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 import send from "../../../assets/send.png";
 import close from "../../../assets/close.png";
+import alerticon1 from "../../../assets/alerticon1.png";
 
 interface Props {
   onClose: () => void;
@@ -10,31 +11,206 @@ interface Props {
 const RequestPopup = ({ onClose, onSubmit }: Props) => {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-2xl rounded-xl overflow-hidden">
+      <div className="bg-white w-full max-w-175 rounded-xl shadow-xl overflow-hidden mx-4">
         <div
-          className="px-6 py-4 flex justify-between items-center"
-          style={{ background: BACKGROUND.bg_his_pop1 }}
+          className=" px-5 sm:px-6 py-4 flex justify-between items-center"
+          style={{
+            background: BACKGROUND.bg_his_pop1,
+          }}
         >
-          <div className="flex items-center gap-3">
-            <img src={send} className="w-5 h-5" />
-            <h2 style={{ ...FONTS.sub_head, color: COLORS.black1 }}>
+          <div className="flex  items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-[#9810FA] flex items-center justify-center">
+              <img src={send} className="w-5 h-5 sm:w-6 sm:h-6" alt="send" />
+            </div>
+
+            <h2
+              className=" font-semibold text-base sm:text-lg"
+              style={{
+                ...FONTS.sub_head,
+                color: COLORS.black1,
+              }}
+            >
               Request Book
             </h2>
           </div>
 
-          <button onClick={onClose}>
-            <img src={close} className="w-4 h-4" />
+          <button
+            onClick={onClose}
+            className="text-gray-500 "
+          >
+            <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-6">
-          <button
-            onClick={onSubmit}
-            className="w-full text-white py-2.5 rounded-md"
-            style={{ background: BACKGROUND.bg_purple }}
+        <div className="p-5 sm:p-6 space-y-5 sm:space-y-6">
+          <div
+            className=" border-t-[1.17px] border-t-[#BEDBFF] rounded-lg p-3 sm:p-4"
+            style={{
+              background: BACKGROUND.bg_lightblue3,
+            }}
           >
-            Submit Request
-          </button>
+            <div className="flex items-start gap-3">
+              <img
+                src={alerticon1}
+                className="w-5 h-5 mt-0.5 shrink-0"
+                alt="alert"
+              />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.overdue_sub3,
+                    color: COLORS.blue_text,
+                  }}
+                >
+                  Request Information
+                </p>
+                <p
+                  className=" sm:text-sm  mt-1"
+                  style={{
+                    ...FONTS.overdue_sub3,
+                    color: COLORS.text_blue1,
+                  }}
+                >
+                  Your request will be reviewed by the library staff. You'll be
+                  notified via email once approved.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3 sm:space-y-4 text-sm">
+            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Book Title:
+              </span>
+              <span
+                className="font-medium text-gray-800"
+                style={{
+                  ...FONTS.cardheading,
+                  color: COLORS.black1,
+                }}
+              >
+                Working Effectively with Legacy Code
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Author:
+              </span>
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black1,
+                }}
+              >
+                Michael Feathers
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Category:
+              </span>
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black1,
+                }}
+              >
+                Software Engineering
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Availability:
+              </span>
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.green,
+                }}
+              >
+                3 of 5 available
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Rack Location:
+              </span>
+              <span
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black1,
+                }}
+              >
+                B-11
+              </span>
+            </div>
+
+            <div>
+              <label
+                className=" sm:text-sm"
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.black2,
+                }}
+              >
+                Request Type
+              </label>
+              <input
+                type="text"
+                placeholder="Enter request type..."
+                className="w-full mt-2 border border-gray-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+            <button
+              onClick={onClose}
+              className="flex-1  hover:bg-gray-300  py-2.5 rounded-md transition-colors"
+              style={{
+                ...FONTS.overdue_sub3_pop,
+                background: BACKGROUND.bg_dark_gray,
+              }}
+            >
+              Cancel
+            </button>
+            <button
+              onClick={onSubmit}
+              className="flex-1   text-white py-2.5 rounded-md transition-colors"
+              style={{
+                ...FONTS.overdue_sub3_pop,
+                background: BACKGROUND.bg_purple,
+              }}
+            >
+              Submit Request
+            </button>
+          </div>
         </div>
       </div>
     </div>
