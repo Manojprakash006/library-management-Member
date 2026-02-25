@@ -1,5 +1,4 @@
 
-
 import { NavLink } from "react-router-dom";
 
 import dashboardIcon from "../assets/dashboard.png";
@@ -13,13 +12,18 @@ import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 const navItems = [
   { name: "Dashboard", path: "/", icon: dashboardIcon },
   { name: "Browse Books", path: "/books", icon: searchIcon },
-  { name: "My Books", path: "/my-books", icon: bookIcon, count: 7 },
-  { name: "My Requests", path: "/requests", icon: requestIcon, count: 4 },
+  { name: "My Books", path: "/my-books", icon: bookIcon },
+  { name: "My Requests", path: "/requests", icon: requestIcon },
   { name: "Favourite", path: "/Favourite", icon: userIcon },
   { name: "History", path: "/history", icon: historyIcon },
 ];
 
-const Navbar = () => {
+type Props = {
+  myBooksCount: number;
+  myRequestsCount: number;
+};
+
+const Navbar = ({ myBooksCount, myRequestsCount }: Props) => {
   return (
     <div className="w-full py-2 sm:py-3 sticky top-0 z-50">
       <div className="w-full">
@@ -71,16 +75,14 @@ const Navbar = () => {
 
                   <span className="hidden sm:flex items-center gap-1">
                     {item.name}
-                    {item.count && (
-                      <span
-                        className="text-xs"
-                        style={{
-                          ...FONTS.section_column2,
-                          color: COLORS.information_subhead,
-                        }}
-                      >
-                        ({item.count})
-                      </span>
+                    
+
+                    {item.name === "My Books" && (
+                      <span className="text-xs">({myBooksCount})</span>
+                    )}
+
+                    {item.name === "My Requests" && (
+                      <span className="text-xs">({myRequestsCount})</span>
                     )}
                   </span>
                 </div>
@@ -94,3 +96,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+

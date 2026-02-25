@@ -65,9 +65,7 @@ export default function ReadingHistory() {
         />
       )}
 
-      {/* {showEditPopup && (
-        <EditReviewPopup onClose={() => setShowEditPopup(false)} />
-      )} */}
+     
 
       {showEditPopup && (
         <EditReviewPopup

@@ -6,6 +6,7 @@
 // import warningicon from "../assets/warningicon.png";
 // import cancel from "../assets/cancel.png";
 // import success from "../assets/success.png";
+// import close from "../../assets/close.png";
 
 // const stats = [
 //   {
@@ -50,7 +51,6 @@
 
 //   return (
 //     <div className="min-h-screen bg-gray-100 px-4 py-6 sm:px-6 lg:px-8">
-  
 //       <div className="bg-purple-50 border border-purple-100 rounded-lg px-4 py-3 flex items-center gap-2 mb-6 w-full sm:w-auto">
 //         <img src={calender} alt="icon" className="w-4 h-4 shrink-0" />
 //         <h2 className="font-semibold text-gray-800 text-sm truncate">
@@ -58,11 +58,8 @@
 //         </h2>
 //       </div>
 
-    
 //       <div className="bg-gray-200 shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-xl p-5 flex flex-col lg:flex-row justify-between items-start gap-5 w-full">
-     
 //         <div className="space-y-3 w-full lg:w-auto">
-        
 //           <div className="flex flex-wrap items-center gap-2">
 //             <h3 className="font-semibold text-gray-800 text-sm wrap-break-words">
 //               Effective Java
@@ -75,10 +72,8 @@
 //             </span>
 //           </div>
 
-       
 //           <p className="text-xs text-gray-500">by Joshua Bloch</p>
 
-      
 //           <div className="flex flex-wrap gap-6 sm:gap-16 text-xs text-gray-500 mt-2">
 //             <div>
 //               <p>Reservation ID</p>
@@ -95,7 +90,6 @@
 //           </div>
 //         </div>
 
-      
 //         <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto mt-0 lg:mt-9">
 //           <button
 //             onClick={() => {
@@ -114,11 +108,9 @@
 //             View Details
 //           </button>
 
-       
 //           {showReservationDetails && (
 //             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
 //               <div className="w-full max-w-xl bg-white rounded-xl shadow-2xl overflow-hidden mx-auto">
-              
 //                 <div className="flex items-center justify-between bg-purple-100 px-5 py-4">
 //                   <div className="flex items-center gap-3">
 //                     <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center shrink-0">
@@ -130,13 +122,12 @@
 //                   </div>
 //                   <button
 //                     onClick={() => setShowReservationDetails(false)}
-//                     className="text-gray-600 hover:text-gray-900"
+//                     className="text-gray-600 "
 //                   >
-//                     ✕
+//                     <img src={close} alt="close" className="w-4 h-4" />
 //                   </button>
 //                 </div>
 
-             
 //                 <div className="p-6 space-y-6">
 //                   <div>
 //                     <h3 className="text-lg font-semibold text-gray-800 wrap-break-words">
@@ -184,11 +175,10 @@
 //                   </div>
 //                 </div>
 
-                
 //                 <div className="flex flex-col sm:flex-row gap-4 p-6 pt-0">
 //                   <button
 //                     onClick={() => setShowReservationDetails(false)}
-//                     className="w-full sm:w-1/2 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition"
+//                     className="w-full sm:w-1/2 bg-gray-200 text-gray-700 py-2 rounded-lg  transition"
 //                   >
 //                     Close
 //                   </button>
@@ -197,7 +187,7 @@
 //                       setShowReservationDetails(false);
 //                       setShowCancelReservation(true);
 //                     }}
-//                     className="w-full sm:w-1/2 bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition"
+//                     className="w-full sm:w-1/2 bg-red-600 text-white py-2 rounded-lg  transition"
 //                   >
 //                     Cancel Reservation
 //                   </button>
@@ -206,11 +196,9 @@
 //             </div>
 //           )}
 
-         
 //           {showCancelReservation && (
 //             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
 //               <div className="w-full max-w-xl bg-white rounded-xl shadow-2xl overflow-hidden mx-auto">
-             
 //                 <div className="flex items-center justify-between bg-yellow-100 px-5 py-4">
 //                   <div className="flex items-center gap-3">
 //                     <div className="w-8 h-8 flex items-center justify-center shrink-0">
@@ -228,7 +216,6 @@
 //                   </button>
 //                 </div>
 
-         
 //                 <div className="p-6 space-y-5">
 //                   <div className="flex gap-3 bg-red-50 border border-red-300 rounded-lg p-4">
 //                     <img
@@ -263,11 +250,10 @@
 //                   </div>
 //                 </div>
 
-            
 //                 <div className="flex flex-col sm:flex-row gap-4 p-6 pt-0">
 //                   <button
 //                     onClick={() => setShowCancelReservation(false)}
-//                     className="w-full sm:w-1/2 bg-gray-200 text-gray-700 py-2 rounded-lg hover:bg-gray-300 transition"
+//                     className="w-full sm:w-1/2 bg-gray-200 text-gray-700 py-2 rounded-lg transition"
 //                   >
 //                     Keep Reservation
 //                   </button>
@@ -276,7 +262,7 @@
 //                       setShowCancelReservation(false);
 //                       setShowCancelSuccess(true);
 //                     }}
-//                     className="w-full sm:w-1/2 bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition"
+//                     className="w-full sm:w-1/2 bg-red-600 text-white py-2 rounded-lg  transition"
 //                   >
 //                     Cancel Reservation
 //                   </button>
@@ -285,11 +271,9 @@
 //             </div>
 //           )}
 
-        
 //           {showCancelSuccess && (
 //             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
 //               <div className="w-full max-w-xl bg-white rounded-xl shadow-2xl overflow-hidden mx-auto">
-             
 //                 <div className="flex items-center justify-between bg-green-100 px-5 py-4">
 //                   <div className="flex items-center gap-3">
 //                     <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center shrink-0">
@@ -299,15 +283,12 @@
 //                       Success!
 //                     </h2>
 //                   </div>
-//                   <button
-//                     onClick={() => setShowCancelSuccess(false)}
-//                     className="text-gray-600 hover:text-gray-900"
-//                   >
-//                     ✕
+
+//                   <button onClick={() => setShowCancelSuccess(false)}>
+//                     <img src={close} alt="close" className="w-4 h-4" />
 //                   </button>
 //                 </div>
 
-            
 //                 <div className="p-6">
 //                   <div className="flex gap-3 bg-green-50 border border-green-300 rounded-lg p-4 text-sm text-green-700">
 //                     <img
@@ -324,7 +305,6 @@
 //                   </div>
 //                 </div>
 
-            
 //                 <div className="px-6 pb-6">
 //                   <button
 //                     onClick={() => setShowCancelSuccess(false)}
@@ -339,7 +319,6 @@
 //         </div>
 //       </div>
 
-//       
 //       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
 //         {stats.map((item) => (
 //           <div

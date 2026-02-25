@@ -346,7 +346,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                   Fine Amount :
                 </span>
                 <span
-                  className="text-red-600"
+                 
                   style={{
                     ...FONTS.requestbutton,
                     color: COLORS.red,
@@ -364,7 +364,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
               >
                 <span>Total Amount :</span>
                 <span
-                  className="text-red-600"
+                
                   style={{
                     ...FONTS.requestbutton,
                     color: COLORS.red,

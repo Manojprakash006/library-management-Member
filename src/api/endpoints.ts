@@ -1,3 +1,4 @@
+
 export const MEMBER_API_END_POINTS = {
   auth: {
      createRegister: "/api/member-auth/register",
