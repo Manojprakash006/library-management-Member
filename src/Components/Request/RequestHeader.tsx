@@ -13,7 +13,7 @@ const RequesrHeader = () => {
       >
         <img src={request1} alt="icon" className="w-5 h-5 shrink-0" />
         <h2
-          className="font-semibold text-gray-800 text-sm truncate"
+        
           style={{
             ...FONTS.page_heading,
             color: COLORS.black1,

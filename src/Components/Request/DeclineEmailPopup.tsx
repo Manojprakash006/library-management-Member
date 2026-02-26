@@ -1,4 +1,4 @@
-import { FONTS, COLORS, } from "../../UiConstants";
+import { FONTS, COLORS, BACKGROUND, } from "../../UiConstants";
 import close from "../../assets/close.png";
 import warningicon from "../../assets/warningicon.png";
 import python from "../../assets/python.png";
@@ -26,10 +26,7 @@ const DeclineEmailPopup = ({ onClose }: Props) => {
             </p>
           </div>
 
-          <button
-            onClick={onClose}
-            className="text-gray-500 "
-          >
+          <button onClick={onClose} className="text-gray-500 ">
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
@@ -56,11 +53,31 @@ const DeclineEmailPopup = ({ onClose }: Props) => {
         </div>
 
         <div className="p-6 space-y-5">
-          <p className="text-sm font-semibold">Hi Arun Kumar ,</p>
-          <p className="text-sm text-gray-600 wrap-break-words">
+          <p
+            style={{
+              ...FONTS.requestbutton,
+            }}
+          >
+            Hi Arun Kumar ,
+          </p>
+          <p
+            className="  wrap-break-words"
+            style={{
+              ...FONTS.overdue_sub6,
+              color: COLORS.sub_head,
+            }}
+          >
             Apologies! Your book rental request has been{" "}
-            <span className="text-red-600 font-semibold">Declined</span> due to
-            insufficient stock. New books will be arriving next Monday.
+            <span
+              className=" font-semibold"
+              style={{
+                ...FONTS.overdue_sub6,
+                color: COLORS.red,
+              }}
+            >
+              Declined
+            </span>{" "}
+            due to insufficient stock. New books will be arriving next Monday.
           </p>
 
           <div className="bg-gray-100 rounded-xl p-4 flex flex-col sm:flex-row items-center gap-4">
@@ -76,13 +93,34 @@ const DeclineEmailPopup = ({ onClose }: Props) => {
                 <h4 className="font-semibold wrap-break-words">
                   The Pragmatic Programmer
                 </h4>
-                <span className="px-3 py-1 text-xs rounded-full bg-red-100 text-red-600 flex items-center gap-1 whitespace-nowrap">
+                <span
+                  className="px-3 py-1 text-xs rounded-full  flex items-center gap-1 whitespace-nowrap"
+                  style={{
+                    ...FONTS.overdue_sub6,
+                    color: COLORS.red,
+                    background: BACKGROUND.bg_red1,
+                  }}
+                >
                   <img src={warningicon} className="w-3 h-3" />
                   Declined
                 </span>
               </div>
-              <p className="text-sm text-gray-500 mt-1">by Steve McConnell</p>
-              <p className="text-xs text-gray-400 mt-1">
+              <p
+                className="text-sm text-gray-500 mt-1"
+                style={{
+                  ...FONTS.overdue_sub6,
+                  color: COLORS.sub_head,
+                }}
+              >
+                by Steve McConnell
+              </p>
+              <p
+                className="text-xs text-gray-400 mt-1"
+                style={{
+                  ...FONTS.overdue_sub6,
+                  color: COLORS.sub_head,
+                }}
+              >
                 Total No of Pages : 205
               </p>
             </div>

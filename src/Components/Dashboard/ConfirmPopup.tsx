@@ -174,7 +174,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                   Issue Type
                 </p>
                 <span
-                  className="text-blue-600 bg-[#DBEAFE] px-2 py-0.5 rounded-full text-xs inline-block w-fit"
+                  className=" bg-[#DBEAFE] px-2 py-0.5 rounded-full text-xs inline-block w-fit"
                   style={{
                     ...FONTS.overdue_sub3_pop,
                     color: COLORS.blue,

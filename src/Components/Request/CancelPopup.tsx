@@ -14,7 +14,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
         <div
-          className="flex items-center justify-between bg-yellow-100 px-5 py-4"
+          className="flex items-center justify-between  px-5 py-4"
           style={{
             background: BACKGROUND.bg_yellow_request,
           }}
@@ -144,7 +144,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
         <div className="flex flex-col sm:flex-row gap-4 p-6 pt-0">
           <button
             onClick={onConfirm}
-            className="w-full sm:w-1/2  py-2 rounded-lg hover:bg-gray-300 transition"
+            className="w-full sm:w-1/2  py-2 rounded-lg "
             style={{
               ...FONTS.overdue_sub3_pop,
               background: BACKGROUND.bg_dark_gray,
@@ -155,7 +155,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
           <button
             onClick={onClose
             }
-            className="w-full sm:w-1/2  py-2 rounded-lg hover:bg-red-700 transition"
+            className="w-full sm:w-1/2  py-2 rounded-lg "
             style={{
               ...FONTS.overdue_sub3_pop,
               color: COLORS.white,

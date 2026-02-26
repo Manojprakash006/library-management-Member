@@ -25,10 +25,7 @@ const RejectedDetailsPopup = ({ onClose }: Props) => {
             </h2>
           </div>
 
-          <button
-            onClick={onClose}
-            className="text-gray-500 "
-          >
+          <button onClick={onClose} className="text-gray-500 ">
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
@@ -119,7 +116,14 @@ const RejectedDetailsPopup = ({ onClose }: Props) => {
               >
                 Status
               </p>
-              <span className="px-3 py-1 text-xs rounded-full bg-red-100 text-red-600 inline-block">
+              <span
+                className="px-3 py-1 text-xs rounded-lg   inline-block"
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.brown,
+                  background: BACKGROUND.bg_litepink1,
+                }}
+              >
                 Rejected
               </span>
             </div>
@@ -144,7 +148,6 @@ const RejectedDetailsPopup = ({ onClose }: Props) => {
             </div>
             <div className="space-y-3">
               <p
-                className="text-gray-400"
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.gray,
@@ -152,7 +155,14 @@ const RejectedDetailsPopup = ({ onClose }: Props) => {
               >
                 Priority
               </p>
-              <span className="px-3 py-1 text-xs rounded-full bg-blue-100 text-blue-600 inline-block">
+              <span
+                className="px-3 py-1  rounded-lg inline-block"
+                style={{
+                  ...FONTS.overdue_sub3,
+                  color: COLORS.blue,
+                  background: BACKGROUND.bg_home,
+                }}
+              >
                 Normal
               </span>
             </div>
@@ -173,7 +183,13 @@ const RejectedDetailsPopup = ({ onClose }: Props) => {
             >
               Rejection Reason
             </p>
-            <p className="text-sm text-red-600 wrap-break-words">
+            <p
+              className="text-sm  wrap-break-words"
+              style={{
+                
+                color: COLORS.red,
+              }}
+            >
               Book already issued to you
             </p>
           </div>
@@ -182,7 +198,7 @@ const RejectedDetailsPopup = ({ onClose }: Props) => {
         <div className="p-5 pt-0">
           <button
             onClick={onClose}
-            className="w-full   py-2 rounded-lg hover:bg-gray-300 transition"
+            className="w-full   py-2 rounded-lg "
             style={{
               background: BACKGROUND.bg_dark_gray,
               color: COLORS.black2,

@@ -69,7 +69,7 @@ const CancelSuccessPopup = ({ onClose }: Props) => {
         <div className="p-5 pt-0">
           <button
             onClick={onClose}
-            className="w-full py-2 rounded-lg transition hover:opacity-90"
+            className="w-full py-2 rounded-lg "
             style={{
               background: BACKGROUND.bg_green,
               color: COLORS.white,

@@ -84,7 +84,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
           <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:gap-x-8 text-xs">
             <div>
               <p
-                className="text-gray-400"
+               
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.gray,
