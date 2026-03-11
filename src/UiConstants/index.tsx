@@ -434,6 +434,7 @@ export const BACKGROUND = {
 
   bg_pink: "#FFF4F1",
   bg_litepink: "#FEF2F2",
+  bg_litepink5:"#FFEDEE",
   bg_red: "#E7000B",
   bg_litepink1: "#FFE2E2",
   bg_litepink2: "#F3E8FF",
@@ -441,6 +442,7 @@ export const BACKGROUND = {
   bg_litepink4: "#F7B9BC",
   bg_lightyellow: "#FEFCE8",
    bg_brown:"#B30E16",
+   bg_red1:"#FDC0C3",
   bg_white: "#FFFFFF",
   bg_lightpurple: "#F8F5FF",
   bg_proceed_yellow: "#F0B100",

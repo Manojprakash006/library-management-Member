@@ -52,7 +52,7 @@ const stats = [
 export default function App() {
   return (
     <div className=" bg-white p-4  space-y-2  sm:p-6">
-      <div className="flex items-center gap-3 -ml-9">
+      <div className="flex items-center gap-3 ">
         <img src={blueheart} alt="icon" className="w-6 h-6" />
         <h1
           className="text-xl font-semibold"
@@ -65,7 +65,7 @@ export default function App() {
         </h1>
       </div>
 
-      <div className="mt-4">
+      <div className="pt-4 ">
         <BookGrid
           onView={() => {}}
           onRequest={() => {}}

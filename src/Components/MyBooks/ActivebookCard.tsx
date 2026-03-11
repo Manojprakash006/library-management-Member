@@ -4,7 +4,7 @@ import review from "../../assets/review.png";
 type Book = {
   title: string;
   locationTag: string;
-  locationColor: string;
+  
 };
 
 type Props = {
@@ -18,17 +18,17 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
     {
       title: "Design Patterns",
       locationTag: "Home",
-      locationColor: "bg-blue-100 text-blue-600",
+     
     },
     {
       title: "JavaScript: The Good Parts",
       locationTag: "Home",
-      locationColor: "bg-blue-100 text-blue-600",
+     
     },
     {
       title: "Design Patterns",
       locationTag: "In-Library",
-      locationColor: "bg-purple-100 text-purple-600",
+      
     },
   ];
 
@@ -54,7 +54,7 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
                 </h2>
 
                 <span
-                  className={`px-2.5 py-1 text-xs rounded-full whitespace-nowrap ${book.locationColor}`}
+                  className={`px-2.5 py-1 text-xs rounded-full whitespace-nowrap `}
                   style={{
                     ...FONTS.overdue_sub4,
                     background: BACKGROUND.bg_home,

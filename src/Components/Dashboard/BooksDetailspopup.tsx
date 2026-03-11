@@ -34,7 +34,6 @@ const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
         <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto flex-1">
           <div>
             <h2
-              className="text-base font-semibold text-gray-900"
               style={{
                 ...FONTS.overdue,
                 color: COLORS.black1,
@@ -43,7 +42,7 @@ const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
               You Don't Know JS
             </h2>
             <p
-              className="text-xs text-gray-500 mt-1"
+              className=" mt-1"
               style={{
                 ...FONTS.overdue_sub1,
                 color: COLORS.black1,
@@ -52,7 +51,12 @@ const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
               by Kyle Simpson
             </p>
           </div>
-          <div className="border border-red-300 bg-red-50 rounded-md p-3 text-xs text-red-600">
+          <div
+            className="border border-red-300  rounded-md p-3 "
+            style={{
+              background: BACKGROUND.bg_litepink1,
+            }}
+          >
             <div className="flex items-start gap-2">
               <img src={warningicon} className="w-4 h-4 mt-0.5" alt="" />
               <div>
@@ -253,7 +257,15 @@ const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
               >
                 Status
               </p>
-              <p className="mt-1 text-red-600">Overdue</p>
+              <p
+                className="mt-1 w-10 h-5 text-center "
+                style={{
+                  color: COLORS.red,
+                  background:BACKGROUND.bg_litepink5
+                }}
+              >
+                Overdue
+              </p>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
@@ -279,13 +291,7 @@ const BookDetailsPopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 Book has been lost or reported as theft
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => alert("CLICK WORKING")}
-              className="bg-red-500 text-white p-4 w-full"
-            >
-              TEST BUTTON
-            </button>
+           
           </div>
 
           <div className="mt-3">

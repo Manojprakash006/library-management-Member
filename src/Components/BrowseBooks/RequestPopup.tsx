@@ -210,7 +210,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           </button>
           <button
             onClick={onSubmit}
-            className="w-1/2 rounded-lg bg-purple-600 py-2 text-white hover:bg-purple-700"
+            className="w-1/2 rounded-lg  py-2  "
             style={{
               ...FONTS.Request,
               color: COLORS.white,

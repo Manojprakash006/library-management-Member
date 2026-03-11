@@ -105,7 +105,7 @@ const CurrentlyBorrowed = () => {
           </button>
         </div>
 
-        {/* card */}
+        
         <div className="space-y-4">
           {books.map((book, index) => {
             const isOverdue = book.status === "Overdue";

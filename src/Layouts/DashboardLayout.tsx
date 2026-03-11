@@ -8,6 +8,12 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const DashboardLayout = () => {
+
+
+
+  const [myBooksCount] = useState(7);
+  const [myRequestsCount] = useState(4);
+
   const navigate = useNavigate();
 
   const [showToast, setShowToast] = useState(false);
@@ -17,7 +23,6 @@ const DashboardLayout = () => {
       className="flex flex-col w-full min-h-screen "
       style={{ background: BACKGROUND.bg_white }}
     >
-     
       <div className="sticky top-0 z-50 bg-white">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
@@ -84,12 +89,17 @@ const DashboardLayout = () => {
           </div>
         </div>
 
+       
         <div className="px-3 sm:px-4 md:px-6">
-          <Navbar />
+          <Navbar
+          
+    myBooksCount={myBooksCount}
+    myRequestsCount={myRequestsCount}
+  />
+          
         </div>
       </div>
 
-      
       <div className="flex-1 w-full px-3 sm:px-4 md:px-6">
         <div className="w-full p-4 sm:p-6">
           <Outlet />

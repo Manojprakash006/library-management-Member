@@ -36,7 +36,11 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
 
           <button
             onClick={onClose}
-            className="text-gray-500 "
+           
+            style={{
+              
+              color: COLORS.gray,
+            }}
           >
             <img src={close} alt="close" className="w-4 h-4" />
           </button>

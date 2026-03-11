@@ -40,7 +40,7 @@ const ConfirmLostPopup: React.FC<Props> = ({ onClose }) => {
             <div className="bg-gray-100 rounded-lg p-4 grid grid-cols-2 gap-y-4 gap-x-6 sm:gap-x-10 text-xs">
               <div>
                 <p
-                  className="text-gray-400"
+                 
                   style={{
                     ...FONTS.section_column1,
                     color: COLORS.gray3,
@@ -348,7 +348,7 @@ const ConfirmLostPopup: React.FC<Props> = ({ onClose }) => {
                   Fine Amount :
                 </span>
                 <span
-                  className="text-red-600"
+                 
                   style={{
                     ...FONTS.requestbutton,
                     color: COLORS.red,

@@ -71,7 +71,7 @@ const statusCards = () => {
 
             <div className="mt-2">
               <p
-                className="text-sm font-medium leading-tight"
+                className="leading-tight"
                 style={{ ...FONTS.cardheading }}
               >
                 {item.title}
