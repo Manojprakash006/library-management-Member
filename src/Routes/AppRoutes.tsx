@@ -11,13 +11,15 @@ import Requests from "../Pages/Request";
 // import Reservations from "../Pages/Reservation";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
+import Register from "../Pages/Register";
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<DashboardLayout />}>
         <Route index element={<Dashboard />} />
-
+        
+        <Route path="register" element={<Register />} />
         <Route path="dashboard" element={<Dashboard />} />
 
         <Route path="profile" element={<ProfileDashboard />} />

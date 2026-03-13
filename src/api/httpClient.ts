@@ -1,0 +1,38 @@
+import axios from "axios";
+import { ClearLocalStorage, GetLocalStorage } from "../utils/localStorage";
+
+const backEndUrl: string = import.meta.env.API_URL;
+
+const httpClient = axios.create({
+  baseURL: backEndUrl,
+  timeout: 50000000,
+  headers: {
+    'Content-Type' : 'application/jason',
+  },
+});
+
+// httpClient.interceptors.request.use((config) => {
+//   const token = GetLocalStorage('authToken');
+//   if (token) {
+//     config.headers['Authorization'] = `Bearer ${token}`;
+//   }
+//   return config;
+// });
+
+// httpClient.interceptors.response.use(
+//   (response) => response,
+//   (error) => {
+//     if (
+//       error?.response &&
+//       error?.response?.status === 401 &&
+//       error?.response?.data?.status === 'session_expired'
+//     ) {
+//       localStorage.removeItem('authToken');
+//       ClearLocalStorage();
+//       window.location.reload();
+//     }
+//     return Promise.reject(error);
+//   }
+// );
+
+export default httpClient;

@@ -1,0 +1,20 @@
+import httpClient from "./httpClient";
+import { API_END_POINTS } from "./httpEndPoints";
+
+class Client {
+
+  member = {
+    auth: {
+      // login: (data: any) => httpClient.post(API_END_POINTS.auth.login, data),
+      register: (data: any) => httpClient.post(API_END_POINTS.auth.register, data),
+      // logout: () => httpClient.post(API_END_POINTS.auth.logout, {}),
+    },
+
+    books: {
+      getAll: () => httpClient.get(API_END_POINTS.books.getAll),
+      create: (data: any) => httpClient.post(API_END_POINTS.books.create, data),
+    }
+  }
+}
+
+export default Client;
