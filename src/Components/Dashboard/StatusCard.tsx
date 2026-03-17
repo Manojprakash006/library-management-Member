@@ -5,41 +5,51 @@ import reserveIcon from "../../assets/calendorcard.png";
 import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
 import { FONTS} from "../../UiConstants";
+import { useEffect } from "react";
+import { fetchDashboardData } from "../../store/thunks/dashboardThunk";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
 
 const StatusCard = () => {
+
+  const dispatch = useAppDispatch();
+  const dashboard = useAppSelector((state) => state.dashboard);
+
+  useEffect(() => {
+    dispatch(fetchDashboardData());
+  }, [])
 
 const cards = [
   {
     title: "Books Issued",
-    value: "7",
+    value: dashboard.dashboardStats.issuedBooks,
     subtitle: "5 home + 2 in library",
     icon: booksIcon,
     bg: "bg-gradient-to-bl from-[#1B69FB] to-[#153776]",
   },
   {
     title: "Pending Requests",
-    value: "2",
+    value: dashboard.dashboardStats.pendingRequests,
     subtitle: "Awaiting approval",
     icon: pendingIcon,
     bg: "bg-gradient-to-tr from-[#FF6702] to-[#B94914]",
   },
   {
     title: "Active Reservations",
-    value: "1",
+    value: dashboard.dashboardStats.newArrivals,
     subtitle: "In queue",
     icon: reserveIcon,
     bg: "bg-gradient-to-bl from-[#BB80EA] to-[#720CBB]",
   },
   {
     title: "Overdue Books",
-    value: "4",
+    value: dashboard.dashboardStats.overdueBooks,
     subtitle: "Please return soon!",
     icon: overdueIcon,
     bg: "bg-gradient-to-br from-[#FA5A63] to-[#CB0F18]",
   },
   {
     title: "Total Fines",
-    value: "₹215",
+    value: dashboard.dashboardStats.totalFines,
     subtitle: "₹5 per day overdue",
     icon: fineIcon,
     bg: "bg-gradient-to-bl from-[#EB1081] to-[#B50F65]",

@@ -13,6 +13,8 @@ class Client {
     books: {
       getAll: () => httpClient.get(API_END_POINTS.books.getAll),
       create: (data: any) => httpClient.post(API_END_POINTS.books.create, data),
+      dashboardStats: () => httpClient.get(API_END_POINTS.books.dashboardStats),
+      overDueBooks: () => httpClient.get(API_END_POINTS.books.overDueBooks),
     }
   }
 }

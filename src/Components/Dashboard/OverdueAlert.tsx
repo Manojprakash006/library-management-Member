@@ -4,10 +4,21 @@ import alertIcon from "../../assets/overdue.png";
 import doller from "../../assets/doller.png";
 import clockwhite from "../../assets/clock white.png";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useEffect } from "react";
+import { fetchDashboardData } from "../../store/thunks/dashboardThunk";
 
 
 
 const OverdueAlert = () => {
+
+  const dispatch = useAppDispatch();
+    const dashboard = useAppSelector((state) => state.dashboard);
+  
+  useEffect(() => {
+    dispatch(fetchDashboardData());    
+  }, []);
+
   return (
     
       <div
@@ -39,7 +50,7 @@ const OverdueAlert = () => {
               className="text-sm leading-tight mt-4"
               style={{ ...FONTS.overdue_sub1, color: COLORS.white }}
             >
-              You have 4 overdue books with a total fine of ₹215
+              {`You have ${dashboard.dashboardStats.overdueBooks} overdue books with a total fine of ₹___`}
             </p>
 
             <div

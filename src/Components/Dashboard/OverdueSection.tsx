@@ -3,12 +3,26 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import warningicon from "../../assets/warningicon.png";
 import alerticon from "../../assets/alerticon.png";
 import finealert from "../../assets/finealert.png";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useEffect } from "react";
+import { fetchDashboardData, fetchOverdueBooksData } from "../../store/thunks/dashboardThunk";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../store/store";
 
 type Props = {
   onViewDetails: (type: "damaged" | "lost") => void;
 };
 
 const OverdueSection = ({ onViewDetails }: Props) => {
+
+  const dispatch = useAppDispatch();
+  const { dashboardStats, overdueBooks} = useAppSelector((state: RootState) => state.dashboard);
+  
+  useEffect(() => {
+    dispatch(fetchDashboardData());    
+    dispatch(fetchOverdueBooksData());
+  }, [dispatch]);
+
   return (
    
       <div
@@ -27,7 +41,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
           >
             <img src={warningicon} className="w-7 h-7" alt="" />
             <span style={{ ...FONTS.overdue, color: COLORS.black }}>
-              Overdue Books (4)
+              {`Overdue Books ${dashboardStats.overdueBooks}`}
             </span>
           </div>
           <div className="text-left sm:text-right">
@@ -41,7 +55,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
               className=" px-6  py-7"
               style={{ ...FONTS.overdue_number, color: COLORS.red }}
             >
-              ₹215
+              {`₹___`}
             </p>
           </div>
         </div>

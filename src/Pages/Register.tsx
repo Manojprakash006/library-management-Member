@@ -16,7 +16,7 @@ const Register = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    fullName: '',
+    name: '',
     email: '',
     phone: '',
     address: '',
@@ -25,7 +25,7 @@ const Register = () => {
   });
 
   type formError = {
-    fullName?: string,
+    name?: string,
     email?: string,
     phone?: string,
     address?: string,
@@ -39,7 +39,7 @@ const Register = () => {
     
         let newError: formError = {};
     
-        if(!formData.fullName.trim()) newError.fullName = "Please Enter the FullName";
+        if(!formData.name.trim()) newError.name = "Please Enter the FullName";
         if(!formData.email.trim()) newError.email = "Please Enter the Email";
         if(!formData.phone.trim()) newError.phone = "Please Enter the Phone Number";
         if(!formData.address.trim()) newError.address = "Please Enter the Address";
@@ -67,7 +67,7 @@ const Register = () => {
     if(!Validate()) return;
 
     const payload = {
-      fullName: formData.fullName,
+      name: formData.name,
       email: formData.email,
       phone: formData.phone,
       address: formData.address,
@@ -82,7 +82,7 @@ const Register = () => {
         console.log("Registration Successful");
 
         setFormData({
-          fullName: '',
+          name: '',
           email: '',
           phone: '',
           address: '',
@@ -172,8 +172,8 @@ const Register = () => {
                 </label>
                 <input
                   type="text"
-                  name="fullName"
-                  value={formData.fullName}
+                  name="name"
+                  value={formData.name}
                   onChange={handleChange}
                   placeholder="John Doe"
                   className="w-full rounded-lg px-3 py-2 text-sm outline-none transition-all"
@@ -186,7 +186,7 @@ const Register = () => {
                   onFocus={e => (e.target.style.borderColor = '#16A34A')}
                   onBlur={e => (e.target.style.borderColor = '#E5E7EB')}
                 />
-                <p className="text-red-400 mt-1 flex gap-2 items-center">{error.fullName}</p>
+                <p className="text-red-400 mt-1 flex gap-2 items-center">{error.name}</p>
               </div>
 
               <div>

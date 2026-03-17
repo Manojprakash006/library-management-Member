@@ -1,13 +1,13 @@
 import axios from "axios";
 import { ClearLocalStorage, GetLocalStorage } from "../utils/localStorage";
 
-const backEndUrl: string = import.meta.env.API_URL;
+const backEndUrl: string = import.meta.env.VITE_API_URL;
 
 const httpClient = axios.create({
   baseURL: backEndUrl,
   timeout: 50000000,
   headers: {
-    'Content-Type' : 'application/jason',
+    'Content-Type' : 'application/json',
   },
 });
 
