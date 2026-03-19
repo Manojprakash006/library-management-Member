@@ -6,7 +6,11 @@ export const SetLocalStorage = (key: string, data: any) => {
 };
 
 export const GetLocalStorage = (key: string) => {
-  return secureStorage.getItem(key);
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 };
 
 export const RemoveLocalStorage = (key: string) => {

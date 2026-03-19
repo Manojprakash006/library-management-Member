@@ -11,28 +11,33 @@ const httpClient = axios.create({
   },
 });
 
-// httpClient.interceptors.request.use((config) => {
-//   const token = GetLocalStorage('authToken');
-//   if (token) {
-//     config.headers['Authorization'] = `Bearer ${token}`;
-//   }
-//   return config;
-// });
+httpClient.interceptors.request.use((config) => {
+  
+  const token = GetLocalStorage('authToken');
 
-// httpClient.interceptors.response.use(
-//   (response) => response,
-//   (error) => {
-//     if (
-//       error?.response &&
-//       error?.response?.status === 401 &&
-//       error?.response?.data?.status === 'session_expired'
-//     ) {
-//       localStorage.removeItem('authToken');
-//       ClearLocalStorage();
-//       window.location.reload();
-//     }
-//     return Promise.reject(error);
-//   }
-// );
+  console.log("INTERCEPTOR TOKEN:", token); 
+  
+  if (token) {
+    config.headers = config.headers || {};
+    config.headers['Authorization'] = `Bearer ${token}`;
+  }
+  return config;
+});
+
+httpClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      error?.response &&
+      error?.response?.status === 401 &&
+      error?.response?.data?.status === 'session_expired'
+    ) {
+      localStorage.removeItem('authToken');
+      ClearLocalStorage();
+      window.location.reload();
+    }
+    return Promise.reject(error);
+  }
+);
 
 export default httpClient;

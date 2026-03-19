@@ -12,6 +12,7 @@ import Requests from "../Pages/Request";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
 import Register from "../Pages/Register";
+import ProtectedRoute from "../Components/ProtectedRoutes";
 
 const AppRoutes = () => {
   return (
@@ -20,7 +21,10 @@ const AppRoutes = () => {
         <Route index element={<Dashboard />} />
         
         <Route path="register" element={<Register />} />
-        <Route path="dashboard" element={<Dashboard />} />
+        <Route path="dashboard" element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>} />
 
         <Route path="profile" element={<ProfileDashboard />} />
         <Route path="books" element={<Books />} />
