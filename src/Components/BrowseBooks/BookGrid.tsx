@@ -1,13 +1,12 @@
-
-
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import heart from "../../assets/heart.png";
 
 import type { Book } from "../../DataTypes/type";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import whiteheart from "../../assets/whiteheart.png";
 import star from "../../assets/star.png";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { fetchBrowseBooksData } from "../../store/thunks/browseBooksThunk";
 
 interface Props {
   onView: (book: Book) => void;
@@ -16,6 +15,15 @@ interface Props {
 }
 
 const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
+
+  const dispatch = useAppDispatch();
+    const { books, loading, error} = useAppSelector((state) => state.browseBooks);
+  
+    useEffect(() => {
+      dispatch(fetchBrowseBooksData());
+    }, [dispatch]);
+
+
   const [favourites, setFavourites] = useState<string[]>([]);
   const toggleFavourite = (title: string) => {
     setFavourites((prev) =>
@@ -25,56 +33,56 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
     );
   };
 
-  const books: Book[] = [
-    {
-      title: "The Pragmatic Programmer",
-      author: "by Steve McConnell",
-      category: "Software Engineering",
-      rack: "Rack B-03",
-      available: 3,
-      rating: 4.9,
-    },
-    {
-      title: "Code Complete",
-      author: "by Steve McConnell",
-      category: "Software Engineering",
-      rack: "Rack B-04",
-      available: 2,
-      rating: 4.8,
-    },
-    {
-      title: "Working Effectively with Legacy Code",
-      author: "by Steve McConnell",
-      category: "Software Engineering",
-      rack: "Rack B-06",
-      available: 2,
-      rating: 4.7,
-    },
-    {
-      title: "System Design Interview",
-      author: "by Steve McConnell",
-      category: "Software Engineering",
-      rack: "Rack B-08",
-      available: 3,
-      rating: 4.8,
-    },
-    {
-      title: "Designing Data-Intensive Applications",
-      author: "by Steve McConnell",
-      category: "Software Engineering",
-      rack: "Rack B-02",
-      available: 3,
-      rating: 4.9,
-    },
-    {
-      title: "The Phoenix Project",
-      author: "by Steve McConnell",
-      category: "Software Engineering",
-      rack: "Rack B-10",
-      available: 2,
-      rating: 4.6,
-    },
-  ];
+  // const books: Book[] = [
+  //   {
+  //     title: "The Pragmatic Programmer",
+  //     author: "by Steve McConnell",
+  //     category: "Software Engineering",
+  //     rack: "Rack B-03",
+  //     available: 3,
+  //     rating: 4.9,
+  //   },
+  //   {
+  //     title: "Code Complete",
+  //     author: "by Steve McConnell",
+  //     category: "Software Engineering",
+  //     rack: "Rack B-04",
+  //     available: 2,
+  //     rating: 4.8,
+  //   },
+  //   {
+  //     title: "Working Effectively with Legacy Code",
+  //     author: "by Steve McConnell",
+  //     category: "Software Engineering",
+  //     rack: "Rack B-06",
+  //     available: 2,
+  //     rating: 4.7,
+  //   },
+  //   {
+  //     title: "System Design Interview",
+  //     author: "by Steve McConnell",
+  //     category: "Software Engineering",
+  //     rack: "Rack B-08",
+  //     available: 3,
+  //     rating: 4.8,
+  //   },
+  //   {
+  //     title: "Designing Data-Intensive Applications",
+  //     author: "by Steve McConnell",
+  //     category: "Software Engineering",
+  //     rack: "Rack B-02",
+  //     available: 3,
+  //     rating: 4.9,
+  //   },
+  //   {
+  //     title: "The Phoenix Project",
+  //     author: "by Steve McConnell",
+  //     category: "Software Engineering",
+  //     rack: "Rack B-10",
+  //     available: 2,
+  //     rating: 4.6,
+  //   },
+  // ];
 
   return (
     
