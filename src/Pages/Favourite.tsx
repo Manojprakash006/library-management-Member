@@ -8,6 +8,7 @@ import send from "../assets/send.png";
 
 import { FONTS, COLORS,} from "../UiConstants";
 import BookGrid from "../Components/BrowseBooks/BookGrid";
+import { useState } from "react";
 
 
 
@@ -50,6 +51,9 @@ const stats = [
 ];
 
 export default function App() {
+
+  const [searchText, setSearchText] = useState("");
+  
   return (
     <div className=" bg-white p-4  space-y-2  sm:p-6">
       <div className="flex items-center gap-3 -ml-9">
@@ -70,6 +74,7 @@ export default function App() {
           onView={() => {}}
           onRequest={() => {}}
           isFavouritePage={true}
+          searchText={searchText}
         />
       </div>
 

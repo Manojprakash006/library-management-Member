@@ -10,7 +10,6 @@ if (token) {
   localStorage.setItem("authToken", token);
   console.log("TOKEN SAVED (main.tsx):", token);
 
-  // clean URL
   window.history.replaceState({}, document.title, "/");
 }
 

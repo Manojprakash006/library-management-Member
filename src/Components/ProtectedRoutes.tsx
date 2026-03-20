@@ -1,12 +1,11 @@
-import { useEffect } from "react";
+import { Navigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem("authToken");
 
     if (!token) {
       window.location.href = "http://localhost:5173";
-      return null;
     }
 
   return <>{children}</>;

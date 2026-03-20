@@ -13,12 +13,17 @@ import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
 import Register from "../Pages/Register";
 import ProtectedRoute from "../Components/ProtectedRoutes";
+import BrowsePage from "../Pages/BrowseBooks";
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<DashboardLayout />}>
-        <Route index element={<Dashboard />} />
+        <Route index element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } />
         
         <Route path="register" element={<Register />} />
         <Route path="dashboard" element={

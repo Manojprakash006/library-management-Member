@@ -12,18 +12,19 @@ interface Props {
   onView: (book: Book) => void;
   onRequest: (book: Book) => void;
   isFavouritePage?: boolean; 
+  searchText: string;
 }
 
-const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
+const BookGrid = ({ onView, onRequest, isFavouritePage, searchText }: Props) => {
 
-  const dispatch = useAppDispatch();
-    const { books, loading, error} = useAppSelector((state) => state.browseBooks);
   
-    useEffect(() => {
-      dispatch(fetchBrowseBooksData());
-    }, [dispatch]);
-
-
+  const dispatch = useAppDispatch();
+  const { books, loading, error} = useAppSelector((state) => state.browseBooks);
+  
+  useEffect(() => {
+    dispatch(fetchBrowseBooksData());
+  }, [dispatch]);
+  
   const [favourites, setFavourites] = useState<string[]>([]);
   const toggleFavourite = (title: string) => {
     setFavourites((prev) =>
@@ -33,56 +34,15 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
     );
   };
 
-  // const books: Book[] = [
-  //   {
-  //     title: "The Pragmatic Programmer",
-  //     author: "by Steve McConnell",
-  //     category: "Software Engineering",
-  //     rack: "Rack B-03",
-  //     available: 3,
-  //     rating: 4.9,
-  //   },
-  //   {
-  //     title: "Code Complete",
-  //     author: "by Steve McConnell",
-  //     category: "Software Engineering",
-  //     rack: "Rack B-04",
-  //     available: 2,
-  //     rating: 4.8,
-  //   },
-  //   {
-  //     title: "Working Effectively with Legacy Code",
-  //     author: "by Steve McConnell",
-  //     category: "Software Engineering",
-  //     rack: "Rack B-06",
-  //     available: 2,
-  //     rating: 4.7,
-  //   },
-  //   {
-  //     title: "System Design Interview",
-  //     author: "by Steve McConnell",
-  //     category: "Software Engineering",
-  //     rack: "Rack B-08",
-  //     available: 3,
-  //     rating: 4.8,
-  //   },
-  //   {
-  //     title: "Designing Data-Intensive Applications",
-  //     author: "by Steve McConnell",
-  //     category: "Software Engineering",
-  //     rack: "Rack B-02",
-  //     available: 3,
-  //     rating: 4.9,
-  //   },
-  //   {
-  //     title: "The Phoenix Project",
-  //     author: "by Steve McConnell",
-  //     category: "Software Engineering",
-  //     rack: "Rack B-10",
-  //     available: 2,
-  //     rating: 4.6,
-  //   },
-  // ];
+    const filteredBooks = Array.isArray(books)? books.filter((book) =>
+          book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
+          book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
+          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase())
+        )
+      : [];
+
+    if (loading) return <p>Loading books...</p>;
+    if (error) return <p>{error}</p>;
 
   return (
     
@@ -92,7 +52,14 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
           color: COLORS.white,
         }}
       >
-        {books.map((book, index) => (
+
+        {filteredBooks.length === 0 && (
+          <p className="text-gray-500 col-span-full text-center">
+            No books found
+          </p>
+        )}
+
+        {Array.isArray(filteredBooks) && filteredBooks.map((book, index) => (
           <div
             key={index}
             className="rounded-xl bg-[#F9FAFB] p-5 shadow-[0_0_4px_0_rgba(0,0,0,0.25)]"
@@ -157,7 +124,7 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
                   background: BACKGROUND.bg_lightblue1,
                 }}
               >
-                {book.rack}
+                {book.rackNumber}
               </span>
             </div>
 
@@ -169,7 +136,7 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
                     color: COLORS.green,
                   }}
                 >
-                  {book.available} available
+                  {book.quantity} available
                 </span>
                 <span
                   className="ml-1"
@@ -178,7 +145,7 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
                     color: COLORS.gray3,
                   }}
                 >
-                  of 5
+                  of 10
                 </span>
               </p>
 
@@ -186,7 +153,7 @@ const BookGrid = ({ onView, onRequest, isFavouritePage }: Props) => {
                 <div className="flex gap-3 w-full sm:w-auto">
                   <button
                     className="w-full sm:w-auto border border-[#99A1AF]
- rounded-lg px-3 py-2 text-xs"
+                      rounded-lg px-3 py-2 text-xs"
                     style={{
                       ...FONTS.section_column2,
                       color: COLORS.black1,

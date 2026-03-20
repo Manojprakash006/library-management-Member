@@ -155,12 +155,12 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.green,
               }}
             >
-              {book.available} of 4 available
+              {book.quantity} of 10 available
             </span>
           </div>
           <div
             className="flex justify-between gap-x-4 border-b border-[#ACACB280]
- py-2 px-4"
+              py-2 px-4"
           >
             <span
               style={{
@@ -168,7 +168,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.sub_head,
               }}
             >
-              Rack Location:
+              Rack Number:
             </span>
             <span
               style={{
@@ -176,7 +176,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.black1,
               }}
             >
-              {book.rack}
+              {book.rackNumber}
             </span>
           </div>
         </div>
@@ -209,7 +209,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
             Cancel
           </button>
           <button
-            onClick={onSubmit}
+            onClick={() => {onSubmit(), console.log("Request submitted")}}
             className="w-1/2 rounded-lg bg-purple-600 py-2 text-white hover:bg-purple-700"
             style={{
               ...FONTS.Request,
