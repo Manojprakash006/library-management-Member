@@ -6,7 +6,7 @@ import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
 import { FONTS} from "../../UiConstants";
 import { useEffect } from "react";
-import { fetchDashboardData } from "../../store/thunks/dashboardThunk";
+import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThunk";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 
 const StatusCard = () => {

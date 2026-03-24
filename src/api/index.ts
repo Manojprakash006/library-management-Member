@@ -19,6 +19,10 @@ class Client {
 
     member: {
       browseBooks: () => httpClient.get(API_END_POINTS.member.browseBooks),
+    },
+
+    request: {
+      bookRequest: (data: any) => httpClient.post(API_END_POINTS.request.bookRequest, data),
     }
   }
 }

@@ -1,10 +1,7 @@
 import { useState } from "react";
 import book1 from "../assets/book1.png";
-import StatsCards from "../Components/MyBooks/StatusCard";;
 import ActiveBookCard from "../Components/MyBooks/ActivebookCard";
 import OverdueBookCard from "../Components/MyBooks/OverdueBookCard";
-import UserStats from "../Components/MyBooks/UserStatus";
-
 import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
 import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
 import ReviewPopup from "../Components/MyBooks/Popups/ReviewPopup";
@@ -30,8 +27,7 @@ export default function MyBooks() {
 
   return (
     <div className="  space-y-6">
-      <StatsCards />
-     
+      
         <div
           className="  rounded-lg px-4 py-3 flex items-center  gap-2   w-full "
           style={{
@@ -59,7 +55,6 @@ export default function MyBooks() {
         <div className="">
           <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
         </div>
-        <UserStats />
 
         {showRenew && (
           <RenewPopup

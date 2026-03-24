@@ -1,13 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./slices/authSlice";
-import dashboardReducer from "./slices/dashboardSlice";
-import browseBooksSlice from "./slices/browseBooksSlice";
+import dashboardReducer from "./slices/dashboard/dashboardSlice";
+import browseBooksReducer from "./slices/browseBooks/browseBooksSlice";
+import bookRequestReducer from "./slices/browseBooks/requestBooksSlice";
 
 export const Store = configureStore({
   reducer: {
     auth: authReducer,
     dashboard: dashboardReducer,
-    browseBooks: browseBooksSlice,
+    browseBooks: browseBooksReducer,
+    bookRequest: bookRequestReducer,
   },
 });
 

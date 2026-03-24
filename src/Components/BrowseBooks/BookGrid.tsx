@@ -6,7 +6,7 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import whiteheart from "../../assets/whiteheart.png";
 import star from "../../assets/star.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { fetchBrowseBooksData } from "../../store/thunks/browseBooksThunk";
+import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
 
 interface Props {
   onView: (book: Book) => void;

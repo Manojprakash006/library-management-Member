@@ -1,7 +1,8 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { registerMemberThunk } from "../thunks/authThunk";
+import { registerMemberThunk } from "../../features/member-Auth/thunks/authThunk";
 
 interface AuthState {
+  user: any;
   member: any | null,
   loading: boolean,
   success: boolean,
@@ -13,38 +14,13 @@ const initialState: AuthState = {
   loading: false,
   success: false,
   error: null,
+  user: undefined
 }
 
 export const authSlice = createSlice({
   name: 'memberAuth',
   initialState,
-  reducers: {
-
-    // registerState(state) {
-    //   state.loading = true;
-    //   state.error = null;
-    //   state.success = false;
-    // },
-
-    // registerSuccess(state, action: PayloadAction<any>) {
-    //   state.loading = false;
-    //   state.member = action.payload;
-    //   state.success = true;
-    // },
-
-    // registerFailure(state, action: PayloadAction<string>) {
-    //   state.loading = false;
-    //   state.error = action.payload;
-    //   state.success = false;
-    // },
-
-    // clearRegisterState(state) {
-    //   state.loading = false;
-    //   state.success = false;
-    //   state.error = null;
-    // }
-
-  },
+  reducers: {},
 
   extraReducers: (builder) => {
     
@@ -67,7 +43,5 @@ export const authSlice = createSlice({
       })
   }
 });
-
-// export const {registerState, registerSuccess, registerFailure, clearRegisterState} = authSlice.actions;
 
 export default authSlice.reducer;

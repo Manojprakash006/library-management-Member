@@ -21,7 +21,6 @@ const DashboardTop = () => {
 
   return (
     <div className="   space-y-6  ">
-      <StatsCards />
 
       <OverdueAlert />
 
@@ -37,8 +36,6 @@ const DashboardTop = () => {
       <RecentRequests />
 
       <BorrowedBooks />
-
-      <UserStats />
 
       {showPopup && (
         <BookDetailsPopup

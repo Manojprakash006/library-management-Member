@@ -6,7 +6,7 @@ import clockwhite from "../../assets/clock white.png";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useEffect } from "react";
-import { fetchDashboardData } from "../../store/thunks/dashboardThunk";
+import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThunk";
 
 
 

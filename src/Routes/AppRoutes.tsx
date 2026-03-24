@@ -11,7 +11,6 @@ import Requests from "../Pages/Request";
 // import Reservations from "../Pages/Reservation";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
-import Register from "../Pages/Register";
 import ProtectedRoute from "../Components/ProtectedRoutes";
 import BrowsePage from "../Pages/BrowseBooks";
 
@@ -25,7 +24,6 @@ const AppRoutes = () => {
           </ProtectedRoute>
         } />
         
-        <Route path="register" element={<Register />} />
         <Route path="dashboard" element={
           <ProtectedRoute>
             <Dashboard />

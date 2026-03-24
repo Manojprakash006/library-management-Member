@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { API_END_POINTS } from "../../api/httpEndPoints";
-import httpClient from "../../api/httpClient";
+import { API_END_POINTS } from "../../../api/httpEndPoints";
+import httpClient from "../../../api/httpClient";
 
 interface RegisterPayload {
   name: string,

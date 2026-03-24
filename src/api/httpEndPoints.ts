@@ -14,5 +14,10 @@ export const API_END_POINTS = {
   },
   member: {
     browseBooks: "/library/books/books",
+  },
+
+  request: {
+    bookRequest: "/library/requests/requests",
   }
+
 }

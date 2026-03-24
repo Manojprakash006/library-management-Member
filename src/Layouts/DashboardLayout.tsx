@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import header from "../assets/header.png";
 import Navbar from "../Shared/Navbar";
 import logoutIcon from "../assets/logout.png";
@@ -6,11 +6,18 @@ import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import picture from "../assets/pictute.png";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import StatusCard from "../Components/Dashboard/StatusCard";
+import UserStats from "../Components/Dashboard/userStatus";
 
 const DashboardLayout = () => {
   const navigate = useNavigate();
 
   const [showToast, setShowToast] = useState(false);
+
+  const location = useLocation();
+
+  const hideStatsRoutes = ["/Favourite"];
+  const shouldHideStats = hideStatsRoutes.includes(location.pathname);
 
   return (
     <div
@@ -84,10 +91,16 @@ const DashboardLayout = () => {
           </div>
         </div>
 
-        <div className="px-3 sm:px-4 md:px-6">
+        <div className="px-3 sm:px-4 mt-5 md:px-12">
           <Navbar />
         </div>
       </div>
+
+      {!shouldHideStats && (
+        <div className="space-y-6 mt-5 px-3 sm:px-4 md:px-12">
+          <StatusCard />
+        </div>
+      )}
 
       
       <div className="flex-1 w-full px-3 sm:px-4 md:px-6">
@@ -95,6 +108,12 @@ const DashboardLayout = () => {
           <Outlet />
         </div>
       </div>
+
+      {!shouldHideStats && (
+        <div className="space-y-6 px-3 sm:px-4 md:px-12 mb-8">
+            <UserStats />
+        </div>
+      )}
 
       {showToast && (
         <div

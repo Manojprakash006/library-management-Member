@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit"
-import { fetchBrowseBooksData } from "../thunks/browseBooksThunk"
-import type { Book } from "../../DataTypes/type";
+import { fetchBrowseBooksData } from "../../../features/browseBooks/thunks/browseBooksThunk";
+import type { Book } from "../../../DataTypes/type";
 
 interface browseBookState {
   books: Book[];

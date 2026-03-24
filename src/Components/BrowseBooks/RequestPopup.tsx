@@ -3,6 +3,9 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import close from "../../assets/close.png";
 import alerticon1 from "../../assets/alerticon1.png";
 import send from "../../assets/send.png";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useState } from "react";
+import { fetchBookRequestThunk } from "../../features/browseBooks/thunks/bookRequestThunk";
 
 interface Props {
   book: Book;
@@ -11,6 +14,33 @@ interface Props {
 }
 
 const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
+
+  const dispatch = useAppDispatch();
+  const loading = useAppSelector((state) => 
+    state.bookRequest.loading);
+
+  const [requestType, setRequestType] = useState("");
+
+  const handleSubmit = async () => {
+    try {
+      const payload = {
+        bookId: book._id,
+        memberId: "member001",
+        requestType: requestType,
+      };
+
+      const resultAction = await dispatch(fetchBookRequestThunk(payload));
+
+      if( fetchBookRequestThunk.fulfilled.match(resultAction)) {
+        console.log("Request stored in DB :", resultAction.payload);
+        onSubmit();
+      }else {
+        console.error("Request failed :", resultAction.payload);
+      }
+    } catch (error) {
+      console.error("Error :", error);
+    }
+  }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div
@@ -194,6 +224,8 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           <input
             type="text"
             placeholder=""
+            value={requestType}
+            onChange={(e) => setRequestType(e.target.value)}
             className="w-full rounded-lg shadow-[inset_0px_0px_4px_0px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
           />
         </div>
@@ -209,7 +241,8 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
             Cancel
           </button>
           <button
-            onClick={() => {onSubmit(), console.log("Request submitted")}}
+            disabled={loading}
+            onClick={handleSubmit}
             className="w-1/2 rounded-lg bg-purple-600 py-2 text-white hover:bg-purple-700"
             style={{
               ...FONTS.Request,
@@ -217,7 +250,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
               background: BACKGROUND.bg_purple,
             }}
           >
-            Submit Request
+            {loading ? "Submitting..." : "Submit Request"}
           </button>
         </div>
       </div>

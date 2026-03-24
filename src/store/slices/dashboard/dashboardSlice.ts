@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchDashboardData, fetchOverdueBooksData } from "../thunks/dashboardThunk";
+import { fetchDashboardData, fetchOverdueBooksData } from "../../../features/dashboard/thunks/dashboardThunk";
 
 const initialState = {
     

@@ -5,7 +5,7 @@ import alerticon from "../../assets/alerticon.png";
 import finealert from "../../assets/finealert.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useEffect } from "react";
-import { fetchDashboardData, fetchOverdueBooksData } from "../../store/thunks/dashboardThunk";
+import { fetchDashboardData, fetchOverdueBooksData } from "../../features/dashboard/thunks/dashboardThunk";
 import { useSelector } from "react-redux";
 import type { RootState } from "../../store/store";
 

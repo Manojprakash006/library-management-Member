@@ -1,5 +1,5 @@
-import httpClient from "../api/httpClient";
-import { API_END_POINTS } from "../api/httpEndPoints"; 
+import httpClient from "../../../api/httpClient";
+import { API_END_POINTS } from "../../../api/httpEndPoints"; 
 
 export const registerMemberApi = async (data: any) => {
   

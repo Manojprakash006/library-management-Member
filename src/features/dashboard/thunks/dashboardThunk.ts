@@ -1,5 +1,5 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { getDashboardApi, getOverdueBooksAPI } from "../../services/dashboard";
+import { getDashboardApi, getOverdueBooksAPI } from "../services/dashboard";
 
 export const fetchDashboardData = createAsyncThunk(
   "dashboard/fetchDashboardData", async (_, thunkAPI) => {
