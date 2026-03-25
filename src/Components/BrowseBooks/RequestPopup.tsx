@@ -25,7 +25,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
     try {
       const payload = {
         bookId: book._id,
-        memberId: "member001",
+        memberId: "69c217a09fd7549d5254181d",
         requestType: requestType,
       };
 

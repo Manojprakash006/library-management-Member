@@ -13,7 +13,7 @@ import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThu
 const OverdueAlert = () => {
 
   const dispatch = useAppDispatch();
-    const dashboard = useAppSelector((state) => state.dashboard);
+    const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
   
   useEffect(() => {
     dispatch(fetchDashboardData());    
@@ -50,7 +50,7 @@ const OverdueAlert = () => {
               className="text-sm leading-tight mt-4"
               style={{ ...FONTS.overdue_sub1, color: COLORS.white }}
             >
-              {`You have ${dashboard.dashboardStats.overdueBooks} overdue books with a total fine of ₹___`}
+              {`You have ${dashboard.overdueBooks} overdue books with a total fine of ₹${dashboard.totalFines}`}
             </p>
 
             <div

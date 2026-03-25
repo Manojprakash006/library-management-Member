@@ -3,29 +3,41 @@ import send1 from "../../assets/send1.png";
 import arrow from "../../assets/arrow.png";
 import viewall from "../../assets/viewall.png";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { fetchRecentRequestData } from "../../features/dashboard/thunks/recentRequestThunk";
 
 
 const RecentRequest = () => {
+
+  const dispatch = useAppDispatch();
+  const requests = useAppSelector((state) => state.recentRequests.data);
+  const loading = useAppSelector((state) => state.recentRequests.loading);
+  
+    useEffect(() => {
+      dispatch(fetchRecentRequestData());
+    }, [dispatch]);
+
   const navigate = useNavigate();
 
-  const requests = [
-    {
-      title: "The Art of Computer Programming",
-      author: "by Donald Knuth",
-      requestId: "REQ-145",
-      date: "2024-01-28",
-      status: "Pending",
-      priority: "Normal",
-    },
-    {
-      title: "The Art of Computer Programming",
-      author: "by Donald Knuth",
-      requestId: "REQ-145",
-      date: "2024-01-28",
-      status: "Approved",
-      priority: "High",
-    },
-  ];
+  // const requests = [
+  //   {
+  //     title: "The Art of Computer Programming",
+  //     author: "by Donald Knuth",
+  //     requestId: "REQ-145",
+  //     date: "2024-01-28",
+  //     status: "Pending",
+  //     priority: "Normal",
+  //   },
+  //   {
+  //     title: "The Art of Computer Programming",
+  //     author: "by Donald Knuth",
+  //     requestId: "REQ-145",
+  //     date: "2024-01-28",
+  //     status: "Approved",
+  //     priority: "High",
+  //   },
+  // ];
 
   return (
     
@@ -65,9 +77,12 @@ const RecentRequest = () => {
           </button>
         </div>
 
-        {requests.map((item, index) => (
+      {!Array.isArray(requests) || requests.length === 0 ? (
+        <p>No recent requests</p>
+        ) : (
+        requests.map((item) => (
           <div
-            key={index}
+            key={item._id}
             className="flex flex-wrap items-center justify-between  rounded-lg px-4 py-3 gap-3"
             style={{
               background: BACKGROUND.bg_litegray,
@@ -80,7 +95,7 @@ const RecentRequest = () => {
                   color: COLORS.black1,
                 }}
               >
-                {item.title}
+                {item.bookId?.title}
               </h3>
               <p
                 className=""
@@ -89,7 +104,7 @@ const RecentRequest = () => {
                   color: COLORS.sub_head,
                 }}
               >
-                {item.author}
+                {item.bookId?.author}
               </p>
             </div>
             <div
@@ -142,7 +157,8 @@ const RecentRequest = () => {
               </span>
             </div>
           </div>
-        ))}
+        ))
+      )}
       </div>
  
   );

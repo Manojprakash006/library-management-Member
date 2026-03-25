@@ -3,6 +3,9 @@ import authReducer from "./slices/authSlice";
 import dashboardReducer from "./slices/dashboard/dashboardSlice";
 import browseBooksReducer from "./slices/browseBooks/browseBooksSlice";
 import bookRequestReducer from "./slices/browseBooks/requestBooksSlice";
+import memberReducer from "./slices/member/memberSlice";
+import overDueBooksReducer from './slices/dashboard/overDueBooksSlice';
+import recentRequestReducer from './slices/dashboard/recentRequestSlice';
 
 export const Store = configureStore({
   reducer: {
@@ -10,6 +13,9 @@ export const Store = configureStore({
     dashboard: dashboardReducer,
     browseBooks: browseBooksReducer,
     bookRequest: bookRequestReducer,
+    member: memberReducer,
+    overDueBooks: overDueBooksReducer,
+    recentRequests: recentRequestReducer,
   },
 });
 
