@@ -12,33 +12,17 @@ const RecentRequest = () => {
 
   const dispatch = useAppDispatch();
   const requests = useAppSelector((state) => state.recentRequests.data);
+  const fullState = useAppSelector((state) => state);
+  console.log("recent req :", requests);
+  console.log("state from recent req :", fullState);
   const loading = useAppSelector((state) => state.recentRequests.loading);
   
     useEffect(() => {
+      console.log("DISPATCHING Recent Req...");
       dispatch(fetchRecentRequestData());
     }, [dispatch]);
 
   const navigate = useNavigate();
-
-  // const requests = [
-  //   {
-  //     title: "The Art of Computer Programming",
-  //     author: "by Donald Knuth",
-  //     requestId: "REQ-145",
-  //     date: "2024-01-28",
-  //     status: "Pending",
-  //     priority: "Normal",
-  //   },
-  //   {
-  //     title: "The Art of Computer Programming",
-  //     author: "by Donald Knuth",
-  //     requestId: "REQ-145",
-  //     date: "2024-01-28",
-  //     status: "Approved",
-  //     priority: "High",
-  //   },
-  // ];
-
   return (
     
       <div
@@ -138,7 +122,7 @@ const RecentRequest = () => {
                   color: COLORS.black1,
                 }}
               >
-                {item.date}
+                {item.createdAt}
               </p>
             </div>
             <div className="flex gap-2 ml-auto sm:ml-0">
