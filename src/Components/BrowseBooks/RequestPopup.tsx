@@ -221,13 +221,19 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           >
             Request Type
           </label>
-          <input
-            type="text"
-            placeholder=""
+          <select
             value={requestType}
             onChange={(e) => setRequestType(e.target.value)}
-            className="w-full rounded-lg shadow-[inset_0px_0px_4px_0px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
-          />
+            className="w-full rounded-lg bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="" disabled>
+              Select request type
+            </option>
+            <option value="Taking Home">Taking Home</option>
+            <option value="Reading Inside Library">
+              Reading Inside Library
+            </option>
+          </select>
         </div>
 
         <div className="flex gap-3 px-5 pb-5">

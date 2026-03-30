@@ -3,6 +3,11 @@ import { fetchFooterStats } from "../../../features/member/thunks/memberThunk";
 
 interface MemberState {
   footerStats: {
+    name: string,
+    email: string,
+    phone: string,
+    memberId: string,
+    address: string,
     booksRead: number;
     totalRequests: number;
     memberSince: string;
@@ -12,6 +17,11 @@ interface MemberState {
 
 const initialState: MemberState = {
   footerStats: {
+    name: "",
+    email: "",
+    memberId: "",
+    address: "",
+    phone: "",
     booksRead: 0,
     totalRequests: 0,
     memberSince: "",
@@ -32,6 +42,11 @@ const memberSlice = createSlice({
       })
       .addCase(fetchFooterStats.fulfilled, (state, action) => {
         state.footerStats.loading = false;
+        state.footerStats.name = action.payload.name;
+        state.footerStats.email = action.payload.email;
+        state.footerStats.phone = action.payload.phone;
+        state.footerStats.address = action.payload.address;
+        state.footerStats.memberId = action.payload.memberId;
         state.footerStats.booksRead = action.payload.booksRead;
         state.footerStats.totalRequests = action.payload.totalRequests;
         state.footerStats.memberSince = action.payload.memberSince;

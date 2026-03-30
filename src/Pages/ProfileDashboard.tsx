@@ -15,8 +15,8 @@ import profile2 from "../assets/profile2.png";
 import profile from "../assets/profile.png";
 import profile1 from "../assets/profile1.png";
 import member from "../assets/member.png";
-import email from "../assets/email.png";
-import phone from "../assets/phone.png";
+import emailIcon from "../assets/emailIcon.png";
+import phoneIcon from "../assets/phoneIcon.png"
 import location from "../assets/location.png";
 import alerticon1 from "../assets/alerticon1.png";
 import viewall from "../assets/viewall.png";
@@ -29,65 +29,115 @@ import member1 from "../assets/member1.png";
 import send from "../assets/send.png";
 import progress from "../assets/progress.png";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { useEffect } from "react";
+import { fetchFooterStats } from "../features/member/thunks/memberThunk";
+import { useNavigate } from "react-router-dom";
 
 const ProfileDashboard = () => {
-  const cards = [
-    {
-      title: "Books Issued",
-      value: "7",
-      subtitle: "5 home + 2 in library",
-      icon: booksIcon,
-      bg: "bg-blue-600",
-    },
-    {
-      title: "Pending Requests",
-      value: "2",
-      subtitle: "Awaiting approval",
-      icon: pendingIcon,
-      bg: "bg-orange-600",
-    },
-    {
-      title: "Active Reservations",
-      value: "1",
-      subtitle: "In queue",
-      icon: reserveIcon,
-      bg: "bg-purple-600",
-    },
-    {
-      title: "Overdue Books",
-      value: "4",
-      subtitle: "Please return soon!",
-      icon: overdueIcon,
-      bg: "bg-red-600",
-    },
-    {
-      title: "Total Fines",
-      value: "₹215",
-      subtitle: "₹5 per day overdue",
-      icon: fineIcon,
-      bg: "bg-pink-600",
-    },
-  ];
+
+  
+  const dispatch = useAppDispatch();
+  
+    const { name, email, memberSince, phone, address, memberId, booksRead } = useAppSelector(
+      (state) => state.member.footerStats);
+
+    const { dashboardStats } = useAppSelector((state) => state.dashboard);
+  
+    useEffect(() => {
+      dispatch(fetchFooterStats());
+    }, [dispatch]);
+
+  const formattedDate = memberSince? new Date(memberSince).toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      }) : "--";
+
+  const memberYear = memberSince? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric"}) : "--";
+
+  const getInitials = (name: string) => {
+    if (!name) return "";
+
+    const words = name.trim().split(" ");
+
+    if (words.length === 1) {
+      return words[0][0].toUpperCase();
+    }
+
+    return words[0][0].toUpperCase() + words[1][0].toUpperCase();
+  };
+
+  const navigate = useNavigate();
+
+  const browseBookAccess = () => {
+    navigate("/books");
+  }
+
+  const historyAccess = () => {
+    navigate("/history");
+  }
+
+  const myRequestAccess = () => {
+    navigate("/requests");
+  }
+  
+  // const cards = [
+  //   {
+  //     title: "Books Issued",
+  //     value: "7",
+  //     subtitle: "5 home + 2 in library",
+  //     icon: booksIcon,
+  //     bg: "bg-blue-600",
+  //   },
+  //   {
+  //     title: "Pending Requests",
+  //     value: "2",
+  //     subtitle: "Awaiting approval",
+  //     icon: pendingIcon,
+  //     bg: "bg-orange-600",
+  //   },
+  //   {
+  //     title: "Active Reservations",
+  //     value: "1",
+  //     subtitle: "In queue",
+  //     icon: reserveIcon,
+  //     bg: "bg-purple-600",
+  //   },
+  //   {
+  //     title: "Overdue Books",
+  //     value: "4",
+  //     subtitle: "Please return soon!",
+  //     icon: overdueIcon,
+  //     bg: "bg-red-600",
+  //   },
+  //   {
+  //     title: "Total Fines",
+  //     value: "₹215",
+  //     subtitle: "₹5 per day overdue",
+  //     icon: fineIcon,
+  //     bg: "bg-pink-600",
+  //   },
+  // ];
 
   const statsData = [
     {
       id: 1,
       title: "Currently Reading",
-      value: "7",
+      value: dashboardStats.issuedBooks,
       icon: bookcard,
       gradient: "bg-gradient-to-br from-[#2B7FFF] to-[#155DFC]",
     },
     {
       id: 2,
       title: "Books Completed",
-      value: "12",
+      value: booksRead,
       icon: request,
       gradient: "bg-gradient-to-br from-[#00C950] to-[#009966]",
     },
     {
       id: 3,
       title: "Pending Requests",
-      value: "2",
+      value: dashboardStats.pendingRequests,
       icon: clockcard,
       gradient: "bg-gradient-to-br from-[#FF6900] to-[#F54900]",
     },
@@ -187,45 +237,6 @@ const ProfileDashboard = () => {
 
   return (
     <div className="space-y-8 px-4 sm:px-6 lg:px-0 ">
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-6">
-        {cards.map((item, index) => (
-          <div
-            key={index}
-            className={`${item.bg} text-white rounded-xl p-4
-                 w-full min-h-35
-                  flex flex-col justify-between`}
-          >
-            <div className="flex justify-between items-start">
-              <img
-                src={item.icon}
-                className="w-7 h-7"
-                alt=""
-                aria-hidden="true"
-              />
-
-              <span className="text-2xl font-bold leading-tight">
-                {item.value}
-              </span>
-            </div>
-
-            <div className="mt-2">
-              <p
-                className="text-sm font-medium leading-tight"
-                style={{ ...FONTS.cardheading }}
-              >
-                {item.title}
-              </p>
-
-              <p
-                className="text-xs opacity-90 leading-tight mt-0.5"
-                style={{ ...FONTS.cardsub_heading }}
-              >
-                {item.subtitle}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
 
       <div className="relative rounded-xl shadow-md overflow-hidden">
         <div
@@ -241,7 +252,7 @@ const ProfileDashboard = () => {
               color: COLORS.white,
             }}
           >
-            Benjamin Parker
+            {name}
           </h2>
         </div>
 
@@ -256,7 +267,7 @@ const ProfileDashboard = () => {
                   background: BACKGROUND.main_bg,
                 }}
               >
-                BP
+                {getInitials(name)}
               </div>
 
               <div className="absolute -bottom-1 -right-1 bg-green-500 w-8 h-8 rounded-full flex items-center justify-center border-2 border-white">
@@ -276,7 +287,7 @@ const ProfileDashboard = () => {
                   color: COLORS.black2,
                 }}
               >
-                ben.parker@gmail.com
+                {email}
               </p>
             </div>
 
@@ -288,7 +299,7 @@ const ProfileDashboard = () => {
                 background: BACKGROUND.bg_lightgreen4,
               }}
             >
-              Active Since Jan 2024
+              Active Since {formattedDate}
             </span>
           </div>
         </div>
@@ -403,7 +414,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  Benjamin Parker
+                  {name.toUpperCase()}
                 </p>
               </div>
 
@@ -430,7 +441,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  MEM-2024-0042
+                 {memberId}
                 </p>
               </div>
 
@@ -440,8 +451,10 @@ const ProfileDashboard = () => {
                   background: BACKGROUND.greenSoft,
                 }}
               >
-                <div className="flex items-center gap-2 mb-2">
-                  <img src={email} className="w-7 h-7" />
+                <div className="flex gap-2 items-center">
+                  <div className="flex items-center justify-center gap-2 mb-2 bg-[#00A63E] w-8 h-8 rounded">
+                  <img src={emailIcon} className="w-4 h-4" />
+                </div>
                   <p
                     style={{
                       ...FONTS.overdue_btn,
@@ -458,7 +471,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  ben.parker@gmail.com
+                  {email}
                 </p>
               </div>
 
@@ -468,16 +481,18 @@ const ProfileDashboard = () => {
                   background: BACKGROUND.orangeSoft,
                 }}
               >
-                <div className="flex items-center gap-2 mb-2">
-                  <img src={phone} className="w-7 h-7" />
-                  <p
-                    style={{
-                      ...FONTS.overdue_btn,
-                      color: COLORS.brown,
-                    }}
-                  >
-                    PHONE NUMBER
-                  </p>
+                <div className="flex gap-2">
+                    <div className="flex items-center justify-center gap-2 mb-2 rounded w-8 h-8 bg-[#F54900]">
+                    <img src={phoneIcon} className="w-4 h-4" />
+                  </div>
+                    <p
+                      style={{
+                        ...FONTS.overdue_btn,
+                        color: COLORS.brown,
+                      }}
+                    >
+                      PHONE NUMBER
+                    </p>
                 </div>
                 <p
                   style={{
@@ -485,7 +500,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  +1 (555) 123-4567
+                  +91 {phone}
                 </p>
               </div>
             </div>
@@ -514,7 +529,7 @@ const ProfileDashboard = () => {
                   color: COLORS.black1,
                 }}
               >
-                742 Evergreen Terrace, Springfield
+                {address}
               </p>
             </div>
 
@@ -561,6 +576,7 @@ const ProfileDashboard = () => {
                 style={{
                   background: BACKGROUND.lite_gray,
                 }}
+                onClick={browseBookAccess}
               >
                 <div className="bg-[#DBEAFE] w-10 h-10 rounded-xl flex items-center justify-center">
                   <img src={book} className="w-5 h-5" />
@@ -580,6 +596,7 @@ const ProfileDashboard = () => {
                 style={{
                   background: BACKGROUND.lite_gray,
                 }}
+                onClick={historyAccess}
               >
                 <div className="bg-[#F3E8FF] w-10 h-10 rounded-xl flex items-center justify-center">
                   <img src={viewall} className="w-5 h-5" />
@@ -599,6 +616,7 @@ const ProfileDashboard = () => {
                 style={{
                   background: BACKGROUND.lite_gray,
                 }}
+                onClick={myRequestAccess}
               >
                 <div className="bg-[#DCFCE7] w-10 h-10 rounded-xl flex items-center justify-center">
                   <img src={calender} className="w-5 h-5" />
@@ -609,7 +627,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black2,
                   }}
                 >
-                  My Reservations
+                  My Request
                 </p>
               </div>
             </div>
@@ -628,7 +646,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  Reading Progress - 2024
+                  Reading Progress - {memberYear}
                 </h3>
               </div>
 
@@ -693,100 +711,7 @@ const ProfileDashboard = () => {
           </div>
         </div>
       </div>
-
-      <div
-        className=" rounded-2xl shadow-[0px_2px_4px_-2px_#0000001A,0px_4px_6px_-1px_#0000001A] p-6"
-        style={{
-          background: BACKGROUND.bg_white,
-        }}
-      >
-        <div className="flex items-center gap-3 mb-6">
-          <div
-            className=" p-2 rounded-full"
-            style={{
-              background: BACKGROUND.bg_lightyellow3,
-            }}
-          >
-            <img src={member1} className="w-5 h-5" />
-          </div>
-          <h3
-            style={{
-              ...FONTS.sub_head,
-              color: COLORS.black1,
-            }}
-          >
-            Achievements & Badges
-          </h3>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-          {badges.map((badge) => (
-            <div key={badge.id} className="text-center">
-              <div
-                className={`rounded-2xl p-5 shadow-[0px_4px_6px_-4px_#0000001A,0px_10px_15px_-3px_#0000001A] flex items-center justify-center mb-3 ${
-                  badge.active
-                    ? `bg-linear-to-r ${badge.gradient} text-white`
-                    : "bg-[#D1D5DC] text-gray-400"
-                }`}
-              >
-                <img src={badge.icon} className="w-6 h-6" />
-              </div>
-
-              <p
-                className="text-sm font-medium"
-                style={{
-                  ...FONTS.overdue_btn,
-                  color: badge.active ? COLORS.black2 : COLORS.gray,
-                }}
-              >
-                {badge.title}
-              </p>
-
-              <p
-                className="text-xs"
-                style={{
-                  ...FONTS.cardheading,
-                  color: badge.active ? COLORS.gray : "#9CA3AF",
-                }}
-              >
-                {badge.subtitle}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-     
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-        {stats.map((item) => (
-          <div
-            key={item.id}
-            className={`flex items-center gap-3 ${item.bg} ${item.border} border px-5 py-3 rounded-xl`}
-          >
-            <div className={`${item.iconBg} p-2 rounded-full`}>
-              <img src={item.icon} className="w-6 h-6" />
-            </div>
-            <div>
-              <p
-                className={`text-lg font-semibold ${item.text}`}
-                style={{
-                  ...FONTS.value,
-                }}
-              >
-                {item.value}
-              </p>
-              <p
-                className={`text-xs ${item.subText}`}
-                style={{
-                  ...FONTS.section_column2,
-                }}
-              >
-                {item.label}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
+      
     </div>
   );
 };

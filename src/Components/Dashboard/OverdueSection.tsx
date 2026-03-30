@@ -18,11 +18,6 @@ const OverdueSection = ({ onViewDetails }: Props) => {
   const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
   const overdueBooks = useAppSelector((state) => state.overDueBooks.data);
   const loading = useAppSelector((state) => state.overDueBooks.loading);
-  
-  useEffect(() => {
-    dispatch(fetchDashboardData());   
-    dispatch(fetchOverdueBooksData()); 
-  }, [dispatch]);
 
   if (loading) {
     return (

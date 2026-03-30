@@ -8,48 +8,58 @@ import { FONTS} from "../../UiConstants";
 import { useEffect } from "react";
 import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThunk";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { fetchFooterStats } from "../../features/member/thunks/memberThunk";
+import { fetchOverdueBooksData } from "../../features/dashboard/thunks/overDueBooksThunk";
+import { fetchRecentRequestData } from "../../features/dashboard/thunks/recentRequestThunk";
+import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
 
 const StatusCard = () => {
 
   const dispatch = useAppDispatch();
-  const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
+  const { dashboardStats, status } = useAppSelector((state) => state.dashboard);
 
   useEffect(() => {
-    dispatch(fetchDashboardData());
-  }, [dispatch])
+    console.log("Calling api once");
+    if(status === "idle") {
+      dispatch(fetchDashboardData());
+      dispatch(fetchOverdueBooksData()); 
+      dispatch(fetchRecentRequestData());
+      dispatch(fetchBrowseBooksData());
+    }
+  }, [dispatch, status])
 
 const cards = [
   {
     title: "Books Issued",
-    value: dashboard.issuedBooks,
+    value: dashboardStats.issuedBooks,
     subtitle: "5 home + 2 in library",
     icon: booksIcon,
     bg: "bg-gradient-to-bl from-[#1B69FB] to-[#153776]",
   },
   {
     title: "Pending Requests",
-    value: dashboard.pendingRequests,
+    value: dashboardStats.pendingRequests,
     subtitle: "Awaiting approval",
     icon: pendingIcon,
     bg: "bg-gradient-to-tr from-[#FF6702] to-[#B94914]",
   },
   {
     title: "Active Reservations",
-    value: dashboard.activeReservations,
+    value: dashboardStats.activeReservations,
     subtitle: "In queue",
     icon: reserveIcon,
     bg: "bg-gradient-to-bl from-[#BB80EA] to-[#720CBB]",
   },
   {
     title: "Overdue Books",
-    value: dashboard.overdueBooks,
+    value: dashboardStats.overdueBooks,
     subtitle: "Please return soon!",
     icon: overdueIcon,
     bg: "bg-gradient-to-br from-[#FA5A63] to-[#CB0F18]",
   },
   {
     title: "Total Fines",
-    value: dashboard.totalFines,
+    value: dashboardStats.totalFines,
     subtitle: "₹5 per day overdue",
     icon: fineIcon,
     bg: "bg-gradient-to-bl from-[#EB1081] to-[#B50F65]",

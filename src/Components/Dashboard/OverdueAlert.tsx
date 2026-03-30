@@ -14,10 +14,6 @@ const OverdueAlert = () => {
 
   const dispatch = useAppDispatch();
     const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
-  
-  useEffect(() => {
-    dispatch(fetchDashboardData());    
-  }, []);
 
   return (
     

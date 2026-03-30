@@ -21,10 +21,6 @@ const BookGrid = ({ onView, onRequest, isFavouritePage, searchText }: Props) => 
   const dispatch = useAppDispatch();
   const { books, loading, error} = useAppSelector((state) => state.browseBooks);
   
-  useEffect(() => {
-    dispatch(fetchBrowseBooksData());
-  }, [dispatch]);
-  
   const [favourites, setFavourites] = useState<string[]>([]);
   const toggleFavourite = (title: string) => {
     setFavourites((prev) =>

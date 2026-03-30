@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import BrowseHeader from "../Components/BrowseBooks/BrowseHeader";
 import BookGrid from "../Components/BrowseBooks/BookGrid";
 import BookDetailsPopup from "../Components/BrowseBooks/BookDetailsPopup";
@@ -14,8 +14,6 @@ export default function BrowsePage() {
   const [showRequestPopup, setShowRequestPopup] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [requestedBook, setRequestedBook] = useState<string | null>(null);
-
-  
 
   return (
    <div className=" space-y-6  ">

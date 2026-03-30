@@ -12,15 +12,9 @@ const RecentRequest = () => {
 
   const dispatch = useAppDispatch();
   const requests = useAppSelector((state) => state.recentRequests.data);
-  const fullState = useAppSelector((state) => state);
-  console.log("recent req :", requests);
-  console.log("state from recent req :", fullState);
+  console.count("Component Render");
   const loading = useAppSelector((state) => state.recentRequests.loading);
-  
-    useEffect(() => {
-      console.log("DISPATCHING Recent Req...");
-      dispatch(fetchRecentRequestData());
-    }, [dispatch]);
+  console.log("recent req :", requests);
 
   const navigate = useNavigate();
   return (
@@ -64,7 +58,10 @@ const RecentRequest = () => {
       {!Array.isArray(requests) || requests.length === 0 ? (
         <p>No recent requests</p>
         ) : (
-        requests.map((item) => (
+        requests.map((item) => {
+          console.log("BOOK DATA:", item.bookId);
+          return (
+          
           <div
             key={item._id}
             className="flex flex-wrap items-center justify-between  rounded-lg px-4 py-3 gap-3"
@@ -131,17 +128,17 @@ const RecentRequest = () => {
               >
                 {item.status}
               </span>
-              <span
+              {/* <span
                 className={`text-xs px-2 py-0.5 rounded-full font-medium ${item.priority === "High" ? "bg-[#FFD1D3] text-[#E7000B]" : "bg-[#DBEAFE] text-[#3F27FC]"}`}
                 style={{
                   ...FONTS.section_column1,
                 }}
               >
                 {item.priority}
-              </span>
+              </span> */}
             </div>
           </div>
-        ))
+        )})
       )}
       </div>
  

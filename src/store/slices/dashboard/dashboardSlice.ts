@@ -10,6 +10,7 @@ const initialState = {
     totalFines: 0,
     loading: false,
   },
+  status: "idle",
 
 };
 

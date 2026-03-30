@@ -8,8 +8,15 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import StatusCard from "../Components/Dashboard/StatusCard";
 import UserStats from "../Components/Dashboard/userStatus";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
 
 const DashboardLayout = () => {
+
+  const dispatch = useAppDispatch();
+  
+  const { name, memberSince, email, memberId } = useAppSelector(
+    (state) => state.member.footerStats);
+
   const navigate = useNavigate();
 
   const [showToast, setShowToast] = useState(false);
@@ -48,7 +55,7 @@ const DashboardLayout = () => {
                   className="sm:text-sm"
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
-                  Welcome back, Benjamin Parker!
+                  Welcome back, {name.toUpperCase()}! 
                 </p>
               </div>
             </div>
@@ -56,14 +63,14 @@ const DashboardLayout = () => {
             <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap">
               <div className="text-right">
                 <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
-                  MEM-2024-0042
+                  {memberId}
                 </p>
 
                 <p
                   className="sm:text-sm"
                   style={{ ...FONTS.section_column1, color: COLORS.gray }}
                 >
-                  ben.parker@gmail.com
+                  {email}
                 </p>
               </div>
 

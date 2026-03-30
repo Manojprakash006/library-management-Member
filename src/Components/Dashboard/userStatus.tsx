@@ -12,8 +12,10 @@ const FooterStatusCard = () => {
 
   const dispatch = useAppDispatch();
 
-  const { booksRead, totalRequests, memberSince } = useAppSelector(
+  const { booksRead, memberSince } = useAppSelector(
     (state) => state.member.footerStats);
+
+  const { pendingRequests } = useAppSelector((state) => state.dashboard.dashboardStats)
 
   useEffect(() => {
     dispatch(fetchFooterStats());
@@ -62,7 +64,7 @@ const FooterStatusCard = () => {
                 className={`leading-9 text-xl md:text-3xl`}
                 style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsBlueColor}}
               >
-                {totalRequests}
+                {pendingRequests}
               </p>
               <p
                 className={` ${FONTSIZE[16]} leading-5`}
@@ -75,23 +77,23 @@ const FooterStatusCard = () => {
 
           <div
             className={`flex items-center gap-5 border p-5 rounded-xl`}
-            style={{backgroundColor: BACKGROUND.memberStatsGreenBG, borderColor: COLORS.memberStatsGreenColor}}
+            style={{backgroundColor: BACKGROUND.memberStatsPurpleBG, borderColor: COLORS.memberStatsPurpleColor}}
           >
-            <div className={` p-2 w-12 h-12 flex justify-center items-center rounded-full`} style={{backgroundColor: COLORS.memberStatsGreenColor}}>
+            <div className={` p-2 w-12 h-12 flex justify-center items-center rounded-full`} style={{backgroundColor: COLORS.memberStatsPurpleColor}}>
               <img src={profile} className="w-6 h-6" />
             </div>
             <div className="flex flex-col gap-2.5">
               <p
                 className={`leading-9 text-xl md:text-3xl`}
-                style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsGreenColor}}
+                style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsPurpleColor}}
               >
-                12
+              {formattedDate}
               </p>
               <p
                 className={` ${FONTSIZE[16]} leading-5`}
-                style={{...FONTWEIGHT[400], color: COLORS.memberStatsGreenColor}}
-              >
-                {formattedDate}
+                style={{...FONTWEIGHT[400], color: COLORS.memberStatsPurpleColor}}
+                >
+                Member Since
               </p>
             </div>
           </div>
