@@ -12,6 +12,7 @@ interface MemberState {
     totalRequests: number;
     memberSince: string;
     loading: boolean;
+    memId: string;
   };
 }
 
@@ -25,6 +26,7 @@ const initialState: MemberState = {
     booksRead: 0,
     totalRequests: 0,
     memberSince: "",
+    memId: "",
     loading: false,
   },
 };
@@ -50,6 +52,7 @@ const memberSlice = createSlice({
         state.footerStats.booksRead = action.payload.booksRead;
         state.footerStats.totalRequests = action.payload.totalRequests;
         state.footerStats.memberSince = action.payload.memberSince;
+        state.footerStats.memId = action.payload.memId;
       })
       .addCase(fetchFooterStats.rejected, (state) => {
         state.footerStats.loading = false;

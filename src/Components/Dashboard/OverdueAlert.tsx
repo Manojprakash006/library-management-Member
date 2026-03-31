@@ -55,7 +55,7 @@ const OverdueAlert = () => {
             >
               <span className="flex items-center gap-1">
                 <img src={doller} className="w-4 h-4" alt="" />
-                Fine Rate: ₹5 per day
+                Fine Rate: ₹10 per day
               </span>
 
               <span className="flex items-center gap-1">

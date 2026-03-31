@@ -469,6 +469,7 @@ export const BACKGROUND = {
   browse_books: "linear-gradient(90deg, #F8F5FF 0%, #DFECFF 100%)",
   bg_success: "linear-gradient(90deg, #EFFDF3 0%, #D6FBE7 100%)",
   bg_home: "#C6D2FF",
+  bg_library: "#F3E4FF",
   bg_home1:"#E1E7FF",
   bg_home_history: "#DBEAFE",
   bg_active: "#D0FFE2",

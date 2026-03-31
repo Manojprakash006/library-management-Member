@@ -1,5 +1,6 @@
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import review from "../../assets/review.png";
+import { useAppSelector } from "../../store/hooks";
 
 type Book = {
   title: string;
@@ -14,6 +15,29 @@ type Props = {
 };
 
 function ActiveBookCard({ onRenew, onView, onReview }: Props) {
+
+  const { borrowedBooks, loading, error } = useAppSelector((state) => state.borrowBooks);
+
+  const totalMyBooks = borrowedBooks.length;
+
+  const getDaysLeft = (dueDate: string) => {
+    const today = new Date();
+    const due = new Date(dueDate);
+    const diffTime = due.getTime() - today.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+  };
+
+  const formatDate = (date?: string) => {
+    if (!date) return "N/A"; 
+
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+  
   const books: Book[] = [
     {
       title: "Design Patterns",
@@ -34,7 +58,16 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
 
   return (
     <div className="space-y-3">
-      {books.map((book, index) => (
+      {borrowedBooks.map((book, index) => { 
+
+        const daysLeft = getDaysLeft(book.dueDate);
+        const location = book.issueType === "Reading Inside Library" ? "In-Library" : "Home";
+
+        const locationStyles = location === "In-Library"
+          ? "bg-[#C6D2FF] text-[#3F27FC] border-[#C6D2FF]"
+          : "bg-[#F3E4FF] text-[#9810FA] border-[#F3E4FF]";
+
+        return (
         <div
           key={`active-${index}`}
           className="rounded-xl px-4 py-3 sm:py-4 space-y-3 shadow-[inset_0_0_4px_#00000040]"
@@ -50,39 +83,37 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
                     color: COLORS.black1,
                   }}
                 >
-                  {book.title}
+                  {book.bookId.title}
                 </h2>
 
-                <span
-                  className={`px-2.5 py-1 text-xs rounded-full whitespace-nowrap ${book.locationColor}`}
-                  style={{
-                    ...FONTS.overdue_sub4,
-                    background: BACKGROUND.bg_home,
-                  }}
-                >
-                  {book.locationTag}
+                <span className={`px-5 py-2 text-xs border-2 rounded-full whitespace-nowrap ${locationStyles}`}
+                  style={{ ...FONTS.overdue_sub4 }}>
+                  {location}
                 </span>
 
                 <span
-                  className="px-2.5 py-1 text-xs rounded-full whitespace-nowrap"
+                  className="px-5 py-2 text-xs rounded-full whitespace-nowrap bg-blue-100 text-blue-600"
                   style={{
                     ...FONTS.overdue_sub4,
                     color: COLORS.locationtagactive,
                     background: BACKGROUND.bg_active,
                   }}
                 >
-                  Active
+                  {book.status}
                 </span>
 
                 <span
-                  className="px-2.5 py-1 text-xs rounded-full whitespace-nowrap"
+                  className="px-5 py-2 text-xs rounded-full whitespace-nowrap bg-purple-100 text-purple-600"
                   style={{
                     ...FONTS.overdue_sub4,
                     color: COLORS.locationtagdays,
                     background: BACKGROUND.bg_days,
                   }}
                 >
-                  7 Days Left
+                  {daysLeft > 0 ? ( <p>{daysLeft} days left</p>) : daysLeft === 0 ? (
+                      <p>⚠️ Due today</p>
+                    ) : ( <p style={{ color: 'red' }}>  Overdue by {Math.abs(daysLeft)} days </p>
+                  )}
                 </span>
               </div>
 
@@ -92,7 +123,7 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
                   color: COLORS.information_subhead,
                 }}
               >
-                by Gang of Four
+                by {book.bookId.author}
               </p>
             </div>
 
@@ -117,18 +148,15 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm w-full">
             {[
-              { label: "Issue ID", value: "ISS-087" },
-              { label: "Issue Date", value: "2024-01-12" },
-              { label: "Due Date", value: "2024-02-02" },
-              { label: "Rack Location", value: "B-07" },
-            ].map((item, i) => (
-              <div key={i} className="space-y-1 min-w-0">
-                <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
-                  {item.label}
-                </p>
-                <p style={{ ...FONTS.section_column1, color: COLORS.black1 }}>
+              { label: "Issue ID", value: book._id },
+              { label: "Issue Date", value: formatDate(book.issueDate) },
+              { label: "Due Date", value: formatDate(book.dueDate) },
+            ].map((item, index) => (
+              <div key={index} className="space-y-1">
+                <p className="text-gray-500">{item.label}</p>
+                <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
                   {item.value}
                 </p>
               </div>
@@ -149,7 +177,7 @@ function ActiveBookCard({ onRenew, onView, onReview }: Props) {
             </button>
           </div>
         </div>
-      ))}
+      )})}
     </div>
   );
 }

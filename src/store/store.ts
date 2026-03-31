@@ -6,6 +6,7 @@ import bookRequestReducer from "./slices/browseBooks/requestBooksSlice";
 import memberReducer from "./slices/member/memberSlice";
 import overDueBooksReducer from './slices/dashboard/overDueBooksSlice';
 import recentRequestReducer from './slices/dashboard/recentRequestSlice';
+import borrowBooksReducer from './slices/dashboard/borrowBooksSlice';
 
 export const Store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ export const Store = configureStore({
     member: memberReducer,
     overDueBooks: overDueBooksReducer,
     recentRequests: recentRequestReducer,
+    borrowBooks: borrowBooksReducer,
   },
 });
 

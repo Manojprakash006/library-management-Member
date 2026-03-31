@@ -8,15 +8,17 @@ import { FONTS} from "../../UiConstants";
 import { useEffect } from "react";
 import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThunk";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { fetchFooterStats } from "../../features/member/thunks/memberThunk";
 import { fetchOverdueBooksData } from "../../features/dashboard/thunks/overDueBooksThunk";
 import { fetchRecentRequestData } from "../../features/dashboard/thunks/recentRequestThunk";
 import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
+import { fetchborrowedBooksData } from "../../features/dashboard/thunks/borrowedBooksThuk";
 
 const StatusCard = () => {
 
   const dispatch = useAppDispatch();
   const { dashboardStats, status } = useAppSelector((state) => state.dashboard);
+  const { data: overdueBooks = [] } = useAppSelector((state) => state.overDueBooks);
+  console.log("Overdue State:", useAppSelector((state) => state));
 
   useEffect(() => {
     console.log("Calling api once");
@@ -24,6 +26,7 @@ const StatusCard = () => {
       dispatch(fetchDashboardData());
       dispatch(fetchOverdueBooksData()); 
       dispatch(fetchRecentRequestData());
+      dispatch(fetchborrowedBooksData());
       dispatch(fetchBrowseBooksData());
     }
   }, [dispatch, status])
@@ -52,7 +55,7 @@ const cards = [
   },
   {
     title: "Overdue Books",
-    value: dashboardStats.overdueBooks,
+    value: overdueBooks.length,
     subtitle: "Please return soon!",
     icon: overdueIcon,
     bg: "bg-gradient-to-br from-[#FA5A63] to-[#CB0F18]",

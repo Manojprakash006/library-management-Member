@@ -14,7 +14,7 @@ const DashboardLayout = () => {
 
   const dispatch = useAppDispatch();
   
-  const { name, memberSince, email, memberId } = useAppSelector(
+  const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);
 
   const navigate = useNavigate();
@@ -63,7 +63,7 @@ const DashboardLayout = () => {
             <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap">
               <div className="text-right">
                 <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
-                  {memberId}
+                  {memId}
                 </p>
 
                 <p

@@ -1,13 +1,13 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { getRecentRequestAPI } from "../services/recentRequest";
+import { getBorrowedBookstAPI } from "../services/borrowedBooks";
 
 export const fetchborrowedBooksData = createAsyncThunk(
   "dashboard/fetchBorrowedBooks", async (_, thunkAPI) => {
     try {
-      const response = await getRecentRequestAPI();
-      return response.data.data;
+      const response = await getBorrowedBookstAPI();
+      return response.data;
     } catch (error: any) {
-      return thunkAPI.rejectWithValue(error.response?.data || "Error");
+      return thunkAPI.rejectWithValue(error.response?.data || "Error fetching Borrow Books");
     }
   }
 );

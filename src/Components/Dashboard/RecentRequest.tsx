@@ -12,11 +12,12 @@ const RecentRequest = () => {
 
   const dispatch = useAppDispatch();
   const requests = useAppSelector((state) => state.recentRequests.data);
-  console.count("Component Render");
   const loading = useAppSelector((state) => state.recentRequests.loading);
-  console.log("recent req :", requests);
+
+  const formattedDate = (data: string): string => { return new Date(data).toLocaleDateString('en-GB').replace(/\//g, '-');};
 
   const navigate = useNavigate();
+
   return (
     
       <div
@@ -58,7 +59,7 @@ const RecentRequest = () => {
       {!Array.isArray(requests) || requests.length === 0 ? (
         <p>No recent requests</p>
         ) : (
-        requests.map((item) => {
+        requests?.slice(0,3).map((item) => {
           console.log("BOOK DATA:", item.bookId);
           return (
           
@@ -119,7 +120,7 @@ const RecentRequest = () => {
                   color: COLORS.black1,
                 }}
               >
-                {item.createdAt}
+                {formattedDate(item.createdAt)}
               </p>
             </div>
             <div className="flex gap-2 ml-auto sm:ml-0">
@@ -128,14 +129,6 @@ const RecentRequest = () => {
               >
                 {item.status}
               </span>
-              {/* <span
-                className={`text-xs px-2 py-0.5 rounded-full font-medium ${item.priority === "High" ? "bg-[#FFD1D3] text-[#E7000B]" : "bg-[#DBEAFE] text-[#3F27FC]"}`}
-                style={{
-                  ...FONTS.section_column1,
-                }}
-              >
-                {item.priority}
-              </span> */}
             </div>
           </div>
         )})

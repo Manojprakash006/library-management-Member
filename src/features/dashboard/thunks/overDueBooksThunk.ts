@@ -5,7 +5,11 @@ export const fetchOverdueBooksData = createAsyncThunk(
   "dashboard/fetchOverdueBooks", async (_, thunkAPI) => {
     try {
       const response = await getOverdueBooksAPI();
-      return response.data.data;
+
+      console.log("🔥 FULL API RESPONSE:", response);
+      console.log("🔥 RESPONSE.DATA:", response.data);
+      
+      return response.data;
     } catch (error: any) {
       return thunkAPI.rejectWithValue(error.response?.data || "Error");
     }

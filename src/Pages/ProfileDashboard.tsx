@@ -39,7 +39,7 @@ const ProfileDashboard = () => {
   
   const dispatch = useAppDispatch();
   
-    const { name, email, memberSince, phone, address, memberId, booksRead } = useAppSelector(
+    const { name, email, memberSince, phone, address, memberId, booksRead, memId } = useAppSelector(
       (state) => state.member.footerStats);
 
     const { dashboardStats } = useAppSelector((state) => state.dashboard);
@@ -55,6 +55,11 @@ const ProfileDashboard = () => {
 
   const memberYear = memberSince? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric"}) : "--";
 
+  const goal = 20;
+  const progressPercentage = (booksRead / goal)*100;
+  const remainingBooks = goal - booksRead;
+  const isCompletedGoal = booksRead >= goal;
+  
   const getInitials = (name: string) => {
     if (!name) return "";
 
@@ -81,44 +86,6 @@ const ProfileDashboard = () => {
     navigate("/requests");
   }
   
-  // const cards = [
-  //   {
-  //     title: "Books Issued",
-  //     value: "7",
-  //     subtitle: "5 home + 2 in library",
-  //     icon: booksIcon,
-  //     bg: "bg-blue-600",
-  //   },
-  //   {
-  //     title: "Pending Requests",
-  //     value: "2",
-  //     subtitle: "Awaiting approval",
-  //     icon: pendingIcon,
-  //     bg: "bg-orange-600",
-  //   },
-  //   {
-  //     title: "Active Reservations",
-  //     value: "1",
-  //     subtitle: "In queue",
-  //     icon: reserveIcon,
-  //     bg: "bg-purple-600",
-  //   },
-  //   {
-  //     title: "Overdue Books",
-  //     value: "4",
-  //     subtitle: "Please return soon!",
-  //     icon: overdueIcon,
-  //     bg: "bg-red-600",
-  //   },
-  //   {
-  //     title: "Total Fines",
-  //     value: "₹215",
-  //     subtitle: "₹5 per day overdue",
-  //     icon: fineIcon,
-  //     bg: "bg-pink-600",
-  //   },
-  // ];
-
   const statsData = [
     {
       id: 1,
@@ -441,7 +408,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                 {memberId}
+                 {memId}
                 </p>
               </div>
 
@@ -634,7 +601,7 @@ const ProfileDashboard = () => {
           </div>
 
           <div className="bg-white rounded-2xl shadow-[inset_0px_0px_4px_-2px_#00000033] p-6">
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center mb-3">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-[#DBEAFE] flex items-center justify-center">
                   <img src={progress} className="w-5 h-5" alt="progress" />
@@ -657,7 +624,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  12/20
+                  {booksRead}/{goal}
                 </p>
                 <p
                   className="text-xs text-gray-500"
@@ -671,13 +638,10 @@ const ProfileDashboard = () => {
               </div>
             </div>
 
-            <div className="w-full bg-gray-200 h-2 rounded-full mt-4">
-              <div
-                className=" h-2 rounded-full w-[60%]"
-                style={{
-                  background: BACKGROUND.secondaryGradient,
-                }}
-              ></div>
+            <div style={{width: "100%", height: "10px", backgroundColor: "#eee", borderRadius: "5px", overflow: "hidden"}}>
+              <div style={{
+                width: `${progressPercentage}%`, height: "100%", background: "linear-gradient(to right, blue, purple)"
+              }} />
             </div>
 
             <p
@@ -687,26 +651,16 @@ const ProfileDashboard = () => {
                 color: COLORS.sub_head,
               }}
             >
-              Great progress! You're
-              <p className="text-sm">
-                <span
-                  style={{
-                    ...FONTS.cardheading,
-                    color: COLORS.purple,
-                  }}
-                >
-                  8 books
-                </span>
-                <span
-                  style={{
-                    ...FONTS.overdue_sub3,
-                    color: COLORS.sub_head,
-                  }}
-                >
-                  {" "}
-                  away from your goal.
-                </span>
-              </p>
+              {isCompletedGoal ? ("Congratulation You reached your goal") :
+                (
+                  <>
+                    Great progress! You're {" "}
+                    <span style={{...FONTS.cardheading, color: COLORS.purple}}>
+                      {remainingBooks} books
+                    </span> {" "}
+                    away from your goal.
+                  </>
+                )}
             </p>
           </div>
         </div>
