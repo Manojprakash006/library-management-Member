@@ -3,29 +3,20 @@ import send1 from "../../assets/send1.png";
 import arrow from "../../assets/arrow.png";
 import viewall from "../../assets/viewall.png";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { fetchRecentRequestData } from "../../features/dashboard/thunks/recentRequestThunk";
 
 
 const RecentRequest = () => {
-  const navigate = useNavigate();
 
-  const requests = [
-    {
-      title: "The Art of Computer Programming",
-      author: "by Donald Knuth",
-      requestId: "REQ-145",
-      date: "2024-01-28",
-      status: "Pending",
-      priority: "Normal",
-    },
-    {
-      title: "The Art of Computer Programming",
-      author: "by Donald Knuth",
-      requestId: "REQ-145",
-      date: "2024-01-28",
-      status: "Approved",
-      priority: "High",
-    },
-  ];
+  const dispatch = useAppDispatch();
+  const requests = useAppSelector((state) => state.recentRequests.data);
+  const loading = useAppSelector((state) => state.recentRequests.loading);
+
+  const formattedDate = (data: string): string => { return new Date(data).toLocaleDateString('en-GB').replace(/\//g, '-');};
+
+  const navigate = useNavigate();
 
   return (
     
@@ -65,9 +56,15 @@ const RecentRequest = () => {
           </button>
         </div>
 
-        {requests.map((item, index) => (
+      {!Array.isArray(requests) || requests.length === 0 ? (
+        <p>No recent requests</p>
+        ) : (
+        requests?.slice(0,3).map((item) => {
+          console.log("BOOK DATA:", item.bookId);
+          return (
+          
           <div
-            key={index}
+            key={item._id}
             className="flex flex-wrap items-center justify-between  rounded-lg px-4 py-3 gap-3"
             style={{
               background: BACKGROUND.bg_litegray,
@@ -80,7 +77,7 @@ const RecentRequest = () => {
                   color: COLORS.black1,
                 }}
               >
-                {item.title}
+                {item.bookId?.title}
               </h3>
               <p
                 className=""
@@ -89,7 +86,7 @@ const RecentRequest = () => {
                   color: COLORS.sub_head,
                 }}
               >
-                {item.author}
+                {item.bookId?.author}
               </p>
             </div>
             <div
@@ -123,7 +120,7 @@ const RecentRequest = () => {
                   color: COLORS.black1,
                 }}
               >
-                {item.date}
+                {formattedDate(item.createdAt)}
               </p>
             </div>
             <div className="flex gap-2 ml-auto sm:ml-0">
@@ -132,17 +129,10 @@ const RecentRequest = () => {
               >
                 {item.status}
               </span>
-              <span
-                className={`text-xs px-2 py-0.5 rounded-full font-medium ${item.priority === "High" ? "bg-[#FFD1D3] text-[#E7000B]" : "bg-[#DBEAFE] text-[#3F27FC]"}`}
-                style={{
-                  ...FONTS.section_column1,
-                }}
-              >
-                {item.priority}
-              </span>
             </div>
           </div>
-        ))}
+        )})
+      )}
       </div>
  
   );

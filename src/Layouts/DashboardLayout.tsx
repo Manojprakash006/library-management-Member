@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import header from "../assets/header.png";
 import Navbar from "../Shared/Navbar";
 import logoutIcon from "../assets/logout.png";
@@ -6,17 +6,25 @@ import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import picture from "../assets/pictute.png";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import StatusCard from "../Components/Dashboard/StatusCard";
+import UserStats from "../Components/Dashboard/userStatus";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
 
 const DashboardLayout = () => {
 
-
-
-  const [myBooksCount] = useState(7);
-  const [myRequestsCount] = useState(4);
+  const dispatch = useAppDispatch();
+  
+  const { name, memberSince, email, memberId, memId } = useAppSelector(
+    (state) => state.member.footerStats);
 
   const navigate = useNavigate();
 
   const [showToast, setShowToast] = useState(false);
+
+  const location = useLocation();
+
+  const hideStatsRoutes = ["/Favourite"];
+  const shouldHideStats = hideStatsRoutes.includes(location.pathname);
 
   return (
     <div
@@ -46,7 +54,7 @@ const DashboardLayout = () => {
                   className="sm:text-sm"
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
-                  Welcome back, Benjamin Parker!
+                  Welcome back, {name.toUpperCase()}! 
                 </p>
               </div>
             </div>
@@ -54,14 +62,14 @@ const DashboardLayout = () => {
             <div className="flex items-center gap-3 sm:gap-6 flex-wrap md:flex-nowrap">
               <div className="text-right">
                 <p style={{ ...FONTS.section_column2, color: COLORS.black1 }}>
-                  MEM-2024-0042
+                  {memId}
                 </p>
 
                 <p
                   className="sm:text-sm"
                   style={{ ...FONTS.section_column1, color: COLORS.gray }}
                 >
-                  ben.parker@gmail.com
+                  {email}
                 </p>
               </div>
 
@@ -89,22 +97,29 @@ const DashboardLayout = () => {
           </div>
         </div>
 
-       
-        <div className="px-3 sm:px-4 md:px-6">
-          <Navbar
-          
-    myBooksCount={myBooksCount}
-    myRequestsCount={myRequestsCount}
-  />
-          
+        <div className="px-3 sm:px-4 mt-5 md:px-12">
+          <Navbar />
         </div>
       </div>
 
+      {!shouldHideStats && (
+        <div className="space-y-6 mt-5 px-3 sm:px-4 md:px-12">
+          <StatusCard />
+        </div>
+      )}
+
+      
       <div className="flex-1 w-full px-3 sm:px-4 md:px-6">
         <div className="w-full p-4 sm:p-6">
           <Outlet />
         </div>
       </div>
+
+      {!shouldHideStats && (
+        <div className="space-y-6 px-3 sm:px-4 md:px-12 mb-8">
+            <UserStats />
+        </div>
+      )}
 
       {showToast && (
         <div

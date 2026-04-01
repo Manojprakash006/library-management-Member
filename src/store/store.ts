@@ -1,0 +1,27 @@
+import { configureStore } from "@reduxjs/toolkit";
+import authReducer from "./slices/authSlice";
+import dashboardReducer from "./slices/dashboard/dashboardSlice";
+import browseBooksReducer from "./slices/browseBooks/browseBooksSlice";
+import bookRequestReducer from "./slices/browseBooks/requestBooksSlice";
+import memberReducer from "./slices/member/memberSlice";
+import overDueBooksReducer from './slices/dashboard/overDueBooksSlice';
+import recentRequestReducer from './slices/dashboard/recentRequestSlice';
+import borrowBooksReducer from './slices/dashboard/borrowBooksSlice';
+import favouriteReducer from "../features/Favoutites/FavouriteSlice";
+
+export const Store = configureStore({
+  reducer: {
+    auth: authReducer,
+    dashboard: dashboardReducer,
+    browseBooks: browseBooksReducer,
+    bookRequest: bookRequestReducer,
+    member: memberReducer,
+    overDueBooks: overDueBooksReducer,
+    recentRequests: recentRequestReducer,
+    borrowBooks: borrowBooksReducer,
+    favourites: favouriteReducer,
+  },
+});
+
+export type RootState = ReturnType<typeof Store.getState>;
+export type AppDispatch = typeof Store.dispatch;

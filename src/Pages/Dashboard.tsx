@@ -8,10 +8,7 @@ import UserStats from "../Components/Dashboard/userStatus";
 import BookDetailsPopup from "../Components/Dashboard/BooksDetailspopup";
 import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
 import DamagePopup from "../Components/Dashboard/DamagePopup";
-
 import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
-
-
 
 const DashboardTop = () => {
   const [damageType, setDamageType] = useState<"damaged" | "lost" | null>(null);
@@ -24,7 +21,6 @@ const DashboardTop = () => {
 
   return (
     <div className="   space-y-6  ">
-      <StatsCards />
 
       <OverdueAlert />
 
@@ -40,8 +36,6 @@ const DashboardTop = () => {
       <RecentRequests />
 
       <BorrowedBooks />
-
-      <UserStats />
 
       {showPopup && (
         <BookDetailsPopup

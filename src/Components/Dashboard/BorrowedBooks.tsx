@@ -2,79 +2,27 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import bluebook from "../../assets/bluebook.png";
 import arrow2 from "../../assets/arrow2.png";
 import { useNavigate } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useEffect } from "react";
+import { fetchborrowedBooksData } from "../../features/dashboard/thunks/borrowedBooksThuk";
 
 const CurrentlyBorrowed = () => {
   const navigate = useNavigate();
 
-  const books = [
-    {
-      title: "Design Patterns",
-      author: "Gang of Four",
-      issueId: "ISS-089",
-      issueDate: "2024-01-15",
-      dueDate: "2024-02-05",
-      rack: "A-12",
-      location: "Home",
-      status: "Active",
-    },
+  const { borrowedBooks, loading, error } = useAppSelector((state) => state.borrowBooks);
 
-    {
-      title: "Design Patterns",
-      author: "Gang of Four",
-      issueId: "ISS-089",
-      issueDate: "2024-01-15",
-      dueDate: "2024-02-05",
-      rack: "A-12",
-      location: "Home",
-      status: "Active",
-    },
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
 
-    {
-      title: "Design Patterns",
-      author: "Gang of Four",
-      issueId: "ISS-089",
-      issueDate: "2024-01-15",
-      dueDate: "2024-02-05",
-      rack: "A-12",
-      location: "In-Library",
-      status: "Active",
-    },
+  const formatDate = (date?: string) => {
+    if (!date) return "N/A"; 
 
-    {
-      title: "You Don't Know JS",
-      author: "Kyle Simpson",
-      issueId: "ISS-089",
-      issueDate: "2024-01-15",
-      dueDate: "2024-02-05",
-      fine: "₹55",
-      rack: "A-12",
-      location: "Home",
-      status: "Overdue",
-    },
-
-    {
-      title: "You Don't Know JS",
-      author: "Kyle Simpson",
-      issueId: "ISS-089",
-      issueDate: "2024-01-15",
-      dueDate: "2024-02-05",
-      fine: "₹55",
-      rack: "A-12",
-      location: "Home",
-      status: "Overdue",
-    },
-    {
-      title: "You Don't Know JS",
-      author: "Kyle Simpson",
-      issueId: "ISS-089",
-      issueDate: "2024-01-15",
-      dueDate: "2024-02-05",
-      fine: "₹55",
-      rack: "A-12",
-      location: "In-Library",
-      status: "Overdue",
-    },
-  ];
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   return (
     
@@ -107,12 +55,14 @@ const CurrentlyBorrowed = () => {
 
         
         <div className="space-y-4">
-          {books.map((book, index) => {
+          {borrowedBooks?.slice(0,3).map((book) => {
             const isOverdue = book.status === "Overdue";
+
+            const location = book.issueType === "Reading Inside Library" ? "In-Library" : "Home";
 
             return (
               <div
-                key={index}
+                key={book._id}
                 className={`rounded-lg px-4 py-4 text-sm ${
                   isOverdue
                     ? "bg-[#FEF2F2] border border-red-200"
@@ -134,7 +84,7 @@ const CurrentlyBorrowed = () => {
                         color: COLORS.black1,
                       }}
                     >
-                      {book.title}
+                      {book.bookId?.title}
                     </h3>
                     <p
                       style={{
@@ -142,19 +92,19 @@ const CurrentlyBorrowed = () => {
                         color: COLORS.sub_head,
                       }}
                     >
-                      by {book.author}
+                      by {book.bookId?.author}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`text-xs px-2 py-0.5 rounded-full ${
-                        book.location === "Home"
+                        location === "Home"
                           ? "bg-[#DBEAFE] text-[#3F27FC]"
                           : "bg-[#FFD1D3] text-[#E7000B]"
                       }`}
                     >
-                      {book.location}
+                      {location}
                     </span>
 
                     <span
@@ -182,7 +132,7 @@ const CurrentlyBorrowed = () => {
                     <p
                       style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                     >
-                      {book.issueId}
+                      {formatDate(book._id)}
                     </p>
                   </div>
 
@@ -191,7 +141,7 @@ const CurrentlyBorrowed = () => {
                     <p
                       style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                     >
-                      {book.issueDate}
+                      {formatDate(book.issueDate)}
                     </p>
                   </div>
 
@@ -203,7 +153,7 @@ const CurrentlyBorrowed = () => {
                         color: isOverdue ? COLORS.red : COLORS.black1,
                       }}
                     >
-                      {book.dueDate}
+                      {formatDate(book.dueDate)}
                     </p>
                   </div>
 
@@ -225,7 +175,7 @@ const CurrentlyBorrowed = () => {
                     <p
                       style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                     >
-                      {book.rack}
+                      {book.bookId.rackNumber}
                     </p>
                   </div>
                 </div>

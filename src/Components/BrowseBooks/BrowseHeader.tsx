@@ -12,6 +12,7 @@ interface Props {
 
 const BrowseHeader = ({ searchText, setSearchText }: Props) => {
   const [isBlueSearch, setIsBlueSearch] = useState(true);
+  
 
   return (
   

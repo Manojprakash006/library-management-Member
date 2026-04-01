@@ -1,10 +1,7 @@
 import { useState } from "react";
 import book1 from "../assets/book1.png";
-import StatsCards from "../Components/MyBooks/StatusCard";;
 import ActiveBookCard from "../Components/MyBooks/ActivebookCard";
 import OverdueBookCard from "../Components/MyBooks/OverdueBookCard";
-import UserStats from "../Components/MyBooks/UserStatus";
-
 import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
 import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
 import ReviewPopup from "../Components/MyBooks/Popups/ReviewPopup";
@@ -14,6 +11,7 @@ import OverdueDetailsPopup from "../Components/MyBooks/Popups/OverdueDetailsPopu
 import FinePaidpopup from"../Components/MyBooks/Popups/FinePaidpopup"
 import OverdueViewDetailsPopup from "../Components/MyBooks/Popups/OverdueViewDetailsPopup";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
+import { useAppSelector } from "../store/hooks";
 
 
 export default function MyBooks() {
@@ -28,10 +26,13 @@ export default function MyBooks() {
 
   const [rating, setRating] = useState(0);
 
+  const { borrowedBooks, loading, error } = useAppSelector((state) => state.borrowBooks);
+  
+  const totalMyBooks = borrowedBooks.length;
+
   return (
     <div className="  space-y-6">
-      <StatsCards />
-     
+      
         <div
           className="  rounded-lg px-4 py-3 flex items-center  gap-2   w-full "
           style={{
@@ -46,7 +47,7 @@ export default function MyBooks() {
               color: COLORS.black1,
             }}
           >
-            My Books (7)
+            My Books ({totalMyBooks})
           </h1>
         </div>
 
@@ -59,7 +60,6 @@ export default function MyBooks() {
         <div className="">
           <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
         </div>
-        <UserStats />
 
         {showRenew && (
           <RenewPopup
