@@ -32,7 +32,6 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
       }
 
       const decoded: any = jwtDecode(token);
-      console.log("req page decode :", decoded);
       const memberId = decoded.userId;
 
       const payload = {
@@ -197,7 +196,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.green,
               }}
             >
-              {book.quantity} of 10 available
+              {book.available} of {book.quantity} available
             </span>
           </div>
           <div

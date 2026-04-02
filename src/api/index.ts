@@ -31,6 +31,11 @@ class Client {
     history: {
       memberHistory: () => httpClient.get(API_END_POINTS.history.memberHistory),
       requestAgain: (data: any) => httpClient.post(API_END_POINTS.history.borrowAgain, data),
+    },
+
+    favourite: {
+      toggleFavouriteBooks: (data: any) => httpClient.post(API_END_POINTS.favourite.toggleFavouriteBooks),
+      getFavouriteBooks: () => httpClient.get(API_END_POINTS.favourite.getFavouriteBooks),
     }
   }
 }

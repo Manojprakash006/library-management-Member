@@ -67,7 +67,7 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
               <span style={{ color: COLORS.close }}>{book.rating}</span>
             </div>
             <p style={{ color: COLORS.green }}>
-              {book.quantity} of 10 available
+              {book.available} of {book.quantity} available
             </p>
           </div>
 

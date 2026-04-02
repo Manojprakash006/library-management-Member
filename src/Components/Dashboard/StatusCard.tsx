@@ -12,23 +12,14 @@ import { fetchOverdueBooksData } from "../../features/dashboard/thunks/overDueBo
 import { fetchRecentRequestData } from "../../features/dashboard/thunks/recentRequestThunk";
 import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
 import { fetchborrowedBooksData } from "../../features/dashboard/thunks/borrowedBooksThuk";
+import { fetchFavourites } from "../../features/favourites/thunks/favouriteThunk";
+import { jwtDecode } from "jwt-decode";
 
 const StatusCard = () => {
 
   const dispatch = useAppDispatch();
   const { dashboardStats, status } = useAppSelector((state) => state.dashboard);
   const { data: overdueBooks = [] } = useAppSelector((state) => state.overDueBooks);
-
-  useEffect(() => {
-    console.log("Calling api once");
-    if(status === "idle") {
-      dispatch(fetchDashboardData());
-      dispatch(fetchOverdueBooksData()); 
-      dispatch(fetchRecentRequestData());
-      dispatch(fetchborrowedBooksData());
-      dispatch(fetchBrowseBooksData());
-    }
-  }, [dispatch, status])
 
 const cards = [
   {
