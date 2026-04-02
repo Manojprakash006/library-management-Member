@@ -24,7 +24,7 @@ const EmailPreviewPopup = ({ onClose }: Props) => {
               Email Preview
             </h2>
             <p
-              className="text-xs text-gray-500"
+            
               style={{
                 ...FONTS.overdue_sub3,
                 color: COLORS.gray3,
@@ -34,15 +34,12 @@ const EmailPreviewPopup = ({ onClose }: Props) => {
             </p>
           </div>
 
-          <button
-            onClick={onClose}
-            className="text-gray-500 "
-          >
+          <button onClick={onClose} className="text-gray-500 ">
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="bg-green-600 text-white text-center py-4 max-w-xl mx-auto mt-2 rounded-lg px-4">
+        <div className="bg-[#06B34E] text-white text-center py-4 max-w-xl mx-auto mt-2 rounded-lg px-4">
           <div className="flex flex-col items-center gap-1">
             <img src={success} alt="icon" className="w-8 h-8" />
             <h3
@@ -78,8 +75,16 @@ const EmailPreviewPopup = ({ onClose }: Props) => {
             }}
           >
             Great news! Your book rental request has been{" "}
-            <span className="text-green-600 font-semibold">Approved</span>. Here
-            are the details of the book you'll be renting:
+            <span
+              className=" font-semibold"
+              style={{
+                ...FONTS.approved,
+                color: COLORS.green,
+              }}
+            >
+              Approved
+            </span>
+            . Here are the details of the book you'll be renting:
           </p>
 
           <div

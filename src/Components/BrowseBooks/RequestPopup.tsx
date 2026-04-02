@@ -26,7 +26,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
     try {
       const token = localStorage.getItem("authToken");
 
-      if(!token) {
+      if (!token) {
         console.log("No token found");
         return;
       }
@@ -43,16 +43,16 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
 
       const resultAction = await dispatch(fetchBookRequestThunk(payload));
 
-      if( fetchBookRequestThunk.fulfilled.match(resultAction)) {
+      if (fetchBookRequestThunk.fulfilled.match(resultAction)) {
         console.log("Request stored in DB :", resultAction.payload);
         onSubmit();
-      }else {
+      } else {
         console.error("Request failed :", resultAction.payload);
       }
     } catch (error) {
       console.error("Error :", error);
     }
-  }
+  };
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div

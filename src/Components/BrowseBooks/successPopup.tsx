@@ -39,7 +39,7 @@ const SuccessPopup = ({ requestedBook, onClose }: Props) => {
 
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700"
+            className="text-gray-500 "
           >
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
@@ -64,7 +64,7 @@ const SuccessPopup = ({ requestedBook, onClose }: Props) => {
         <div className="px-4 pb-4">
           <button
             onClick={onClose}
-            className="w-full rounded-lg  py-2  font-medium hover:bg-green-700"
+            className="w-full rounded-lg  py-2  font-medium "
             style={{
               background: BACKGROUND.bg_green,
               color: COLORS.white,

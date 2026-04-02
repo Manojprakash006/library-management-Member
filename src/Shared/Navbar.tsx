@@ -1,5 +1,4 @@
 
-
 import { NavLink } from "react-router-dom";
 
 import dashboardIcon from "../assets/dashboard.png";
@@ -14,8 +13,8 @@ import { useAppSelector } from "../store/hooks";
 const navItems = [
   { name: "Dashboard", path: "/", icon: dashboardIcon },
   { name: "Browse Books", path: "/books", icon: searchIcon },
-  { name: "My Books", path: "/my-books", icon: bookIcon, count: 7 },
-  { name: "My Requests", path: "/requests", icon: requestIcon, count: 4 },
+  { name: "My Books", path: "/my-books", icon: bookIcon },
+  { name: "My Requests", path: "/requests", icon: requestIcon },
   { name: "Favourite", path: "/Favourite", icon: userIcon },
   { name: "History", path: "/history", icon: historyIcon },
 ];
@@ -114,3 +113,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
+

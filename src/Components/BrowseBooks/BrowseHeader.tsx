@@ -1,8 +1,4 @@
 
-
-
-
-
 import { useState } from "react";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import search from "../../assets/search.png";

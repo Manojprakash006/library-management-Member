@@ -490,7 +490,7 @@ const ProfileDashboard = () => {
                 </p>
               </div>
               <p
-                className="font-semibold text-gray-800"
+              
                 style={{
                   ...FONTS.overdue_sub3_pop,
                   color: COLORS.black1,
@@ -539,7 +539,7 @@ const ProfileDashboard = () => {
 
             <div className="flex flex-col gap-4">
               <div
-                className=" p-4 rounded-xl flex items-center gap-3 hover:bg-gray-100 cursor-pointer"
+                className=" p-4 rounded-xl flex items-center gap-3  cursor-pointer"
                 style={{
                   background: BACKGROUND.lite_gray,
                 }}
@@ -559,7 +559,7 @@ const ProfileDashboard = () => {
               </div>
 
               <div
-                className=" p-4 rounded-xl flex items-center gap-3 hover:bg-gray-100 cursor-pointer"
+                className=" p-4 rounded-xl flex items-center gap-3 cursor-pointer"
                 style={{
                   background: BACKGROUND.lite_gray,
                 }}
@@ -579,7 +579,7 @@ const ProfileDashboard = () => {
               </div>
 
               <div
-                className=" p-4 rounded-xl flex items-center gap-3 hover:bg-gray-100 cursor-pointer"
+                className=" p-4 rounded-xl flex items-center gap-3 cursor-pointer"
                 style={{
                   background: BACKGROUND.lite_gray,
                 }}
@@ -627,7 +627,7 @@ const ProfileDashboard = () => {
                   {booksRead}/{goal}
                 </p>
                 <p
-                  className="text-xs text-gray-500"
+                
                   style={{
                     ...FONTS.cardsub_heading,
                     color: COLORS.gray,

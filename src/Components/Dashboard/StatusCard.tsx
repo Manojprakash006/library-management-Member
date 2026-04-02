@@ -94,14 +94,14 @@ const cards = [
 
             <div className="mt-3">
               <p
-                className="text-base font-medium leading-tight"
+                className=" leading-tight"
                 style={{ ...FONTS.cardheading }}
               >
                 {item.title}
               </p>
 
               <p
-                className="text-sm opacity-90 leading-tight mt-1"
+                className=" opacity-90 leading-tight mt-1"
                 style={{ ...FONTS.cardsub_heading }}
               >
                 {item.subtitle}

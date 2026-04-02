@@ -53,7 +53,7 @@ const CurrentlyBorrowed = () => {
           </button>
         </div>
 
-        {/* card */}
+        
         <div className="space-y-4">
           {borrowedBooks?.slice(0,3).map((book) => {
             const isOverdue = book.status === "Overdue";

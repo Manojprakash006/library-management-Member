@@ -31,7 +31,6 @@ const DashboardLayout = () => {
       className="flex flex-col w-full min-h-screen "
       style={{ background: BACKGROUND.bg_white }}
     >
-     
       <div className="sticky top-0 z-50 bg-white">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"

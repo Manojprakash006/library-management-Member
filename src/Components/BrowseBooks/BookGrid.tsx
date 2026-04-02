@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import heart from "../../assets/heart.png";
 
 import type { Book } from "../../DataTypes/type";
@@ -7,55 +6,72 @@ import whiteheart from "../../assets/whiteheart.png";
 import star from "../../assets/star.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
+import {
+  addFavourite,
+  removeFavourite,
+} from "../../features/Favoutites/FavouriteSlice";
 
 interface Props {
   onView: (book: Book) => void;
   onRequest: (book: Book) => void;
-  isFavouritePage?: boolean; 
+  isFavouritePage?: boolean;
   searchText: string;
 }
 
-const BookGrid = ({ onView, onRequest, isFavouritePage, searchText }: Props) => {
-
-  
+const BookGrid = ({
+  onView,
+  onRequest,
+  isFavouritePage,
+  searchText,
+}: Props) => {
   const dispatch = useAppDispatch();
-  const { books, loading, error} = useAppSelector((state) => state.browseBooks);
-  
-  const [favourites, setFavourites] = useState<string[]>([]);
-  const toggleFavourite = (title: string) => {
-    setFavourites((prev) =>
-      prev.includes(title)
-        ? prev.filter((item) => item !== title)
-        : [...prev, title],
-    );
+  const { books, loading, error } = useAppSelector(
+    (state) => state.browseBooks,
+  );
+
+  const favouriteBooks = useAppSelector((state) => state.favourites.favourites);
+
+  const isFavourite = (title: string) => {
+    return favouriteBooks.some((book) => book.title === title);
   };
 
-    const filteredBooks = Array.isArray(books)? books.filter((book) =>
+  const toggleFavourite = (book: Book) => {
+    if (isFavourite(book.title)) {
+      dispatch(removeFavourite(book.title));
+    } else {
+      dispatch(addFavourite(book));
+    }
+  };
+
+  const sourceBooks = isFavouritePage ? favouriteBooks : books;
+
+  const filteredBooks = Array.isArray(sourceBooks)
+    ? sourceBooks.filter(
+        (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
           book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
-          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase())
-        )
-      : [];
+          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()),
+      )
+    : [];
 
-    if (loading) return <p>Loading books...</p>;
-    if (error) return <p>{error}</p>;
+  if (loading) return <p>Loading books...</p>;
+  if (error) return <p>{error}</p>;
 
   return (
-    
-      <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        style={{
-          color: COLORS.white,
-        }}
-      >
+    <div
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      style={{
+        color: COLORS.white,
+      }}
+    >
+      {filteredBooks.length === 0 && (
+        <p className="text-gray-500 col-span-full text-center">
+          No books found
+        </p>
+      )}
 
-        {filteredBooks.length === 0 && (
-          <p className="text-gray-500 col-span-full text-center">
-            No books found
-          </p>
-        )}
-
-        {Array.isArray(filteredBooks) && filteredBooks.map((book, index) => (
+      {Array.isArray(filteredBooks) &&
+        filteredBooks.map((book, index) => (
           <div
             key={index}
             className="rounded-xl bg-[#F9FAFB] p-5 shadow-[0_0_4px_0_rgba(0,0,0,0.25)]"
@@ -79,11 +95,12 @@ const BookGrid = ({ onView, onRequest, isFavouritePage, searchText }: Props) => 
                   {book.author}
                 </p>
               </div>
+
               <img
-                src={favourites.includes(book.title) ? heart : whiteheart}
+                src={isFavourite(book.title) ? heart : whiteheart}
                 alt="heart"
                 className="w-6 h-6 cursor-pointer"
-                onClick={() => toggleFavourite(book.title)}
+                onClick={() => toggleFavourite(book)}
               />
             </div>
 
@@ -175,10 +192,8 @@ const BookGrid = ({ onView, onRequest, isFavouritePage, searchText }: Props) => 
             </div>
           </div>
         ))}
-      </div>
-  
+    </div>
   );
 };
 
 export default BookGrid;
-

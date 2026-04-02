@@ -24,7 +24,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
           }}
         >
           <h3
-            className="text-sm sm:text-base font-semibold text-gray-800"
+            className="text-sm sm:text-base "
             style={{
               ...FONTS.Request,
               color: COLORS.black1,

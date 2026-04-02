@@ -21,7 +21,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
               <img src={clockwhite} alt="icon" className="w-4 h-4" />
             </div>
             <h2
-              className="text-lg font-semibold text-gray-800"
+             
               style={{
                 ...FONTS.page_heading,
                 color: COLORS.black1,
@@ -42,7 +42,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
         <div className="p-6 space-y-5">
           <div>
             <h3
-              className="text-lg font-semibold text-gray-800 wrap-break-words"
+              className="text-lg  wrap-break-words"
               style={{
                 ...FONTS.page_subheading,
                 color: COLORS.black1,
@@ -217,7 +217,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
         <div className="p-5 pt-0">
           <button
             onClick={onClose}
-            className="w-full  py-2 rounded-lg hover:bg-gray-300 transition"
+            className="w-full  py-2 rounded-lg "
             style={{
               ...FONTS.overdue_sub3_pop,
               background: BACKGROUND.bg_gray,
