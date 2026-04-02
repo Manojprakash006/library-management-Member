@@ -60,7 +60,6 @@ const RecentRequest = () => {
         <p>No recent requests</p>
         ) : (
         requests?.slice(0,3).map((item) => {
-          console.log("BOOK DATA:", item.bookId);
           return (
           
           <div

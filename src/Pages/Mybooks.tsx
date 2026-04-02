@@ -12,6 +12,11 @@ import FinePaidpopup from"../Components/MyBooks/Popups/FinePaidpopup"
 import OverdueViewDetailsPopup from "../Components/MyBooks/Popups/OverdueViewDetailsPopup";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 import { useAppSelector } from "../store/hooks";
+import BookCard from "../Components/MyBooks/ActivebookCard";
+import { useAppDispatch } from "../store/hooks";
+import { fetchRenewBooksData } from "../features/myBooks/thunks/renewBooksThunk";
+import { fetchborrowedBooksData } from "../features/dashboard/thunks/borrowedBooksThuk";
+import type { Book } from "../DataTypes/type";
 
 
 export default function MyBooks() {
@@ -23,6 +28,30 @@ export default function MyBooks() {
   const [showFinePaid, setShowFinePaid] = useState(false);
   
   const [showOverdueViewDetails, setShowOverdueViewDetails] = useState(false);
+  const [showFinePopup, setShowFinePopup] = useState(false);
+  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
+
+  const dispatch = useAppDispatch();
+
+  const handlePayFine = (book: any) => {
+    setSelectedBook(book);     
+    setShowFinePopup(true);
+  };
+
+  const handleRenew = (book: any) => {
+    setSelectedBook(book);
+    setShowRenew(true);
+  };
+
+  const handleReview = (book: any) => {
+    setSelectedBook(book);
+    setShowReview(true);
+  };
+
+  const handleView = (book: any) => {
+    setSelectedBook(book);
+    setShowBookDetails(true);
+  };
 
   const [rating, setRating] = useState(0);
 
@@ -51,32 +80,52 @@ export default function MyBooks() {
           </h1>
         </div>
 
-        <ActiveBookCard
-          onRenew={() => setShowRenew(true)}
-          onView={() => setShowBookDetails(true)}
-          onReview={() => setShowReview(true)}
+        <BookCard
+          onRenew={handleRenew}
+          onView={handleView}
+          onReview={handleReview}
+          onPayFine={handlePayFine}
         />
 
-        <div className="">
-          <OverdueBookCard onView={() => setShowOverdueDetails(true)} />
-        </div>
+        {showFinePopup && ( <OverdueDetailsPopup book={selectedBook}
+          onClose={() => setShowFinePopup(false)}
+            onPayFine={() => {
+            setShowFinePopup(false);
+            setShowFinePaid(true);
+          }}
+          />
+        )}
 
         {showRenew && (
           <RenewPopup
+            book={selectedBook}
             onClose={() => setShowRenew(false)}
-            onConfirm={() => {
-              setShowRenew(false);
-              setShowRenewSuccess(true);
+            onConfirm={async () => {
+              if (!selectedBook) return;
+              try {
+                await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
+                console.log("Selected Book FULL:", selectedBook);
+                console.log("Issue ID:", selectedBook?._id);
+                console.log("Book ID:", selectedBook?.bookId?._id);
+                dispatch(fetchborrowedBooksData());
+                setShowRenew(false);
+                setShowRenewSuccess(true);
+              } catch (error) {
+                console.error("Renew failed:", error);
+              }
             }}
           />
         )}
 
         {showRenewSuccess && (
-          <RenewSuccessPopup onClose={() => setShowRenewSuccess(false)} />
+          <RenewSuccessPopup 
+          book={selectedBook}
+          onClose={() => setShowRenewSuccess(false)} />
         )}
 
         {showReview && (
           <ReviewPopup
+            book={selectedBook}
             rating={rating}
             setRating={setRating}
             onClose={() => setShowReview(false)}
@@ -89,6 +138,7 @@ export default function MyBooks() {
 
         {showBookDetails && (
           <BookDetailsPopup
+            book={selectedBook}
             onClose={() => setShowBookDetails(false)}
             onRenew={() => {
               setShowBookDetails(false);
@@ -99,6 +149,7 @@ export default function MyBooks() {
 
         {showOverdueDetails && (
           <OverdueDetailsPopup
+            book={selectedBook}
             onClose={() => setShowOverdueDetails(false)}
             onPayFine={() => {
               setShowOverdueDetails(false);

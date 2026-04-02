@@ -4,6 +4,7 @@ import close from "../../../assets/close.png";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 
 type Props = {
+  book: any;
   onClose: () => void;
   onPayFine: () => void;
 };

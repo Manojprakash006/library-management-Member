@@ -18,7 +18,6 @@ const StatusCard = () => {
   const dispatch = useAppDispatch();
   const { dashboardStats, status } = useAppSelector((state) => state.dashboard);
   const { data: overdueBooks = [] } = useAppSelector((state) => state.overDueBooks);
-  console.log("Overdue State:", useAppSelector((state) => state));
 
   useEffect(() => {
     console.log("Calling api once");

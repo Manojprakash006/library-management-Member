@@ -3,10 +3,12 @@ import close from "../../../assets/close.png";
 import book2 from "../../../assets/book2.png";
 import success from "../../../assets/success.png";
 import whitestar from "../../../assets/whitestar.png";
+import reviewStar from "../../../assets/star.png";
 import send from "../../../assets/send.png";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 
 type Props = {
+  book: any;
   rating: number;
   setRating: (value: number) => void;
   onClose: () => void;
@@ -104,7 +106,7 @@ export default function ReviewPopup({
               {[1, 2, 3, 4, 5].map((star) => (
                 <img
                   key={star}
-                  src={star <= rating ? success : whitestar}
+                  src={star <= rating ? reviewStar : whitestar}
                   onClick={() => setRating(star)}
                   className="w-6 h-6 cursor-pointer"
                   alt="star"

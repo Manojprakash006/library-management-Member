@@ -26,6 +26,7 @@ const RequestCardsSection = ({
         return (
 
       <div
+      key={req._id}
         className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
         style={{
           background: BACKGROUND.lite_gray,

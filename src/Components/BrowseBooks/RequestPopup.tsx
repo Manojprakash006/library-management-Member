@@ -6,6 +6,7 @@ import send from "../../assets/send.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useState } from "react";
 import { fetchBookRequestThunk } from "../../features/browseBooks/thunks/bookRequestThunk";
+import { jwtDecode } from "jwt-decode";
 
 interface Props {
   book: Book;
@@ -23,9 +24,20 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
 
   const handleSubmit = async () => {
     try {
+      const token = localStorage.getItem("authToken");
+
+      if(!token) {
+        console.log("No token found");
+        return;
+      }
+
+      const decoded: any = jwtDecode(token);
+      console.log("req page decode :", decoded);
+      const memberId = decoded.userId;
+
       const payload = {
         bookId: book._id,
-        memberId: "69c217a09fd7549d5254181d",
+        memberId: memberId,
         requestType: requestType,
       };
 
