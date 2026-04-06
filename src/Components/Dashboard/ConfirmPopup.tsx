@@ -1,15 +1,48 @@
 import React from "react";
 import { FONTS, COLORS } from "../../UiConstants";
 import close from "../../assets/close.png";
+import { useAppSelector } from "../../store/hooks";
 
 interface Props {
+  book: any
   onClose: () => void;
-  onConfirm: () => void;
+  onConfirm: (data: any) => void;
   damageType: "damaged" | "lost" | null;
 }
 
 
-const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
+const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book}) => {
+
+  const { name, email, memberSince, phone, address, memberId, booksRead, memId } = useAppSelector(
+        (state) => state.member.footerStats);
+
+  const memberYear = memberSince? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric"}) : "--";
+
+  const finePerDay = 10;
+  const totalFine = book.overDue * finePerDay;
+
+  const bookAmount = damageType === 'lost'? book?.bookId?.price : damageType === 'damaged'?
+    Math.floor(book?.bookId?.price*0.5) : 0;
+  const totalAmount = bookAmount + totalFine;
+
+  const logData = {
+    issueId: book._id,
+    bookId: book?.bookId?._id,
+    title: book?.bookId?.title,
+    author: book?.bookId?.author,
+    memberId: memId,
+    memberName: name,
+    emial: email,
+    phone: phone,
+    reason: damageType,
+    overdueDays: book.overDue,
+    fine: totalFine,
+    bookAmount: bookAmount,
+    totalAmount: totalAmount,
+    dueDate: book.dueDate,
+    status: book.status,
+  }
+
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div
@@ -53,7 +86,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black1,
                   }}
                 >
-                  ISS-082
+                  {book?.bookRequestId}
                 </p>
               </div>
               <div>
@@ -89,7 +122,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black1,
                   }}
                 >
-                  978-1491904244
+                  {book?.bookId?.isbn}
                 </p>
               </div>
               <div>
@@ -107,7 +140,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.red,
                   }}
                 >
-                  2024-01-18
+                  {new Date(book.dueDate).toISOString().split("T")[0]}
                 </p>
               </div>
               <div>
@@ -125,7 +158,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black1,
                   }}
                 >
-                  Programming
+                  {book?.bookId?.category}
                 </p>
               </div>
               <div>
@@ -143,7 +176,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.red,
                   }}
                 >
-                  11 days
+                  {book.overDue}
                 </p>
               </div>
               <div>
@@ -161,7 +194,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black1,
                   }}
                 >
-                  B-15
+                  {book?.bookId?.rackNumber}
                 </p>
               </div>
               <div>
@@ -211,7 +244,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black,
                   }}
                 >
-                  2026001
+                  {memId}
                 </p>
               </div>
               <div>
@@ -229,7 +262,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black,
                   }}
                 >
-                  Arun Kumar
+                  {name}
                 </p>
               </div>
               <div>
@@ -247,7 +280,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black,
                   }}
                 >
-                  arun@gmail.com
+                  {email}
                 </p>
               </div>
               <div>
@@ -265,7 +298,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black,
                   }}
                 >
-                  +91-9876543210
+                  +91-{phone}
                 </p>
               </div>
               <div>
@@ -283,7 +316,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.black,
                   }}
                 >
-                  15 Jun 2026
+                  {memberYear}
                 </p>
               </div>
             </div>
@@ -325,7 +358,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.gray3,
                   }}
                 >
-                  Book Amount :
+                  {damageType === 'lost' ? 'Lost Book Amount' : 'Damage Book Amount'}
                 </span>
                 <span
                   style={{
@@ -333,7 +366,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.red,
                   }}
                 >
-                  ₹500
+                  ₹{bookAmount}
                 </span>
               </div>
               <div className="flex justify-between px-3 py-3  border-b border-b-[#90A1B9]">
@@ -352,7 +385,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.red,
                   }}
                 >
-                  ₹40
+                  ₹{totalFine}
                 </span>
               </div>
               <div
@@ -370,7 +403,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
                     color: COLORS.red,
                   }}
                 >
-                  ₹540
+                  ₹{totalAmount}
                 </span>
               </div>
             </div>
@@ -379,7 +412,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType }) => {
 
         <div className="text-center px-6 py-4 ">
           <button
-            onClick={onConfirm}
+            onClick = {() => { onConfirm(logData)}}
             className="px-6 py-2 text-xs rounded-md"
             style={{
               ...FONTS.requestbutton,

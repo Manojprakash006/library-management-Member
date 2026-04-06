@@ -4,14 +4,21 @@ import close from "../../assets/close.png";
 import warningicon from "../../assets/warningicon.png";
 import damage from "../../assets/damage.png";
 import { useState } from "react";
+import { useAppSelector } from "../../store/hooks";
 
 
 interface Props {
+  book: any
   onClose: () => void;
   onProcess: (type: "damaged" | "lost") => void;
 }
 
-const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
+const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
+
+  const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
+  const overdueBooks = useAppSelector((state) => state.overDueBooks.data);
+  const finePerDay = 10;
+  const totalFine = book.overDue * finePerDay;
 
   const [selectedType, setSelectedType] = useState<"damaged" | "lost" | null>(
     null,
@@ -22,7 +29,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
       <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[70vh]">
         <div className="flex items-center justify-between px-5 py-3 border-b">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
-            Damage Book Details
+            Book Details
           </h2>
 
           <button onClick={onClose}>
@@ -39,7 +46,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 color: COLORS.black1,
               }}
             >
-              You Don't Know JS
+              {book?.bookId?.title}
             </h2>
             <p
               className=" mt-1"
@@ -48,7 +55,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 color: COLORS.black1,
               }}
             >
-              by Kyle Simpson
+              {book?.bookId?.title}
             </p>
           </div>
           <div
@@ -76,7 +83,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                     color: COLORS.alertoverduesub_popup,
                   }}
                 >
-                  Overdue by 11 days. Current Fine: ₹55 (₹5 per day)
+                  Overdue by {book.overDue} days. Current Fine: ₹{totalFine} (₹10 per day)
                 </p>
               </div>
             </div>
@@ -99,7 +106,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.black1,
                 }}
               >
-                ISS-082
+                {book?.bookRequestId}
               </p>
             </div>
             <div>
@@ -137,7 +144,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.black1,
                 }}
               >
-                978-1491904244
+                {book?.bookId?.isbn}
               </p>
             </div>
             <div>
@@ -155,7 +162,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.red,
                 }}
               >
-                2024-01-18
+                {new Date(book.dueDate).toISOString().split("T")[0]}
               </p>
             </div>
             <div>
@@ -175,7 +182,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                 }}
               >
                 {" "}
-                Programming
+                {book?.bookId?.category}
               </p>
             </div>
             <div>
@@ -193,7 +200,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.red,
                 }}
               >
-                11 days
+                {book.overDue} days
               </p>
             </div>
             <div>
@@ -212,7 +219,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.black1,
                 }}
               >
-                B-15
+                {book?.bookId?.rackNumber}
               </p>
             </div>
             <div>
@@ -230,7 +237,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.blue,
                 }}
               >
-                Home
+                {book.issueType}
               </p>
             </div>
             <div>
@@ -249,7 +256,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.red,
                 }}
               >
-                ₹55
+                ₹{totalFine}
               </p>
             </div>
             <div>
@@ -268,7 +275,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   color: COLORS.red,
                 }}
               >
-                Overdue
+                {book.status}
               </p>
             </div>
           </div>
@@ -350,12 +357,14 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
                   ...FONTS.section_column1,
                 }}
               >
-                <span>Lost Amount (₹) :</span>
-                <span>₹200</span>
+                <span>{selectedType === 'lost' ? 'Lost Book Amount (₹) :' : selectedType === 'damaged' ?
+                  'Damage Amount (₹) :' : 'Book Amount (₹) :'}</span>
+                <span>₹{selectedType === 'lost' ? book?.bookId?.price : selectedType === 'damaged' ?
+                  Math.floor(book?.bookId?.price*0.5) : 0}</span>
               </p>
               <p className="flex justify-between mt-1">
                 <span>Fine Amount (₹) :</span>
-                <span>₹100</span>
+                <span>₹{totalFine}</span>
               </p>
             </div>
           </div>
@@ -364,7 +373,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess }) => {
         <div className="flex justify-end gap-3 px-6 py-4 bg-white">
           <button
             onClick={onClose}
-            className="px-9 py-2 rounded-md border border-[#99A1AF]"
+            className="px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF]"
             style={{ ...FONTS.close, color: COLORS.close }}
           >
             Close

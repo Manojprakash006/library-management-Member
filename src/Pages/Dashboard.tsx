@@ -14,20 +14,29 @@ const DashboardTop = () => {
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [showDamagePopup, setShowDamagePopup] = useState(false);
   const [showFinalConfirm, setShowFinalConfirm] = useState(false);
+  const [showOverdue, setShowOverdue] = useState(false);
+  const [selectedBook, setSelectedBook] = useState<any>(null);
 
   return (
     <div className="   space-y-6  ">
 
-      <OverdueAlert />
+      <OverdueAlert 
+        showOverdue = {showOverdue}
+        onToggle = {() => setShowOverdue(!showOverdue)} />
 
       
 
-      <OverdueSection
-        onViewDetails={(type) => {
-          setDamageType(type);
-          setShowDamagePopup(true);
-        }}
-      />
+      {showOverdue && (
+        <div className="transition-all duration-300">
+          <OverdueSection
+            onViewDetails={(book) => {
+              setSelectedBook(book);
+              // setDamageType(book);
+              setShowDamagePopup(true);
+            }}
+          />
+        </div>
+      )}
 
       <RecentRequests />
 
@@ -46,9 +55,11 @@ const DashboardTop = () => {
 
       {showConfirmPopup && (
         <ConfirmPopup
+          book = {selectedBook}
           damageType={damageType}
           onClose={() => setShowConfirmPopup(false)}
-          onConfirm={() => {
+          onConfirm={(data) => {
+            console.log("Log after confirm to payment :", data)
             setShowConfirmPopup(false);
             setShowFinalConfirm(true);
           }}
@@ -59,6 +70,7 @@ const DashboardTop = () => {
 
       {showDamagePopup && (
         <DamagePopup
+          book = {selectedBook}
           onClose={() => setShowDamagePopup(false)}
           onProcess={(type) => {
             setDamageType(type);
