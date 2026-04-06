@@ -30,7 +30,6 @@ const RecentRequest = () => {
         background: BACKGROUND.bg_white,
       }}
     >
-      
       <div
         className="flex flex-wrap items-center justify-between px-3 py-2 rounded-lg"
         style={{
@@ -62,10 +61,8 @@ const RecentRequest = () => {
         </button>
       </div>
 
-      
       <div
-        className="space-y-4 overflow-y-auto max-h-220px"
-        
+        className="space-y-4 overflow-y-auto max-h-[220px]"
         onScroll={(e) => {
           const target = e.currentTarget;
 

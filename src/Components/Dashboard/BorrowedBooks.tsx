@@ -75,7 +75,7 @@ const CurrentlyBorrowed = () => {
 
       <div
         ref={containerRef}
-        className="space-y-3 max-h-410px overflow-y-auto pr-2"
+        className="space-y-3 max-h-[410px] overflow-y-auto pr-2"
         onScroll={handleScroll}
       >
         {borrowedBooks?.slice(0, visibleCount).map((book) => {
