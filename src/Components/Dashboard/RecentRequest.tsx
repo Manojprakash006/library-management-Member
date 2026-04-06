@@ -12,9 +12,10 @@ const RecentRequest = () => {
 
   const requests = useAppSelector((state) => state.recentRequests.data);
 
+  const limitedRequests = requests?.slice(0, 5) || [];
+
   const navigate = useNavigate();
 
- 
   const formattedDate = (date: string) => {
     const d = new Date(date);
     const formatted = d.toLocaleDateString("en-GB");
@@ -51,7 +52,7 @@ const RecentRequest = () => {
 
     
       <div
-        className="space-y-4 overflow-y-auto h-[220px] pr-2"
+        className="space-y-4 overflow-y-auto h-55 pr-2"
         onScroll={(e) => {
           const target = e.currentTarget;
 
@@ -59,14 +60,14 @@ const RecentRequest = () => {
             target.scrollTop + target.clientHeight >=
             target.scrollHeight - 10
           ) {
-            setVisibleCount(visibleCount + 2);
+            setVisibleCount((requestList) => Math.min(requestList + 2, limitedRequests.length));
           }
         }}
       >
-        {!requests || requests.length === 0 ? (
+        {!limitedRequests || limitedRequests.length === 0 ? (
           <p>No recent requests</p>
         ) : (
-          requests.slice(0, visibleCount).map((item) => {
+          limitedRequests.slice(0, visibleCount).map((item) => {
             return (
               <div
                 key={item._id}

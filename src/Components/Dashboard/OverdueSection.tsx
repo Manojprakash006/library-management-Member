@@ -2,18 +2,13 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import warningicon from "../../assets/warningicon.png";
 import alerticon from "../../assets/alerticon.png";
 import finealert from "../../assets/finealert.png";
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { useEffect, useState } from "react";
-import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThunk";
-import { fetchOverdueBooksData } from "../../features/dashboard/thunks/overDueBooksThunk";
-import DamagePopup from "./DamagePopup";
+import { useAppSelector } from "../../store/hooks";
 
 type Props = {
   onViewDetails: (book: any) => void;
 };
 
 const OverdueSection = ({ onViewDetails }: Props) => {
-  const dispatch = useAppDispatch();
   const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
   const overdueBooks = useAppSelector((state) => state.overDueBooks.data);
   const loading = useAppSelector((state) => state.overDueBooks.loading);
@@ -69,7 +64,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
           </p>
         </div>
       ) : (
-        overdueBooks.map((book, index) => {
+        overdueBooks.map((book) => {
           const finePerDay = 10;
           const totalFine = book.overDue * finePerDay;
 

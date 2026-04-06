@@ -12,9 +12,9 @@ const CurrentlyBorrowed = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  const { borrowedBooks, loading, error } = useAppSelector(
-    (state) => state.borrowBooks,
-  );
+  const { borrowedBooks, loading, error } = useAppSelector( (state) => state.borrowBooks );
+
+  const limitedBooks = borrowedBooks?.slice(0, 5) || [];
 
   const [visibleCount, setVisibleCount] = useState(3);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,9 +44,7 @@ const CurrentlyBorrowed = () => {
     const total = containerRef.current.scrollHeight;
 
     if (top + height >= total - 5) {
-      if (borrowedBooks && visibleCount < borrowedBooks.length) {
-        setVisibleCount(visibleCount + 2);
-      }
+      setVisibleCount((prev) => Math.min(prev + 2, limitedBooks.length));
     }
   };
 
@@ -82,11 +80,11 @@ const CurrentlyBorrowed = () => {
 
       <div
         ref={containerRef}
-        className="space-y-3 max-h-[410px] overflow-y-auto pr-2"
+        className="space-y-3 max-h-102.5 overflow-y-auto pr-2"
         onScroll={handleScroll}
       >
-        {borrowedBooks &&
-          borrowedBooks.slice(0, visibleCount).map((book) => {
+        {limitedBooks &&
+          limitedBooks.slice(0, visibleCount).map((book) => {
             const isOverdue = book.status === "Overdue";
 
             const location =

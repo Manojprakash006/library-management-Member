@@ -23,6 +23,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
   const [selectedType, setSelectedType] = useState<"damaged" | "lost" | null>(
     null,
   );
+  // console.log("book :", book);
   
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
@@ -125,7 +126,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                   color: COLORS.black1,
                 }}
               >
-                2023-12-28
+                {new Date(book?.issueDate).toISOString().split("T")[0]}
               </p>
             </div>
             <div>
@@ -232,9 +233,10 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                 Issue Type
               </p>
               <p
-                className="mt-1  bg-[#DBEAFE] w-10 h-5 text-center"
+                className="bg-[#DBEAFE] mt-1 px-2 py-0.5 rounded-full text-xs inline-block w-fit"
                 style={{
                   color: COLORS.blue,
+                  ...FONTS.overdue_sub3_pop,
                 }}
               >
                 {book.issueType}

@@ -104,7 +104,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book})
                     color: COLORS.black1,
                   }}
                 >
-                  2023-12-28
+                  {new Date(book?.issueDate).toISOString().split("T")[0]}
                 </p>
               </div>
               <div>
@@ -207,13 +207,13 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book})
                   Issue Type
                 </p>
                 <span
-                  className=" bg-[#DBEAFE] px-2 py-0.5 rounded-full text-xs inline-block w-fit"
+                  className=" bg-[#DBEAFE] mt-1 px-2 py-0.5 rounded-full text-xs inline-block w-fit"
                   style={{
                     ...FONTS.overdue_sub3_pop,
                     color: COLORS.blue,
                   }}
                 >
-                  Home
+                  {book.issueType}
                 </span>
               </div>
             </div>

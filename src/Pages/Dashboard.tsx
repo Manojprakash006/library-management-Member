@@ -24,34 +24,23 @@ const DashboardTop = () => {
         showOverdue = {showOverdue}
         onToggle = {() => setShowOverdue(!showOverdue)} />
 
-      
-
       {showOverdue && (
         <div className="transition-all duration-300">
           <OverdueSection
             onViewDetails={(book) => {
               setSelectedBook(book);
-              // setDamageType(book);
               setShowDamagePopup(true);
             }}
           />
         </div>
       )}
 
+
       <RecentRequests />
+
 
       <BorrowedBooks />
 
-      {showPopup && (
-        <BookDetailsPopup
-          onClose={() => setShowPopup(false)}
-          onProcess={() => {
-            setShowConfirmPopup(true);
-          }}
-        />
-      )}
-
-      
 
       {showConfirmPopup && (
         <ConfirmPopup
@@ -66,7 +55,6 @@ const DashboardTop = () => {
         />
       )}
 
-      
 
       {showDamagePopup && (
         <DamagePopup
@@ -80,17 +68,14 @@ const DashboardTop = () => {
         />
       )}
 
-      
 
       {showFinalConfirm && (
         <FinalConfirmPopup onClose={() => setShowFinalConfirm(false)} />
       )}
+      
     </div>
   );
 };
 
 export default DashboardTop;
-function dispatch(arg0: any) {
-  throw new Error("Function not implemented.");
-}
 

@@ -40,7 +40,7 @@ const OverdueAlert = ({ showOverdue, onToggle}: Props) => {
                 Overdue Books Alert!
               </h3>
 
-              <button className="p-2.5 rounded-2xl w-fit flex gap-2.5 font-bold" style={{ backgroundColor: BACKGROUND.bg_white, color: COLORS.red}}
+              <button className="p-2.5 cursor-pointer  rounded-2xl w-fit flex gap-2.5 font-bold" style={{ backgroundColor: BACKGROUND.bg_white, color: COLORS.red}}
                 onClick={onToggle}>
                 {showOverdue? "Close OverDue Books" : "View OverDue Books"}
               </button>

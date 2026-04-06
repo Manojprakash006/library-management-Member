@@ -82,7 +82,7 @@ const Navbar = () => {
                         className="text-xs"
                         style={{
                           ...FONTS.section_column2,
-                          color: COLORS.information_subhead,
+                          color: isActive ? COLORS.white : COLORS.information_subhead,
                         }}
                       >
                         ({totalMyBooks})
@@ -94,7 +94,7 @@ const Navbar = () => {
                         className="text-xs"
                         style={{
                           ...FONTS.section_column2,
-                          color: COLORS.information_subhead,
+                          color: isActive ? COLORS.white : COLORS.information_subhead,
                         }}
                       >
                         ({totalMyRequest})

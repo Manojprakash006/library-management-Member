@@ -15,7 +15,8 @@ const FooterStatusCard = () => {
   const { booksRead, memberSince } = useAppSelector(
     (state) => state.member.footerStats);
 
-  const { pendingRequests } = useAppSelector((state) => state.dashboard.dashboardStats)
+  const requests = useAppSelector((state) => state.recentRequests.data);
+  const totalMyRequest = requests?.length || 0;
 
   useEffect(() => {
     dispatch(fetchFooterStats());
@@ -64,7 +65,7 @@ const FooterStatusCard = () => {
                 className={`leading-9 text-xl md:text-3xl`}
                 style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsBlueColor}}
               >
-                {pendingRequests}
+                {totalMyRequest}
               </p>
               <p
                 className={` ${FONTSIZE[16]} leading-5`}
