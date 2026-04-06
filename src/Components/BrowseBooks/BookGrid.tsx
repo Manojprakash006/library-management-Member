@@ -56,7 +56,7 @@ const BookGrid = ({
           (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
 
   if (loading) return <p>Loading books...</p>;
-  if (error) return <p>{error}</p>;
+  if (error) return <p>{error}</p>;    
 
   return (
     <div
