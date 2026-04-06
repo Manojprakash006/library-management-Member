@@ -62,7 +62,7 @@ const RecentRequest = () => {
       </div>
 
       <div
-        className="space-y-4 overflow-y-auto max-h-[220px]"
+        className="space-y-4 overflow-y-auto h-[220px] pr-2   "
         onScroll={(e) => {
           const target = e.currentTarget;
 
