@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import send1 from "../../assets/send1.png";
 import arrow from "../../assets/arrow.png";
@@ -47,86 +41,18 @@ const RecentRequest = () => {
           Recent Requests
         </div>
 
-      {!Array.isArray(requests) || requests.length === 0 ? (
-        <p>No recent requests</p>
-        ) : (
-        requests?.slice(0,3).map((item) => {
-          return (
-          
-          <div
-            key={item._id}
-            className="flex flex-wrap items-center justify-between  rounded-lg px-4 py-3 gap-3"
-            style={{
-              background: BACKGROUND.bg_litegray,
-            }}
-          >
-            <div className="min-w-35  ">
-              <h3
-                style={{
-                  ...FONTS.browseBooks_cardhead,
-                  color: COLORS.black1,
-                }}
-              >
-                {item.bookId?.title}
-              </h3>
-              <p
-                className=""
-                style={{
-                  ...FONTS.section_column2,
-                  color: COLORS.sub_head,
-                }}
-              >
-                {item.bookId?.author}
-              </p>
-            </div>
-            <div
-              className="  text-center  space-y-3"
-              style={{
-                ...FONTS.section_column1,
-                color: COLORS.gray,
-              }}
-            >
-              <p className="">Request ID</p>
-              <p
-                style={{
-                  ...FONTS.section_column1,
-                  color: COLORS.black1,
-                }}
-              >
-                {item.requestId}
-              </p>
-            </div>
-            <div
-              className=" text-center  space-y-3"
-              style={{
-                ...FONTS.section_column1,
-                color: COLORS.gray,
-              }}
-            >
-              <p className=" space-y-3">Date</p>
-              <p
-                style={{
-                  ...FONTS.section_column1,
-                  color: COLORS.black1,
-                }}
-              >
-                {formattedDate(item.createdAt)}
-              </p>
-            </div>
-            <div className="flex gap-2 ml-auto sm:ml-0">
-              <span
-                className={`text-[14px] px-2 py-0.5 rounded-full font-normal ${item.status === "Pending" ? "bg-[#FEF9C2] text-[#894B00]" : "bg-[#CBF9DD] text-[#00A63E]"}`}
-              >
-                {item.status}
-              </span>
-            </div>
-          </div>
-        )})
-      )}
-      </div>
+        <button
+          onClick={() => navigate("/requests")}
+          className="flex items-center gap-2"
+          style={{ ...FONTS.cardheading, color: COLORS.purple }}
+        >
+          View All
+          <img src={arrow} className="w-4 h-4" alt="" />
+        </button>
+      </div> 
 
       <div
-        className="space-y-4 overflow-y-auto max-h-[220px]"
+        className="space-y-4 overflow-y-auto max-h-55"
         onScroll={(e) => {
           const target = e.currentTarget;
 
