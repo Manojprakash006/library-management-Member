@@ -22,27 +22,6 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
 
   const [requestType, setRequestType] = useState("");
 
-  // const handleSubmit = async () => {
-  //   try {
-  //     const payload = {
-  //       bookId: book._id,
-  //       memberId: "69c217a09fd7549d5254181d",
-  //       requestType: requestType,
-  //     };
-
-  //     const resultAction = await dispatch(fetchBookRequestThunk(payload));
-
-  //     if( fetchBookRequestThunk.fulfilled.match(resultAction)) {
-  //       console.log("Request stored in DB :", resultAction.payload);
-  //       onSubmit();
-  //     }else {
-  //       console.error("Request failed :", resultAction.payload);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error :", error);
-  //   }
-  // }
-
   const handleSubmit = async () => {
     try {
       const token = localStorage.getItem("authToken");
@@ -53,7 +32,6 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
       }
 
       const decoded: any = jwtDecode(token);
-      console.log("req page decode :", decoded);
       const memberId = decoded.userId;
 
       const payload = {
@@ -218,7 +196,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.green,
               }}
             >
-              {book.quantity} of 10 available
+              {book.available} of {book.quantity} available
             </span>
           </div>
           <div

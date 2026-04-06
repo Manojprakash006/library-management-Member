@@ -1,4 +1,5 @@
 export interface Book {
+  bookId: any;
   _id: string;
   rackNumber: string;
   quantity: number;

@@ -26,6 +26,11 @@ export const API_END_POINTS = {
   history: {
     memberHistory: "/library/members/member-history/history",
     borrowAgain: "/library/members/member-history/request-again",
+  },
+
+  favourite: {
+    toggleFavouriteBooks: "/library/members/favourites/toggle",
+    getFavouriteBooks: "/library/members/favourites",
   }
 
 }

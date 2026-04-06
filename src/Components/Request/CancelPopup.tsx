@@ -143,7 +143,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
 
         <div className="flex flex-col sm:flex-row gap-4 p-6 pt-0">
           <button
-            onClick={onConfirm}
+            onClick={onClose}
             className="w-full sm:w-1/2  py-2 rounded-lg "
             style={{
               ...FONTS.overdue_sub3_pop,
@@ -153,7 +153,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
             Keep Request
           </button>
           <button
-            onClick={onClose
+            onClick={onConfirm
             }
             className="w-full sm:w-1/2  py-2 rounded-lg "
             style={{

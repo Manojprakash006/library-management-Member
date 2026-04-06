@@ -23,11 +23,7 @@ const Navbar = () => {
 
   const { borrowedBooks } = useAppSelector((state) => state.borrowBooks);
   const requests = useAppSelector((state) => state.recentRequests.data);
-
-  console.log("borrowedBooks:", borrowedBooks);
-console.log("requests:", requests);
   
-  // ✅ SAFE COUNTS
   const totalMyBooks = borrowedBooks?.length || 0;
   const totalMyRequest = requests?.length || 0;
 
@@ -64,7 +60,6 @@ console.log("requests:", requests);
                     }}
                   />
 
-                  {/* MOBILE TEXT */}
                   <span className="sm:hidden">
                     {item.name === "Browse Books"
                       ? "Browse"
@@ -79,7 +74,6 @@ console.log("requests:", requests);
                               : item.name}
                   </span>
 
-                  {/* DESKTOP TEXT + COUNT */}
                   <span className="hidden sm:flex items-center gap-1">
                     {item.name}
 

@@ -7,6 +7,7 @@ type BorrowedBook = {
     title: string;
     author?: string;
     rackNumber?: string;
+    isbn?: string;
   };
   issueDate?: string;
   dueDate: string;

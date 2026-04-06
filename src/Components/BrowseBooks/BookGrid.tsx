@@ -5,11 +5,8 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import whiteheart from "../../assets/whiteheart.png";
 import star from "../../assets/star.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
-import {
-  addFavourite,
-  removeFavourite,
-} from "../../features/Favoutites/FavouriteSlice";
+import { fetchFavourites, toggleFavourite } from "../../features/favourites/thunks/favouriteThunk";
+import { jwtDecode } from "jwt-decode";
 
 interface Props {
   onView: (book: Book) => void;
@@ -31,31 +28,36 @@ const BookGrid = ({
 
   const favouriteBooks = useAppSelector((state) => state.favourites.favourites);
 
-  const isFavourite = (title: string) => {
-    return favouriteBooks.some((book) => book.title === title);
+  const isFavourite = (bookId: string) => {
+    return favouriteBooks.some((favourite) => favourite.book?._id === bookId);
   };
 
-  const toggleFavourite = (book: Book) => {
-    if (isFavourite(book.title)) {
-      dispatch(removeFavourite(book.title));
-    } else {
-      dispatch(addFavourite(book));
-    }
+  const token = localStorage.getItem("authToken");
+  
+    const userId = token? (jwtDecode(token) as any).userId : null;
+  
+  const handleToggleFavourite = async (book: Book) => {
+    if(!userId) return;
+    await dispatch(
+      toggleFavourite({
+        userId,
+        bookId: book._id,
+      })
+    );
+    dispatch(fetchFavourites(userId));
   };
 
-  const sourceBooks = isFavouritePage ? favouriteBooks : books;
+  const sourceBooks = isFavouritePage ? favouriteBooks
+    .map((fav) => fav.book).filter((book) => book != null) : books;
+    console.log("source book :", sourceBooks);
 
-  const filteredBooks = Array.isArray(sourceBooks)
-    ? sourceBooks.filter(
-        (book) =>
+  const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
           book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
-          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()),
-      )
-    : [];
+          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
 
   if (loading) return <p>Loading books...</p>;
-  if (error) return <p>{error}</p>;
+  if (error) return <p>{error}</p>;    
 
   return (
     <div
@@ -79,28 +81,22 @@ const BookGrid = ({
             <div className="flex justify-between">
               <div>
                 <h2
-                  style={{
-                    ...FONTS.browseBooks_cardhead,
-                    color: COLORS.black1,
-                  }}
+                  style={{ ...FONTS.browseBooks_cardhead, color: COLORS.black1 }}
                 >
                   {book.title}
                 </h2>
                 <p
-                  style={{
-                    ...FONTS.section_column2,
-                    color: COLORS.sub_head,
-                  }}
+                  style={{ ...FONTS.section_column2, color: COLORS.sub_head }}
                 >
                   {book.author}
                 </p>
               </div>
 
               <img
-                src={isFavourite(book.title) ? heart : whiteheart}
+                src={isFavourite(book._id) ? heart : whiteheart}
                 alt="heart"
                 className="w-6 h-6 cursor-pointer"
-                onClick={() => toggleFavourite(book)}
+                onClick={() => handleToggleFavourite(book)}
               />
             </div>
 
@@ -110,9 +106,7 @@ const BookGrid = ({
               ))}
               <span
                 className="ml-2 text-sm "
-                style={{
-                  color: COLORS.close,
-                }}
+                style={{ color: COLORS.close }}
               >
                 {book.rating}
               </span>
@@ -121,21 +115,13 @@ const BookGrid = ({
             <div className="mt-3 flex gap-2 flex-wrap">
               <span
                 className="rounded-lg  px-3 py-1 text-xs "
-                style={{
-                  ...FONTS.section_column2,
-                  color: COLORS.sf_purple,
-                  background: BACKGROUND.bg_litepink2,
-                }}
+                style={{ ...FONTS.section_column2, color: COLORS.sf_purple, background: BACKGROUND.bg_litepink2 }}
               >
                 {book.category}
               </span>
               <span
                 className="rounded-lg bg-[#DCE3FF] px-3 py-1 "
-                style={{
-                  ...FONTS.section_column2,
-                  color: COLORS.sf_blue,
-                  background: BACKGROUND.bg_lightblue1,
-                }}
+                style={{ ...FONTS.section_column2, color: COLORS.sf_blue, background: BACKGROUND.bg_lightblue1 }}
               >
                 {book.rackNumber}
               </span>
@@ -144,21 +130,15 @@ const BookGrid = ({
             <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <p className="text-sm">
                 <span
-                  style={{
-                    ...FONTS.overdue_sub3,
-                    color: COLORS.green,
-                  }}
+                  style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
                 >
-                  {book.quantity} available
+                  {book.available} available
                 </span>
                 <span
                   className="ml-1"
-                  style={{
-                    ...FONTS.overdue_sub3,
-                    color: COLORS.gray3,
-                  }}
+                  style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
                 >
-                  of 10
+                  of {book.quantity}
                 </span>
               </p>
 
@@ -167,10 +147,7 @@ const BookGrid = ({
                   <button
                     className="w-full sm:w-auto border border-[#99A1AF]
                       rounded-lg px-3 py-2 text-xs"
-                    style={{
-                      ...FONTS.section_column2,
-                      color: COLORS.black1,
-                    }}
+                    style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                     onClick={() => onView(book)}
                   >
                     View Details
@@ -178,11 +155,7 @@ const BookGrid = ({
 
                   <button
                     className="w-full sm:w-auto  text-white rounded-lg px-3 py-2 text-xs"
-                    style={{
-                      ...FONTS.Request,
-
-                      background: BACKGROUND.bg_purple,
-                    }}
+                    style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
                     onClick={() => onRequest(book)}
                   >
                     Request Book

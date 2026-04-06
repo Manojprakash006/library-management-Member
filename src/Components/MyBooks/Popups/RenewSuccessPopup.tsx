@@ -3,10 +3,11 @@ import close from "../../../assets/close.png";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 
 type Props = {
+  book: any;
   onClose: () => void;
 };
 
-export default function RenewSuccessPopup({ onClose }: Props) {
+export default function RenewSuccessPopup({ onClose, book }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
       <div className="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -47,7 +48,7 @@ export default function RenewSuccessPopup({ onClose }: Props) {
           >
             <img src={success} alt="success" className="w-5 h-5 mt-1" />
             <p>
-              Book <span className="font-semibold">"Design Patterns"</span> has
+              Book <span className="font-semibold">{book?.bookId.title}</span> has
               been renewed successfully! New due date: 2024-02-19
             </p>
           </div>

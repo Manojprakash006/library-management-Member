@@ -4,11 +4,35 @@ import alerticon2 from "../../../assets/alerticon2.png";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 
 type Props = {
+  book: any;
   onClose: () => void;
   onConfirm: () => void;
 };
 
-export default function RenewPopup({ onClose, onConfirm }: Props) {
+export default function RenewPopup({ onClose, onConfirm, book }: Props) {
+
+  const formatDate = (date?: string) => {
+    if (!date) return "N/A";
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  const getNewDueDate = (date?: string) => {
+    if (!date) return "N/A";
+
+    const newDate = new Date(date);
+    newDate.setDate(newDate.getDate() + 7);
+
+    return newDate.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
       <div
@@ -70,7 +94,7 @@ export default function RenewPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.light_yellow1,
                 }}
               >
-                Renewing will extend your due date by 14 days. You can renew up
+                Renewing will extend your due date by 7 days. You can renew up
                 to 2 times per book.
               </p>
             </div>
@@ -96,7 +120,7 @@ export default function RenewPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.black1,
                 }}
               >
-                Design Patterns
+                {book?.bookId?.title}
               </span>
             </div>
             <div className="flex justify-between  border-b border-[#ACACB280] px-4 py-2.5">
@@ -115,7 +139,7 @@ export default function RenewPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.black1,
                 }}
               >
-                Gang of Four
+                {book?.bookId?.author}
               </span>
             </div>
             <div className="flex justify-between  border-b border-[#ACACB280] px-4 py-2.5">
@@ -133,7 +157,7 @@ export default function RenewPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.black1,
                 }}
               >
-                2024-02-05
+                {formatDate(book.dueDate)}
               </span>
             </div>
             <div className="flex justify-between  border-b border-[#ACACB280] px-4 py-2.5">
@@ -151,7 +175,7 @@ export default function RenewPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.green,
                 }}
               >
-                2024-02-19
+                {getNewDueDate(book?.dueDate)}
               </span>
             </div>
             <div className="flex justify-between items-center border-b border-[#ACACB280] px-4 py-2.5">
@@ -171,7 +195,7 @@ export default function RenewPopup({ onClose, onConfirm }: Props) {
                   background: BACKGROUND.bg_home,
                 }}
               >
-                Home
+                {book?.issueType}
               </span>
             </div>
           </div>

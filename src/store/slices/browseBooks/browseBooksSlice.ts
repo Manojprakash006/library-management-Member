@@ -27,7 +27,6 @@ const browswBooksSlice = createSlice({
     })
 
     .addCase(fetchBrowseBooksData.fulfilled, (state, action) => {
-      console.log("browseBooks-payload:", action.payload);
       state.loading = false;
       state.books = action.payload;
     })

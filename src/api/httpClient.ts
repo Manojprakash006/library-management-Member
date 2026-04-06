@@ -14,8 +14,6 @@ const httpClient = axios.create({
 httpClient.interceptors.request.use((config) => {
   
   const token = GetLocalStorage('authToken');
-
-  console.log("INTERCEPTOR TOKEN:", token); 
   
   if (token) {
     config.headers = config.headers || {};

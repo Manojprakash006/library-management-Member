@@ -5,14 +5,46 @@ import logoutIcon from "../assets/logout.png";
 import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import picture from "../assets/pictute.png";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import StatusCard from "../Components/Dashboard/StatusCard";
 import UserStats from "../Components/Dashboard/userStatus";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { jwtDecode } from "jwt-decode";
+import { fetchDashboardData } from "../features/dashboard/thunks/dashboardThunk";
+import { fetchOverdueBooksData } from "../features/dashboard/thunks/overDueBooksThunk";
+import { fetchborrowedBooksData } from "../features/dashboard/thunks/borrowedBooksThuk";
+import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooksThunk";
+import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
+import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 
 const DashboardLayout = () => {
 
   const dispatch = useAppDispatch();
+  const { status } = useAppSelector((state) => state.dashboard);
+
+  useEffect(() => {
+      console.log("Calling api once");
+      let userId = "";
+      const token = localStorage.getItem("authToken");
+  
+      if(token) {
+        const decoded: any = jwtDecode(token);
+         userId = decoded.userId;
+      }
+
+      console.log("User Id :", userId);
+      if(status === "idle") {
+        dispatch(fetchDashboardData());
+        dispatch(fetchOverdueBooksData()); 
+        dispatch(fetchRecentRequestData());
+        dispatch(fetchborrowedBooksData());
+        dispatch(fetchBrowseBooksData());
+        if(userId) {
+          dispatch(fetchFavourites(userId));
+        }
+      }
+      console.log("Dashboard Useeffect running")
+    }, [])
   
   const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);

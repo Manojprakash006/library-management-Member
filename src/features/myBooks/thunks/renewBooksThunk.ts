@@ -1,12 +1,12 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { postRenewBooksAPI } from "../services/renewBooks";
 
-export const fetchRenewBooksData= createAsyncThunk(
+export const fetchRenewBooksData = createAsyncThunk(
   "myBooks/fetchRenewBooksData",
-  async (_, thunkAPI) => {
+  async (data: { issueId: string }, thunkAPI) => {
     try {
-      const response = await postRenewBooksAPI(data: any);
-      return response.data;
+      const response = await postRenewBooksAPI(data);
+      return response;
     } catch (error: any) {
       return thunkAPI.rejectWithValue(error.response?.data);
     }
