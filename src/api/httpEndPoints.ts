@@ -31,6 +31,13 @@ export const API_END_POINTS = {
   favourite: {
     toggleFavouriteBooks: "/library/members/favourites/toggle",
     getFavouriteBooks: "/library/members/favourites",
+  },
+
+   Notifications: {
+    getAll: "/library/members/notifications/member/unread",
+    get: "/library/members/notifications/member/my-notifications",
+    Read: "/library/members/notifications/:id/read",
+    markallread: "/library/members/notifications/mark-all-read",
   }
 
 }

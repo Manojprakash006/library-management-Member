@@ -11,6 +11,7 @@ import Requests from "../Pages/Request";
 // import Reservations from "../Pages/Reservation";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
+import Notifications from "../Pages/Notifications";
 import ProtectedRoute from "../Components/ProtectedRoutes";
 import BrowsePage from "../Pages/BrowseBooks";
 
@@ -36,6 +37,7 @@ const AppRoutes = () => {
         {/* <Route path="reservations" element={<Reservations />} /> */}
         <Route path="favourite" element={<Favourite />} />
         <Route path="history" element={<History />} />
+        <Route path="notifications" element={<Notifications />} />
       </Route>
     </Routes>
   );

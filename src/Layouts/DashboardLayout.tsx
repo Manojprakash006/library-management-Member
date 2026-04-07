@@ -10,17 +10,20 @@ import StatusCard from "../Components/Dashboard/StatusCard";
 import UserStats from "../Components/Dashboard/userStatus";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { jwtDecode } from "jwt-decode";
+import { IoNotifications } from "react-icons/io5";
 import { fetchDashboardData } from "../features/dashboard/thunks/dashboardThunk";
 import { fetchOverdueBooksData } from "../features/dashboard/thunks/overDueBooksThunk";
 import { fetchborrowedBooksData } from "../features/dashboard/thunks/borrowedBooksThuk";
 import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooksThunk";
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
+import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
 
 const DashboardLayout = () => {
 
   const dispatch = useAppDispatch();
   const { status } = useAppSelector((state) => state.dashboard);
+  const { unreadCount } = useAppSelector((state) => state.notifications);
 
   useEffect(() => {
       console.log("Calling api once");
@@ -39,6 +42,7 @@ const DashboardLayout = () => {
         dispatch(fetchRecentRequestData());
         dispatch(fetchborrowedBooksData());
         dispatch(fetchBrowseBooksData());
+        dispatch(fetchUnreadNotifications());
         if(userId) {
           dispatch(fetchFavourites(userId));
         }
@@ -111,6 +115,19 @@ const DashboardLayout = () => {
                 onClick={() => navigate("/profile")}
                 className="w-8 h-8 sm:w-10 sm:h-10 object-contain cursor-pointer"
               />
+
+              {/* Notification Bell */}
+              <button
+                onClick={() => navigate("/notifications")}
+                className="relative p-2 rounded-full hover:bg-gray-100 transition-colors"
+              >
+                <IoNotifications className="w-6 h-6 text-gray-700" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                    {unreadCount}
+                  </span>
+                )}
+              </button>
 
               <button
                 onClick={() => {
