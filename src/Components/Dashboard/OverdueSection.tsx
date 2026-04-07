@@ -114,8 +114,9 @@ const OverdueSection = ({ onViewDetails }: Props) => {
                   </p>
                 </div>
 
-                <div className="flex flex-row sm:flex-col gap-2 ml-0 sm:ml-auto">
+                <div className="flex flex-row sm:flex-col gap-2 ml-0 sm:ml-auto cursor-pointer">
                   <button
+                    onClick={() => onViewDetails(book)}
                     className="text-xs px-3 py-1.5 rounded-md"
                     style={{
                       ...FONTS.section_column2,
