@@ -3,6 +3,10 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import close from "../../assets/close.png";
 import alerticon1 from "../../assets/alerticon1.png";
 import send from "../../assets/send.png";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useState } from "react";
+import { fetchBookRequestThunk } from "../../features/browseBooks/thunks/bookRequestThunk";
+import { jwtDecode } from "jwt-decode";
 
 interface Props {
   book: Book;
@@ -11,6 +15,43 @@ interface Props {
 }
 
 const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
+
+  const dispatch = useAppDispatch();
+  const loading = useAppSelector((state) => 
+    state.bookRequest.loading);
+
+  const [requestType, setRequestType] = useState("");
+
+  const handleSubmit = async () => {
+    try {
+      const token = localStorage.getItem("authToken");
+
+      if (!token) {
+        console.log("No token found");
+        return;
+      }
+
+      const decoded: any = jwtDecode(token);
+      const memberId = decoded.userId;
+
+      const payload = {
+        bookId: book._id,
+        memberId: memberId,
+        requestType: requestType,
+      };
+
+      const resultAction = await dispatch(fetchBookRequestThunk(payload));
+
+      if (fetchBookRequestThunk.fulfilled.match(resultAction)) {
+        console.log("Request stored in DB :", resultAction.payload);
+        onSubmit();
+      } else {
+        console.error("Request failed :", resultAction.payload);
+      }
+    } catch (error) {
+      console.error("Error :", error);
+    }
+  };
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div
@@ -155,12 +196,12 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.green,
               }}
             >
-              {book.available} of 4 available
+              {book.available} of {book.quantity} available
             </span>
           </div>
           <div
             className="flex justify-between gap-x-4 border-b border-[#ACACB280]
- py-2 px-4"
+              py-2 px-4"
           >
             <span
               style={{
@@ -168,7 +209,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.sub_head,
               }}
             >
-              Rack Location:
+              Rack Number:
             </span>
             <span
               style={{
@@ -176,7 +217,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
                 color: COLORS.black1,
               }}
             >
-              {book.rack}
+              {book.rackNumber}
             </span>
           </div>
         </div>
@@ -191,11 +232,19 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           >
             Request Type
           </label>
-          <input
-            type="text"
-            placeholder=""
-            className="w-full rounded-lg shadow-[inset_0px_0px_4px_0px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
-          />
+          <select
+            value={requestType}
+            onChange={(e) => setRequestType(e.target.value)}
+            className="w-full rounded-lg bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+          >
+            <option value="" disabled>
+              Select request type
+            </option>
+            <option value="Taking Home">Taking Home</option>
+            <option value="Reading Inside Library">
+              Reading Inside Library
+            </option>
+          </select>
         </div>
 
         <div className="flex gap-3 px-5 pb-5">
@@ -209,15 +258,16 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
             Cancel
           </button>
           <button
-            onClick={onSubmit}
-            className="w-1/2 rounded-lg  py-2  "
+            disabled={loading}
+            onClick={handleSubmit}
+            className="w-1/2 rounded-lg bg-purple-600 py-2 text-white hover:bg-purple-700"
             style={{
               ...FONTS.Request,
               color: COLORS.white,
               background: BACKGROUND.bg_purple,
             }}
           >
-            Submit Request
+            {loading ? "Submitting..." : "Submit Request"}
           </button>
         </div>
       </div>

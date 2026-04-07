@@ -1,77 +1,104 @@
 
-import { FONTS} from "../../UiConstants";
+import { BACKGROUND, COLORS, FONTS} from "../../UiConstants";
 import send from "../../assets/send.png";
 import request from "../../assets/request.png";
 import profile from "../../assets/profile.png";
+import { FONTSIZE, FONTWEIGHT } from "../../UiConstants/constantRegister";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { fetchFooterStats } from "../../features/member/thunks/memberThunk";
+import { useEffect } from "react";
 
 const FooterStatusCard = () => {
-  const stats = [
-    {
-      id: 1,
-      value: "12",
-      label: "Books Read",
-      icon: request,
-      bg: "bg-green-100",
-      border: "border-green-300",
-      iconBg: "bg-[#00c950]",
-      text: "text-green-700",
-      subText: "text-green-600",
-    },
-    {
-      id: 2,
-      value: "18",
-      label: "Total Requests",
-      icon: send,
-      bg: "bg-blue-100",
-      border: "border-blue-300",
-      iconBg: "bg-[#2B7FFF]",
-      text: "text-blue-700",
-      subText: "text-blue-600",
-    },
-    {
-      id: 3,
-      value: "Jan 2024",
-      label: "Member Since",
-      icon: profile,
-      bg: "bg-purple-100",
-      border: "border-purple-300",
-      iconBg: "bg-[#AD46FF]",
-      text: "text-purple-700",
-      subText: "text-purple-600",
-    },
-  ];
+
+  const dispatch = useAppDispatch();
+
+  const { booksRead, memberSince } = useAppSelector(
+    (state) => state.member.footerStats);
+
+  const requests = useAppSelector((state) => state.recentRequests.data);
+  const totalMyRequest = requests?.length || 0;
+
+  useEffect(() => {
+    dispatch(fetchFooterStats());
+  }, [dispatch]);
+
+  const formattedDate = memberSince? new Date(memberSince).toLocaleDateString("en-US", {
+        month: "short",
+        year: "numeric",
+      }) : "--";
 
   return (
     
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-        {stats.map((item) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-6">
           <div
-            key={item.id}
-            className={`flex items-center gap-3 ${item.bg} ${item.border} border px-5 py-3 rounded-xl`}
+            className={`flex items-center gap-5 border p-5 rounded-xl`}
+            style={{backgroundColor: BACKGROUND.memberStatsGreenBG, borderColor: COLORS.memberStatsGreenColor}}
           >
-            <div className={`${item.iconBg} p-2 rounded-full`}>
-              <img src={item.icon} className="w-6 h-6" />
+            <div className={` p-2 w-12 h-12 flex justify-center items-center rounded-full`} style={{backgroundColor: COLORS.memberStatsGreenColor}}>
+              <img src={request} className="w-6 h-6" />
             </div>
-            <div>
+            <div className="flex flex-col gap-2.5">
               <p
-                className={` ${item.text}`}
-                style={{
-                  ...FONTS.value,
-                }}
+                className={`leading-9 text-xl md:text-3xl`}
+                style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsGreenColor}}
               >
-                {item.value}
+                {booksRead}
               </p>
               <p
-                className={` ${item.subText}`}
-                style={{
-                  ...FONTS.section_column2,
-                }}
+                className={` ${FONTSIZE[16]} leading-5`}
+                style={{...FONTWEIGHT[400], color: COLORS.memberStatsGreenColor}}
               >
-                {item.label}
+                Books Read
               </p>
             </div>
           </div>
-        ))}
+
+          <div
+            className={`flex items-center gap-5 border p-5 rounded-xl`}
+            style={{backgroundColor: BACKGROUND.memberStatsBlueBG, borderColor: COLORS.memberStatsBlueColor}}
+          >
+            <div className={` p-2 w-12 h-12 flex justify-center items-center rounded-full`} style={{backgroundColor: COLORS.memberStatsBlueColor}}>
+              <img src={send} className="w-6 h-6" />
+            </div>
+            <div className="flex flex-col gap-2.5"> 
+              <p
+                className={`leading-9 text-xl md:text-3xl`}
+                style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsBlueColor}}
+              >
+                {totalMyRequest}
+              </p>
+              <p
+                className={` ${FONTSIZE[16]} leading-5`}
+                style={{...FONTWEIGHT[400], color: COLORS.memberStatsBlueColor}}
+              >
+                Total Requests
+              </p>
+            </div>
+          </div>
+
+          <div
+            className={`flex items-center gap-5 border p-5 rounded-xl`}
+            style={{backgroundColor: BACKGROUND.memberStatsPurpleBG, borderColor: COLORS.memberStatsPurpleColor}}
+          >
+            <div className={` p-2 w-12 h-12 flex justify-center items-center rounded-full`} style={{backgroundColor: COLORS.memberStatsPurpleColor}}>
+              <img src={profile} className="w-6 h-6" />
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <p
+                className={`leading-9 text-xl md:text-3xl`}
+                style={{ ...FONTWEIGHT[700], color: COLORS.memberStatsPurpleColor}}
+              >
+              {formattedDate}
+              </p>
+              <p
+                className={` ${FONTSIZE[16]} leading-5`}
+                style={{...FONTWEIGHT[400], color: COLORS.memberStatsPurpleColor}}
+                >
+                Member Since
+              </p>
+            </div>
+          </div>
+          
       </div>
    
   );

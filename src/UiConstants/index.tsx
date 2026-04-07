@@ -86,6 +86,12 @@ export const COLORS = {
   cancel_request: "#BD1414",
   fine:"#F9FAFB",
 
+  memberStatsGreenColor: "#00C950",
+  memberStatsBlueColor: "#2B7FFF",
+  memberStatsPurpleColor: "#AD46FF",
+
+
+
 };
 
 export const FONTS = {
@@ -465,6 +471,7 @@ export const BACKGROUND = {
   browse_books: "linear-gradient(90deg, #F8F5FF 0%, #DFECFF 100%)",
   bg_success: "linear-gradient(90deg, #EFFDF3 0%, #D6FBE7 100%)",
   bg_home: "#C6D2FF",
+  bg_library: "#F3E4FF",
   bg_home1:"#E1E7FF",
   bg_home_history: "#DBEAFE",
   bg_active: "#D0FFE2",
@@ -490,5 +497,11 @@ export const BACKGROUND = {
     "linear-gradient(0deg,rgba(0,0,0,0.1),rgba(0,0,0,0.1)),linear-gradient(90deg, #9810FA 0%,#155DFC 50%, #9810FA 100%)",
   main_bgheading: "linear-gradient(90deg,#FAF5FF 0%, #EFF6FF 100%)",
   bookdetail_pop: "linear-gradient(90deg, #EEFBF5 0%, #DEEDFD 100%)",
+
+  memberStatsGreenBG: "#DDFAE9",
+  memberStatsBlueBG: "#E1EEFF",
+  memberStatsPurpleBG: "#F6EDFF",
+
+  // memberstatsGreenBorder: ""
 
 };

@@ -1,8 +1,13 @@
 import React from 'react'
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import request1 from "../../assets/request1.png";
+import { useAppSelector } from '../../store/hooks';
 
 const RequesrHeader = () => {
+
+  const requests = useAppSelector((state) => state.recentRequests.data);
+  const myRequestCount = requests.length;
+
   return (
    
       <div
@@ -19,7 +24,7 @@ const RequesrHeader = () => {
             color: COLORS.black1,
           }}
         >
-          My Requests (4)
+          My Requests ({myRequestCount})
         </h2>
       </div>
     

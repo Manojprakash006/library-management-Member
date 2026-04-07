@@ -1,0 +1,36 @@
+export const API_END_POINTS = {
+
+  auth: {
+    register: "/library/members/auth/register",
+  },
+
+  dashboard: {
+    dashboardCards: "library/members/member-dashboard/stats",
+    footerStats: "/library/members/members/me",
+    overDueBooks: "library/members/member-dashboard/overdue-books",
+    recentRequest: "library/members/member-dashboard/recent-requests",
+    borrowedBooks: "/library/members/member-dashboard/borrowed-books"
+  },
+
+  browseBooks: {
+    browseBooks: "/library/books/books",
+    bookRequest: "/library/requests/requests",
+  },
+
+  myBooks: {
+    myBooks: "/library/members/member-dashboard/my-books",
+    renewBook: "/library/members/member-dashboard/renew-book",
+    writeReview: "/library/members/member-dashboard/submit-review",
+  },
+
+  history: {
+    memberHistory: "/library/members/member-history/history",
+    borrowAgain: "/library/members/member-history/request-again",
+  },
+
+  favourite: {
+    toggleFavouriteBooks: "/library/members/favourites/toggle",
+    getFavouriteBooks: "/library/members/favourites",
+  }
+
+}

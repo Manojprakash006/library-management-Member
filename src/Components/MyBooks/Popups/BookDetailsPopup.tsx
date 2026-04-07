@@ -1,16 +1,57 @@
 import bookcard from "../../../assets/bookcard.png";
 import close from "../../../assets/close.png";
+import { useAppSelector } from "../../../store/hooks";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 
 type Props = {
-  onClose: () => void;
+  book: any;
   onRenew: () => void;
+  onClose: () => void;
 };
 
-export default function BookDetailsPopup({ onClose, onRenew }: Props) {
+export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
+
+  const { borrowedBooks, loading, error } = useAppSelector((state) => state.borrowBooks);
+  
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>{error}</p>;
+
+    const formatDate = (date?: string) => {
+      if (!date) return "N/A";
+      return new Date(date).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+    };
+
+    const getDaysLeft = (dueDate: string) => {
+      const today = new Date();
+      const due = new Date(dueDate);
+
+      const todayOnly = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
+      );
+      const dueOnly = new Date(
+        due.getFullYear(),
+        due.getMonth(),
+        due.getDate()
+      );
+
+      const diffTime = dueOnly.getTime() - todayOnly.getTime();
+      return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    };
+
+    const daysLeft = getDaysLeft(book.dueDate);
+    const isOverdue = daysLeft < 0;
+    
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-3 sm:px-0">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
+
+        
         <div className="flex items-center justify-between bg-gray-100 px-5 py-4">
           <div className="flex items-center gap-3">
             <div
@@ -34,8 +75,8 @@ export default function BookDetailsPopup({ onClose, onRenew }: Props) {
 
         <div className="p-6 space-y-5">
           <div>
-            <h3 className="text-xl font-semibold">Design Patterns</h3>
-            <p className="text-sm text-gray-500">by Gang of Four</p>
+            <h3 className="text-xl font-semibold">{book?.bookId?.title}</h3>
+            <p className="text-sm text-gray-500">{book?.bookId?.author}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-y-5 gap-x-6 sm:gap-x-10 text-sm">
@@ -43,7 +84,7 @@ export default function BookDetailsPopup({ onClose, onRenew }: Props) {
               <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                 Issue ID
               </p>
-              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>ISS-089</p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>{book?._id}</p>
             </div>
 
             <div className="space-y-3">
@@ -51,7 +92,7 @@ export default function BookDetailsPopup({ onClose, onRenew }: Props) {
                 Issue Date
               </p>
               <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>
-                2024-01-15
+                {formatDate(book.issueDate)}
               </p>
             </div>
 
@@ -60,7 +101,7 @@ export default function BookDetailsPopup({ onClose, onRenew }: Props) {
                 ISBN
               </p>
               <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>
-                978-0201633610
+                {book?.bookId?.isbn}
               </p>
             </div>
 
@@ -68,14 +109,14 @@ export default function BookDetailsPopup({ onClose, onRenew }: Props) {
               <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                 Days Remaining
               </p>
-              <p style={{ ...FONTS.Filter, color: COLORS.green }}>7 days</p>
+              <p style={{ ...FONTS.Filter, color: COLORS.green }}>{daysLeft}</p>
             </div>
 
             <div className="space-y-3">
               <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                 Rack Location
               </p>
-              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>A-12</p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>{book?.bookId?.rackNumber}</p>
             </div>
 
             <div className="space-y-3">
@@ -90,7 +131,7 @@ export default function BookDetailsPopup({ onClose, onRenew }: Props) {
                   background: BACKGROUND.bg_home,
                 }}
               >
-                Home
+                {book?.issueType}
               </span>
             </div>
           </div>

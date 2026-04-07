@@ -1,8 +1,6 @@
-import { useState } from "react";
-import StatsCards from "../Components/BrowseBooks/statusCards";
+import { useEffect, useState } from "react";
 import BrowseHeader from "../Components/BrowseBooks/BrowseHeader";
 import BookGrid from "../Components/BrowseBooks/BookGrid";
-import UserStats from "../Components/BrowseBooks/UserStats";
 import BookDetailsPopup from "../Components/BrowseBooks/BookDetailsPopup";
 import RequestPopup from "../Components/BrowseBooks/RequestPopup";
 import SuccessPopup from "../Components/BrowseBooks/successPopup";
@@ -17,11 +15,8 @@ export default function BrowsePage() {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [requestedBook, setRequestedBook] = useState<string | null>(null);
 
-  
-
   return (
    <div className=" space-y-6  ">
-      <StatsCards />
 
       <BrowseHeader searchText={searchText} setSearchText={setSearchText} />
 
@@ -29,16 +24,13 @@ export default function BrowsePage() {
         onView={(book) => {
           setSelectedBook(book);
           setShowDetailsPopup(true);
-
-        
         }}
         onRequest={(book) => {
           setSelectedBook(book);
           setShowRequestPopup(true);
         }}
+        searchText={searchText}
       />
-
-      <UserStats />
 
       {showDetailsPopup && selectedBook && (
         <BookDetailsPopup

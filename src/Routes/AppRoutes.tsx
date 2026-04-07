@@ -11,14 +11,23 @@ import Requests from "../Pages/Request";
 // import Reservations from "../Pages/Reservation";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
+import ProtectedRoute from "../Components/ProtectedRoutes";
+import BrowsePage from "../Pages/BrowseBooks";
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<DashboardLayout />}>
-        <Route index element={<Dashboard />} />
-
-        <Route path="dashboard" element={<Dashboard />} />
+        <Route index element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } />
+        
+        <Route path="dashboard" element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>} />
 
         <Route path="profile" element={<ProfileDashboard />} />
         <Route path="books" element={<Books />} />

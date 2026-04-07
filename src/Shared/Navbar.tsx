@@ -8,6 +8,7 @@ import requestIcon from "../assets/clock.png";
 import userIcon from "../assets/profile.png";
 import historyIcon from "../assets/history.png";
 import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
+import { useAppSelector } from "../store/hooks";
 
 const navItems = [
   { name: "Dashboard", path: "/", icon: dashboardIcon },
@@ -18,20 +19,20 @@ const navItems = [
   { name: "History", path: "/history", icon: historyIcon },
 ];
 
-type Props = {
-  myBooksCount: number;
-  myRequestsCount: number;
-};
+const Navbar = () => {
 
-const Navbar = ({ myBooksCount, myRequestsCount }: Props) => {
+  const { borrowedBooks } = useAppSelector((state) => state.borrowBooks);
+  const requests = useAppSelector((state) => state.recentRequests.data);
+  
+  const totalMyBooks = borrowedBooks?.length || 0;
+  const totalMyRequest = requests?.length || 0;
+
   return (
     <div className="w-full py-2 sm:py-3 sticky top-0 z-50">
       <div className="w-full">
         <div
-          className="flex items-center  justify-around gap-2 sm:gap-4 lg:gap-8 
-             overflow-x-auto
-             whitespace-nowrap
-             rounded-full p-2 shadow-sm"
+          className="flex items-center justify-around gap-2 sm:gap-4 lg:gap-8 
+             overflow-x-auto whitespace-nowrap rounded-full p-2 shadow-sm"
           style={{ background: BACKGROUND.bg_white }}
         >
           {navItems.map((item) => (
@@ -75,16 +76,32 @@ const Navbar = ({ myBooksCount, myRequestsCount }: Props) => {
 
                   <span className="hidden sm:flex items-center gap-1">
                     {item.name}
-                    
 
                     {item.name === "My Books" && (
-                      <span className="text-xs">({myBooksCount})</span>
+                      <span
+                        className="text-xs"
+                        style={{
+                          ...FONTS.section_column2,
+                          color: isActive ? COLORS.white : COLORS.information_subhead,
+                        }}
+                      >
+                        ({totalMyBooks})
+                      </span>
                     )}
 
                     {item.name === "My Requests" && (
-                      <span className="text-xs">({myRequestsCount})</span>
+                      <span
+                        className="text-xs"
+                        style={{
+                          ...FONTS.section_column2,
+                          color: isActive ? COLORS.white : COLORS.information_subhead,
+                        }}
+                      >
+                        ({totalMyRequest})
+                      </span>
                     )}
                   </span>
+
                 </div>
               )}
             </NavLink>
