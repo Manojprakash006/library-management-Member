@@ -19,11 +19,8 @@ const DashboardTop = () => {
   return (
     <div className="   space-y-6  ">
 
-      <OverdueAlert 
-        showOverdue = {showOverdue}
-        onToggle = {() => setShowOverdue(!showOverdue)} />
+      <OverdueAlert />
 
-      {showOverdue && (
         <div className="transition-all duration-300">
           <OverdueSection
             onViewDetails={(book) => {
@@ -32,7 +29,6 @@ const DashboardTop = () => {
             }}
           />
         </div>
-      )}
 
 
       <RecentRequests />
