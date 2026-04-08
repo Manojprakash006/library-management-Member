@@ -17,7 +17,7 @@ export default function MyRequests() {
   const [showDecline, setShowDecline] = useState(false);
   const [selectedRequest, setSelectedRequest] = useState<any>(null);
 
-  const handleViewDetails = (req: any) => {
+  const handleViewDetails= (req: any) => {
     setSelectedRequest(req);
     setShowDetails(true);
   };

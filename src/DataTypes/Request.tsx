@@ -3,6 +3,7 @@ export interface Request {
   bookId: {
     title: string;
     author: string;
+    price?: number;
   };
   requestId: string;
   createdAt: string;

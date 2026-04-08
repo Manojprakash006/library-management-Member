@@ -8,6 +8,8 @@ interface Props {
 }
 
 const RequestDetailsPopup = ({ onClose,request }: Props) => {
+
+  console.log(request); 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -155,7 +157,7 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                {request.priority}
+                Price
               </p>
               <span
                 className="px-3 py-1  rounded-full  inline-block"
@@ -165,7 +167,7 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   background: BACKGROUND.bg_litepink3,
                 }}
               >
-                High
+                ₹{request.bookId.price ?? 0}
               </span>
             </div>
             <div className="space-y-3">
