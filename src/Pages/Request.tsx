@@ -15,6 +15,12 @@ export default function MyRequests() {
   const [showRejected, setShowRejected] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const [showDecline, setShowDecline] = useState(false);
+  const [selectedRequest, setSelectedRequest] = useState<any>(null);
+
+  const handleViewDetails= (req: any) => {
+    setSelectedRequest(req);
+    setShowDetails(true);
+  };
 
   return (
     <div className=" bg-white space-y-6">
@@ -22,7 +28,8 @@ export default function MyRequests() {
 
       <RequestCardsSection
         onCancel={() => setShowCancel(true)}
-        onViewDetails={() => setShowDetails(true)}
+       
+        onViewDetails={handleViewDetails}
         onViewRejected={() => setShowRejected(true)}
         onViewEmail={() => setShowEmail(true)}
         onViewDecline={() => setShowDecline(true)}
@@ -42,8 +49,13 @@ export default function MyRequests() {
         <CancelSuccessPopup onClose={() => setShowCancelSuccess(false)} />
       )}
 
-      {showDetails && (
-        <RequestDetailsPopup onClose={() => setShowDetails(false)} />
+      
+
+      {showDetails && selectedRequest && (
+        <RequestDetailsPopup
+          onClose={() => setShowDetails(false)}
+          request={selectedRequest}
+        />
       )}
 
       {showRejected && (

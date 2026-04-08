@@ -87,6 +87,7 @@ const DashboardLayout = () => {
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
                   Welcome back, {name.toUpperCase()}! 
+                  
                 </p>
               </div>
             </div>
