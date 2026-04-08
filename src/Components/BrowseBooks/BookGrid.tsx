@@ -1,5 +1,4 @@
 import heart from "../../assets/heart.png";
-
 import type { Book } from "../../DataTypes/type";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import whiteheart from "../../assets/whiteheart.png";
@@ -7,6 +6,7 @@ import star from "../../assets/star.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { fetchFavourites, toggleFavourite } from "../../features/favourites/thunks/favouriteThunk";
 import { jwtDecode } from "jwt-decode";
+import star1 from '../../assets/star1.png';
 
 interface Props {
   onView: (book: Book) => void;
@@ -92,12 +92,29 @@ const BookGrid = ({
                 </p>
               </div>
 
-              <img
-                src={isFavourite(book._id) ? heart : whiteheart}
-                alt="heart"
-                className="w-6 h-6 cursor-pointer"
-                onClick={() => handleToggleFavourite(book)}
-              />
+              <div className="flex gap-3">
+                <p className="text-sm">
+                  <span
+                    style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
+                  >
+                    {book.available} available
+                  </span>
+                  <span
+                    className="ml-1"
+                    style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
+                  >
+                    of {book.quantity}
+                  </span>
+                </p>
+
+                <img
+                  src={isFavourite(book._id) ? heart : whiteheart}
+                  alt="heart"
+                  className="w-6 h-6 cursor-pointer"
+                  onClick={() => handleToggleFavourite(book)}
+                />
+              </div>
+
             </div>
 
             <div className="flex items-center mt-2">
@@ -128,19 +145,7 @@ const BookGrid = ({
             </div>
 
             <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <p className="text-sm">
-                <span
-                  style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
-                >
-                  {book.available} available
-                </span>
-                <span
-                  className="ml-1"
-                  style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
-                >
-                  of {book.quantity}
-                </span>
-              </p>
+              
 
               {!isFavouritePage && (
                 <div className="flex gap-3 w-full sm:w-auto">
@@ -160,6 +165,24 @@ const BookGrid = ({
                   >
                     Request Book
                   </button>
+
+                  <div className="flex items-center mt-2">
+                    {[...Array(5)].map((_, i) => (
+                      <img
+                        key={i}
+                        src={i < Math.round(book.avgRating || 0) ? star : star1}
+                        className="w-4 h-4"
+                      />
+                    ))}
+
+                    <span
+                      className="ml-2 text-sm"
+                      style={{ color: COLORS.close }}
+                    >
+                      {book.avgRating || 0} ({book.totalReviews || 0})
+                    </span>
+                  </div>
+
                 </div>
               )}
             </div>
