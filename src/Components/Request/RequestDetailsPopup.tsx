@@ -1,12 +1,13 @@
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import clockwhite from "../../assets/clock white.png";
 import close from "../../assets/close.png";
-
+import type  { Request } from "../../DataTypes/Request";
 interface Props {
   onClose: () => void;
+  request:Request;
 }
 
-const RequestDetailsPopup = ({ onClose }: Props) => {
+const RequestDetailsPopup = ({ onClose,request }: Props) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -21,7 +22,6 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
               <img src={clockwhite} alt="icon" className="w-4 h-4" />
             </div>
             <h2
-             
               style={{
                 ...FONTS.page_heading,
                 color: COLORS.black1,
@@ -31,10 +31,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
             </h2>
           </div>
 
-          <button
-            onClick={onClose}
-            className="text-gray-500 "
-          >
+          <button onClick={onClose} className="text-gray-500 ">
             <img src={close} alt="close" className="w-4 h-4" />
           </button>
         </div>
@@ -48,7 +45,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
                 color: COLORS.black1,
               }}
             >
-              Clean Code
+              {request.bookId.title}
             </h3>
             <p
               style={{
@@ -56,7 +53,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
                 color: COLORS.sub_head,
               }}
             >
-              by Robert C. Martin
+              by {request.bookId.author}
             </p>
           </div>
 
@@ -68,16 +65,14 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                Request ID
+                {request.requestId}
               </p>
               <p
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.black1,
                 }}
-              >
-                REQ-142
-              </p>
+              ></p>
             </div>
             <div className="space-y-3">
               <p
@@ -86,16 +81,14 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                Request Date
+                {new Date(request.createdAt).toLocaleDateString("en-GB")}
               </p>
               <p
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.black1,
                 }}
-              >
-                2024-01-26
-              </p>
+              ></p>
             </div>
             <div className="space-y-3">
               <p
@@ -133,7 +126,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
                   background: BACKGROUND.bg_lightgreen1,
                 }}
               >
-                Approved
+                {request.status}
               </span>
             </div>
             <div className="space-y-3">
@@ -162,7 +155,7 @@ const RequestDetailsPopup = ({ onClose }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                Priority
+                {request.priority}
               </p>
               <span
                 className="px-3 py-1  rounded-full  inline-block"

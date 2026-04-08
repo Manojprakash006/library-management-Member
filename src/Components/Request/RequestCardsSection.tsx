@@ -1,9 +1,11 @@
 import { useAppSelector } from "../../store/hooks";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import type { Request } from "../../DataTypes/Request";
 
 interface Props {
   onCancel: () => void;
-  onViewDetails: () => void;
+  
+  onViewDetails: (req: Request) => void;
   onViewRejected: () => void;
   onViewEmail: () => void;
   onViewDecline: () => void;
@@ -95,8 +97,6 @@ const RequestCardsSection = ({
             </div>
 
             <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-              
-
               {req.status.toLowerCase() === "pending" && (
                 <button
                   onClick={onCancel}
@@ -112,7 +112,7 @@ const RequestCardsSection = ({
               )}
 
               <button
-                onClick={onViewDetails}
+                onClick={() => onViewDetails(req)}
                 className="px-3 py-1.5  rounded-lg  shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
                 style={{
                   ...FONTS.section_column2,
