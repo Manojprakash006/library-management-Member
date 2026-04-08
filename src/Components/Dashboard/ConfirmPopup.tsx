@@ -6,24 +6,23 @@ import { useAppSelector } from "../../store/hooks";
 interface Props {
   book: any
   onClose: () => void;
+  onBack: () => void;
   onConfirm: (data: any) => void;
   damageType: "damaged" | "lost" | null;
+  paymentData: any;
 }
 
 
-const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book}) => {
+const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType , paymentData, book}) => {
 
   const { name, email, memberSince, phone, address, memberId, booksRead, memId } = useAppSelector(
         (state) => state.member.footerStats);
 
   const memberYear = memberSince? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric"}) : "--";
 
-  const finePerDay = 10;
-  const totalFine = book.overDue * finePerDay;
-
-  const bookAmount = damageType === 'lost'? book?.bookId?.price : damageType === 'damaged'?
-    Math.floor(book?.bookId?.price*0.5) : 0;
-  const totalAmount = bookAmount + totalFine;
+  const totalFine = paymentData?.fine || 0;
+  const bookAmount = paymentData?.bookAmount || 0;
+  const totalAmount = paymentData?.totalAmount || totalFine;
 
   const logData = {
     issueId: book._id,
@@ -47,7 +46,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book})
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div
         className="bg-white w-full max-w-2xl rounded-lg border-b border-b-[#99A1AF]
- flex flex-col max-h-[60vh]"
+ flex flex-col max-h-[85vh]"
       >
         <div className="flex items-center justify-between px-5 py-3 border-b border-[#99A1AF]">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
@@ -348,7 +347,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book})
                     color: COLORS.black1,
                   }}
                 >
-                  {damageType === "lost" ? "Lost" : "Damaged"}
+                  {damageType === "lost" ? "Lost" : damageType === "damaged" ? "Damaged" : "Overdue"}
                 </span>
               </div>
               <div className="flex justify-between px-3 py-3  border-b border-b-[#90A1B9]">
@@ -358,7 +357,8 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book})
                     color: COLORS.gray3,
                   }}
                 >
-                  {damageType === 'lost' ? 'Lost Book Amount' : 'Damage Book Amount'}
+                  { damageType === 'lost' ? 'Lost Book Amount' : 
+                    damageType === 'damaged' ? 'Damaged Book Amount' : 'Book Amount'}
                 </span>
                 <span
                   style={{
@@ -410,17 +410,25 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, damageType , book})
           </div>
         </div>
 
-        <div className="text-center px-6 py-4 ">
+        <div className="flex justify-between px-6 py-4 ">
+          <button onClick={onBack}
+            className="px-6 py-2 text-xs rounded-md border cursor-pointer"
+            style={{...FONTS.requestbutton,
+              color: COLORS.black,
+              borderColor: COLORS.gray,
+            }}>
+            Go Back
+          </button>
           <button
             onClick = {() => { onConfirm(logData)}}
-            className="px-6 py-2 text-xs rounded-md"
+            className="px-6 py-2 text-xs rounded-md cursor-pointer"
             style={{
               ...FONTS.requestbutton,
               background: COLORS.red,
               color: COLORS.white,
             }}
           >
-            Confirm & Submit
+            Pay & Submit
           </button>
         </div>
       </div>

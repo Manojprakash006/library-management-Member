@@ -4,30 +4,36 @@ import close from "../../assets/close.png";
 import warningicon from "../../assets/warningicon.png";
 import damage from "../../assets/damage.png";
 import { useState } from "react";
-import { useAppSelector } from "../../store/hooks";
-
 
 interface Props {
   book: any
   onClose: () => void;
-  onProcess: (type: "damaged" | "lost") => void;
+  onProcess: (data: {
+    type: "damaged" | "lost" | null;
+    fine: number;
+    bookAmount: number;
+    totalAmount: number;
+  }) => void;
 }
 
 const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
 
-  const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
-  const overdueBooks = useAppSelector((state) => state.overDueBooks.data);
   const finePerDay = 10;
   const totalFine = book.overDue * finePerDay;
 
-  const [selectedType, setSelectedType] = useState<"damaged" | "lost" | null>(
-    null,
-  );
-  // console.log("book :", book);
+  const [selectedType, setSelectedType] = useState<"damaged" | "lost" | null>( null );
+
+  const handleReset = () => {
+    setSelectedType(null);
+  }
+
+  const bookAmount = selectedType === "lost" ? book?.bookId?.price : selectedType === "damaged"
+    ? Math.floor(book?.bookId?.price * 0.5) : 0;
+  const totalAmount = totalFine + bookAmount;
   
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[70vh]">
+      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[85vh]">
         <div className="flex items-center justify-between px-5 py-3 border-b">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
             Book Details
@@ -84,7 +90,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                     color: COLORS.alertoverduesub_popup,
                   }}
                 >
-                  Overdue by {book.overDue} days. Current Fine: ₹{totalFine} (₹10 per day)
+                  Overdue by {book.overDue} days. Current Fine: <span className="text-2xl">₹{totalFine} </span>(₹10 per day)
                 </p>
               </div>
             </div>
@@ -364,42 +370,41 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                 <span>₹{selectedType === 'lost' ? book?.bookId?.price : selectedType === 'damaged' ?
                   Math.floor(book?.bookId?.price*0.5) : 0}</span>
               </p>
-              <p className="flex justify-between mt-1">
+              <p className="flex justify-between mt-2"
+                style={{ ...FONTS.section_column1 }}>
                 <span>Fine Amount (₹) :</span>
-                <span>₹{totalFine}</span>
+                <span className="text-2xl">₹{totalFine}</span>
               </p>
             </div>
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 px-6 py-4 bg-white">
+        <div className="flex justify-between gap-3 px-6 py-4 bg-white">
           <button
-            onClick={onClose}
-            className="px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF]"
-            style={{ ...FONTS.close, color: COLORS.close }}
-          >
-            Close
+            onClick={handleReset}
+              className="px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF] bg-blue-500  text-white"
+              style={{ ...FONTS.close}}>
+                Reset
           </button>
 
-          <button
-            disabled={!selectedType}
-            onClick={() => {
-              if (selectedType) {
-                onProcess(selectedType);
-              }
-            }}
-            className={`px-5 py-2 rounded-md text-white transition-all duration-200
-    ${
-      selectedType === "lost"
-        ? "bg-red-600 "
-        : selectedType === "damaged"
-          ? "bg-yellow-500 "
-          : "bg-gray-400 cursor-not-allowed"
-    }
-  `}
-          >
-            Proceed
-          </button>
+          <div className="flex gap-3">
+            <button
+              onClick={onClose}
+              className="px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF]"
+              style={{ ...FONTS.close, color: COLORS.close }}
+            >
+              Close
+            </button>
+
+            <button
+              onClick={() => {
+                onProcess({ type: selectedType, fine: totalFine, bookAmount, totalAmount });
+              }}
+              className={`px-5 py-2 rounded-md text-white transition-all duration-200 bg-gray-600`}
+            >
+              Proceed
+            </button>
+          </div>
         </div>
       </div>
     </div>
