@@ -14,9 +14,6 @@ interface Props {
 const RequestCardsSection = ({
   onCancel,
   onViewDetails,
-  onViewRejected,
-  onViewEmail,
-  onViewDecline,
 }: Props) => {
 
   const requests = useAppSelector((state) => state.recentRequests.data);

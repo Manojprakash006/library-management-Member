@@ -45,7 +45,6 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
     };
 
     const daysLeft = getDaysLeft(book.dueDate);
-    const isOverdue = daysLeft < 0;
     
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-3 sm:px-0">
@@ -74,9 +73,12 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
         </div>
 
         <div className="p-6 space-y-5">
-          <div>
-            <h3 className="text-xl font-semibold">{book?.bookId?.title}</h3>
-            <p className="text-sm text-gray-500">{book?.bookId?.author}</p>
+          <div className="flex gap-x-22">
+            <div>
+              <h3 className="text-xl font-semibold">{book?.bookId?.title}</h3>
+              <p className="text-sm text-gray-500">{book?.bookId?.author}</p>
+            </div>
+
           </div>
 
           <div className="grid grid-cols-2 gap-y-5 gap-x-6 sm:gap-x-10 text-sm">
