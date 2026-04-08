@@ -20,7 +20,7 @@ export const API_END_POINTS = {
   myBooks: {
     myBooks: "/library/members/member-dashboard/my-books",
     renewBook: "/library/members/member-dashboard/renew-book",
-    writeReview: "/library/members/member-dashboard/submit-review",
+    writeReview: "/library/books/books/reviews",
   },
 
   history: {

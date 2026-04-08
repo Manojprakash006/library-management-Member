@@ -1,44 +1,37 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchRenewBooksData } from "../../../features/myBooks/thunks/renewBooksThunk";
+import { fetchBooksData } from "../../../features/myBooks/thunks/myBooksThunk";
 
-interface RenewState {
+interface MyBooksState {
+  data: any[];
   loading: boolean;
-  success: boolean;
-  error: string | null;
+  error: any;
 }
 
-const initialState: RenewState = {
+const initialState: MyBooksState = {
+  data: [],
   loading: false,
-  success: false,
   error: null,
 };
 
-const renewBooksSlice = createSlice({
-  name: "renewBooks",
+const myBooksSlice = createSlice({
+  name: "myBooks",
   initialState,
-  reducers: {
-    resetRenewState: (state) => {
-      state.loading = false;
-      state.success = false;
-      state.error = null;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchRenewBooksData.pending, (state) => {
+      .addCase(fetchBooksData.pending, (state) => {
         state.loading = true;
-        state.success = false;
+        state.error = null;
       })
-      .addCase(fetchRenewBooksData.fulfilled, (state) => {
+      .addCase(fetchBooksData.fulfilled, (state, action) => {
         state.loading = false;
-        state.success = true;
+        state.data = action.payload;
       })
-      .addCase(fetchRenewBooksData.rejected, (state, action) => {
+      .addCase(fetchBooksData.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload as string;
+        state.error = action.payload;
       });
   },
 });
 
-export const { resetRenewState } = renewBooksSlice.actions;
-export default renewBooksSlice.reducer;
+export default myBooksSlice.reducer;

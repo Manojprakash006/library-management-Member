@@ -27,7 +27,7 @@ export default function OverdueViewDetailsPopup({ onClose }: Props) {
       
         <div className="p-6 space-y-4 text-sm">
           <h3 style={{ ...FONTS.section_head, color: COLORS.black1 }}>
-            You Don't Know JS
+            You Don't Know JSad
           </h3>
 
           <div className="flex items-start gap-3 border border-red-300 bg-red-50 rounded-md p-3">

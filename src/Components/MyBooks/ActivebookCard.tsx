@@ -1,20 +1,17 @@
-import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { FONTS, BACKGROUND } from "../../UiConstants";
 import review from "../../assets/review.png";
 import warningicon from "../../assets/warningicon.png";
-import { useAppSelector } from "../../store/hooks";
 
 type Props = {
+  books: any[];
   onRenew: (book: any) => void;
   onView: (book: any) => void;
   onReview: (book: any) => void;
   onPayFine: (book: any) => void;
 };
 
-function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
-  const { borrowedBooks, loading } = useAppSelector(
-    (state) => state.borrowBooks
-  );
-
+function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
+  
   const getDaysLeft = (dueDate: string) => {
     const today = new Date();
     const due = new Date(dueDate);
@@ -43,13 +40,17 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
     });
   };
 
-  if (loading) return <p>Loading Books...</p>;
+  if(!books || books.length === 0) {
+    return <p className="text-gray-500 text-center">No Books found</p>;
+  }
 
   return (
     <div className="space-y-4">
-      {borrowedBooks.map((book, index) => {
+      {books.map((book) => {
+
         const daysLeft = getDaysLeft(book.dueDate);
         const isOverdue = daysLeft < 0;
+        const fine = book.daysOverdue > 0 ? book.daysOverdue* 10 : 0;
 
         const location =
           book.issueType === "Reading Inside Library"
@@ -61,9 +62,10 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
             ? "bg-[#C6D2FF] text-[#3F27FC]"
             : "bg-[#F3E4FF] text-[#9810FA]";
 
+
         return (
           <div
-            key={index}
+            key={book._id}
             className="rounded-xl p-4 space-y-4 shadow-[inset_0_0_4px_#00000040]"
             style={{ background: BACKGROUND.bg_litegray }}
           >
@@ -71,7 +73,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 style={FONTS.section_head}>
-                    {book.bookId.title}
+                    {book.bookId?.title}
                   </h2>
 
                   <span className={`px-3 py-1 rounded-full ${locationStyles}`}>
@@ -103,12 +105,12 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
                   )}
 
                   <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full">
-                    Fine ₹{book.fine}
+                    Fine ₹{fine}
                   </span>
                 </div>
 
                 <p style={FONTS.section_column2}>
-                  by {book.bookId.author}
+                  by {book.bookId?.author}
                 </p>
               </div>
 
@@ -135,7 +137,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
                       onClick={() => onPayFine(book)}
                       className="px-4 py-2 bg-red-600 text-white rounded-lg"
                     >
-                      Pay Fine ₹{book.fine}
+                      Pay Fine ₹{fine}
                     </button>
 
                     <button
@@ -157,7 +159,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
                     Book Overdue!
                   </p>
                   <p className="text-red-500 text-sm">
-                    Please return immediately. Fine: ₹{book.fine}
+                    Please return immediately. Fine: ₹{fine}
                   </p>
                 </div>
               </div>
@@ -184,7 +186,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
               {isOverdue && (
                 <div>
                   <p>Rack</p>
-                  <p>{book.bookId.rackNumber}</p>
+                  <p>{book.bookId?.rackNumber || "N/A"}</p>
                 </div>
               )}
             </div>
