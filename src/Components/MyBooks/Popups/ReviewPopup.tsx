@@ -1,18 +1,19 @@
 import review from "../../../assets/review.png";
 import close from "../../../assets/close.png";
 import book2 from "../../../assets/book2.png";
-import success from "../../../assets/success.png";
 import whitestar from "../../../assets/whitestar.png";
 import reviewStar from "../../../assets/star.png";
 import send from "../../../assets/send.png";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
+import { useEffect, useState } from "react";
 
 type Props = {
   book: any;
   rating: number;
   setRating: (value: number) => void;
   onClose: () => void;
-  onSubmit: () => void;
+  onSubmit: (data: any) => void;
+  loading?: boolean;
 };
 
 export default function ReviewPopup({
@@ -20,7 +21,22 @@ export default function ReviewPopup({
   setRating,
   onClose,
   onSubmit,
+  loading,
+  book,
 }: Props) {
+
+  const [title, setTitle] = useState("");
+  const [reviewText, setReviewText] = useState("");
+  const [recommended, setRecommended] = useState(false);
+
+  useEffect(() => {
+    if(!loading) {
+      setTitle("");
+      setReviewText("");
+      setRecommended(false);
+    }
+  }, [loading]);
+
   return (
    
 
@@ -85,10 +101,10 @@ export default function ReviewPopup({
                   color: COLORS.black1,
                 }}
               >
-                Design Patterns
+                {typeof book.bookId === "string" ? "Book" : book.bookId.title || "No Title"}
               </p>
-              <p className="text-xs text-gray-500">Gang of Four</p>
-              <p className="text-xs text-gray-400">Issue Date: 2024-01-15</p>
+              <p className="text-xs text-gray-500">{book?.bookId?.author || "Unknown"}</p>
+              <p className="text-xs text-gray-400">Issue Date: { book?.issueDate? new Date(book.issueDate).toISOString().split("T")[0] : "N/A"}</p>
             </div>
           </div>
 
@@ -136,6 +152,8 @@ export default function ReviewPopup({
             </p>
             <input
               type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
               placeholder="Sum up your experience in a few words..."
               className="w-full shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
@@ -153,6 +171,8 @@ export default function ReviewPopup({
             </p>
             <textarea
               rows={4}
+              value={reviewText}
+              onChange={(e) => setReviewText(e.target.value)}
               placeholder="What did you think about this book? Share your honest opinion to help other readers..."
               className="w-full shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
             />
@@ -168,7 +188,11 @@ export default function ReviewPopup({
           </div>
 
           <div className="flex items-start gap-2">
-            <input type="checkbox" className="mt-1" />
+            <input 
+              type="checkbox" 
+              className="mt-1"
+              checked = {recommended}
+              onChange={(e) => setRecommended(e.target.checked)} />
             <div>
               <p
                 className="text-sm font-medium"
@@ -226,7 +250,13 @@ export default function ReviewPopup({
             Cancel
           </button>
           <button
-            onClick={onSubmit}
+            disabled = {loading}
+            onClick={() => onSubmit({
+              rating,
+              reviewTitle: title,
+              review: reviewText,
+              recommended,
+            })}
             className="w-1/2  hover:bg-blue-700  rounded-lg py-2 flex items-center justify-center gap-2  transition-colors"
             style={{
               ...FONTS.Request,
@@ -234,8 +264,8 @@ export default function ReviewPopup({
               background: BACKGROUND.bg_purple,
             }}
           >
-            <img src={send} alt="renew" className="w-4 h-4" />
-            submit Renewal
+            <img src={send} alt="review" className="w-4 h-4" />
+            {loading? "Submitting..." : "Submit Review"}
           </button>
         </div>
       </div>

@@ -49,7 +49,7 @@ export default function OverdueDetailsPopup({ onClose, onPayFine }: Props) {
                 color: COLORS.black1,
               }}
             >
-              You Don't Know JS
+              You Don't Know JSaldkfcna;s23907132-
             </h1>
             <p
               className="font-medium text-gray-400 text-sm"

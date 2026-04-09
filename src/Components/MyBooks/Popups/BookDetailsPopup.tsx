@@ -74,9 +74,12 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
         </div>
 
         <div className="p-6 space-y-5">
-          <div>
-            <h3 className="text-xl font-semibold">{book?.bookId?.title}</h3>
-            <p className="text-sm text-gray-500">{book?.bookId?.author}</p>
+          <div className="flex gap-x-22">
+            <div>
+              <h3 className="text-xl font-semibold">{book?.bookId?.title}</h3>
+              <p className="text-sm text-gray-500">{book?.bookId?.author}</p>
+            </div>
+
           </div>
 
           <div className="grid grid-cols-2 gap-y-5 gap-x-6 sm:gap-x-10 text-sm">
@@ -147,11 +150,11 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
 
           <button
             onClick={onRenew}
-            className="w-1/2 text-white rounded-lg py-2"
-            style={{
-              ...FONTS.Request,
-              background: BACKGROUND.bg_blue,
-            }}
+            disabled = {isOverdue}
+            className= {`w-1/2 text-white rounded-lg py-2 ${
+              isOverdue? "bg-gray-500 text-gray-500 cursor-not-allowed" : "text-white"
+            }`}
+            style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
           >
             Renew Book
           </button>

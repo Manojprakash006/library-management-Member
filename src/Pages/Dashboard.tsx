@@ -12,7 +12,6 @@ const DashboardTop = () => {
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [showDamagePopup, setShowDamagePopup] = useState(false);
   const [showFinalConfirm, setShowFinalConfirm] = useState(false);
-  const [showOverdue, setShowOverdue] = useState(false);
   const [selectedBook, setSelectedBook] = useState<any>(null);
   const [paymentData, setPaymentData] = useState<any>(null);
 

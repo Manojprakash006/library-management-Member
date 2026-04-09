@@ -1,20 +1,17 @@
-import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import { FONTS, BACKGROUND } from "../../UiConstants";
 import review from "../../assets/review.png";
 import warningicon from "../../assets/warningicon.png";
-import { useAppSelector } from "../../store/hooks";
 
 type Props = {
+  books: any[];
   onRenew: (book: any) => void;
   onView: (book: any) => void;
   onReview: (book: any) => void;
   onPayFine: (book: any) => void;
 };
 
-function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
-  const { borrowedBooks, loading } = useAppSelector(
-    (state) => state.borrowBooks
-  );
-
+function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
+  
   const getDaysLeft = (dueDate: string) => {
     const today = new Date();
     const due = new Date(dueDate);
@@ -43,27 +40,30 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
     });
   };
 
-  if (loading) return <p>Loading Books...</p>;
+  if(!books || books.length === 0) {
+    return <p className="text-gray-500 text-center">No Books found</p>;
+  }
 
   return (
     <div className="space-y-4">
-      {borrowedBooks.map((book, index) => {
+      {books.filter((book) => book.status !== "Returned").map((book) => {
+
+        const isTakingHome = book.issueType === "Taking Home";
         const daysLeft = getDaysLeft(book.dueDate);
-        const isOverdue = daysLeft < 0;
+        const isOverdue = isTakingHome && daysLeft < 0;
+        const fine = isTakingHome && book.daysOverdue > 0 ? book.daysOverdue * 10 : 0;
+        const isReturned = book.status === "Returned";
 
         const location =
-          book.issueType === "Reading Inside Library"
-            ? "In-Library"
+          book.issueType === "Reading Inside Library" ? "In-Library"
             : "Home";
 
-        const locationStyles =
-          location === "In-Library"
-            ? "bg-[#C6D2FF] text-[#3F27FC]"
+        const locationStyles = location === "In-Library" ? "bg-[#C6D2FF] text-[#3F27FC]"
             : "bg-[#F3E4FF] text-[#9810FA]";
 
         return (
           <div
-            key={index}
+            key={book._id}
             className="rounded-xl p-4 space-y-4 shadow-[inset_0_0_4px_#00000040]"
             style={{ background: BACKGROUND.bg_litegray }}
           >
@@ -71,81 +71,80 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 style={FONTS.section_head}>
-                    {book.bookId.title}
+                    {book.bookId?.title}
                   </h2>
 
                   <span className={`px-3 py-1 rounded-full ${locationStyles}`}>
                     {location}
                   </span>
 
-                  {!isOverdue ? (
-                    <>
-                      <span className="px-3 py-1 bg-green-100 text-green-600 rounded-full">
-                        {book.status}
-                      </span>
-
-                      <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full">
-                        {daysLeft > 0
-                          ? `${daysLeft} days left`
-                          : "⚠️ Due today"}
-                      </span>
-                    </>
+                  {isReturned ? (
+                    <span className="px-3 py-1 bg-gray-200 text-gray-600 rounded-full">
+                      Returned
+                    </span>
+                  ) : !isOverdue ? (
+                    <span className="px-3 py-1 bg-green-100 text-green-600 rounded-full">
+                      Active
+                    </span>
                   ) : (
-                    <>
-                      <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full">
-                        Overdue
-                      </span>
-
-                      <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full">
-                        {Math.abs(daysLeft)} days overdue
-                      </span>
-                    </>
+                    <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full">
+                      Overdue
+                    </span>
                   )}
 
-                  <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full">
-                    Fine ₹{book.fine}
-                  </span>
+                  {!isReturned && isTakingHome && (
+                    <span
+                      className={`px-3 py-1 rounded-full ${
+                        isOverdue
+                          ? "bg-red-100 text-red-600"
+                          : "bg-blue-100 text-blue-600"
+                      }`}
+                    >
+                      {isOverdue
+                        ? `${Math.abs(daysLeft)} days overdue`
+                        : daysLeft > 0
+                        ? `${daysLeft} days left`
+                        : "⚠️ Due today"}
+                    </span>
+                  )}
+
+                  {isTakingHome && (
+                    <span className="px-3 py-1 bg-red-100 text-red-600 rounded-full">
+                      Fine ₹{fine}
+                    </span>
+                  )}
                 </div>
 
                 <p style={FONTS.section_column2}>
-                  by {book.bookId.author}
+                  by {book.bookId?.author}
                 </p>
               </div>
 
               <div className="flex gap-2">
-                {!isOverdue ? (
-                  <>
-                    <button
-                      onClick={() => onRenew(book)}
-                      className="px-4 py-2 bg-blue-600 text-white rounded-lg"
-                    >
-                      Renew
-                    </button>
-
-                    <button
-                      onClick={() => onView(book)}
-                      className="px-4 py-2 rounded-lg shadow"
-                    >
-                      View Details
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => onPayFine(book)}
-                      className="px-4 py-2 bg-red-600 text-white rounded-lg"
-                    >
-                      Pay Fine ₹{book.fine}
-                    </button>
-
-                    <button
-                      onClick={() => onView(book)}
-                      className="px-4 py-2 rounded-lg shadow"
-                    >
-                      View Details
-                    </button>
-                  </>
+                {!isReturned && !isOverdue && (
+                  <button
+                    onClick={() => onRenew(book)}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+                  >
+                    Renew
+                  </button>
                 )}
+
+                {!isReturned && isOverdue && (
+                  <button
+                    onClick={() => onPayFine(book)}
+                    className="px-4 py-2 bg-red-600 text-white rounded-lg"
+                  >
+                    Pay Fine ₹{fine}
+                  </button>
+                )}
+
+                <button
+                  onClick={() => onView(book)}
+                  className="px-4 py-2 rounded-lg shadow"
+                >
+                  View Details
+                </button>
               </div>
             </div>
 
@@ -157,7 +156,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
                     Book Overdue!
                   </p>
                   <p className="text-red-500 text-sm">
-                    Please return immediately. Fine: ₹{book.fine}
+                    Please return immediately. Fine: ₹{fine}
                   </p>
                 </div>
               </div>
@@ -181,10 +180,10 @@ function BookCard({ onRenew, onView, onReview, onPayFine }: Props) {
                 </p>
               </div>
 
-              {isOverdue && (
+              {(
                 <div>
                   <p>Rack</p>
-                  <p>{book.bookId.rackNumber}</p>
+                  <p>{book.bookId?.rackNumber || "N/A"}</p>
                 </div>
               )}
             </div>
