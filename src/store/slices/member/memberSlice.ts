@@ -13,6 +13,8 @@ interface MemberState {
     memberSince: string;
     loading: boolean;
     memId: string;
+    paidFines: number;
+    fineHistory: any[];
   };
 }
 
@@ -27,6 +29,8 @@ const initialState: MemberState = {
     totalRequests: 0,
     memberSince: "",
     memId: "",
+    paidFines: 0,
+    fineHistory: [],
     loading: false,
   },
 };
@@ -37,7 +41,7 @@ const memberSlice = createSlice({
   reducers: {},
 
   extraReducers: (builder) => {
-    
+
     builder
       .addCase(fetchFooterStats.pending, (state) => {
         state.footerStats.loading = true;
@@ -53,6 +57,8 @@ const memberSlice = createSlice({
         state.footerStats.totalRequests = action.payload.totalRequests;
         state.footerStats.memberSince = action.payload.memberSince;
         state.footerStats.memId = action.payload.memId;
+        state.footerStats.paidFines = action.payload.paidFines || 0;
+        state.footerStats.fineHistory = action.payload.fineHistory || [];
       })
       .addCase(fetchFooterStats.rejected, (state) => {
         state.footerStats.loading = false;

@@ -36,30 +36,30 @@ import { useNavigate } from "react-router-dom";
 
 const ProfileDashboard = () => {
 
-  
+
   const dispatch = useAppDispatch();
-  
-    const { name, email, memberSince, phone, address, memberId, booksRead, memId } = useAppSelector(
-      (state) => state.member.footerStats);
 
-    const { dashboardStats } = useAppSelector((state) => state.dashboard);
-  
-    useEffect(() => {
-      dispatch(fetchFooterStats());
-    }, [dispatch]);
+  const { name, email, memberSince, phone, address, memberId, booksRead, memId, paidFines, fineHistory } = useAppSelector(
+    (state) => state.member.footerStats);
 
-  const formattedDate = memberSince? new Date(memberSince).toLocaleDateString("en-US", {
-        month: "short",
-        year: "numeric",
-      }) : "--";
+  const { dashboardStats } = useAppSelector((state) => state.dashboard);
 
-  const memberYear = memberSince? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric"}) : "--";
+  useEffect(() => {
+    dispatch(fetchFooterStats());
+  }, [dispatch]);
+
+  const formattedDate = memberSince ? new Date(memberSince).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  }) : "--";
+
+  const memberYear = memberSince ? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric" }) : "--";
 
   const goal = 20;
-  const progressPercentage = (booksRead / goal)*100;
+  const progressPercentage = (booksRead / goal) * 100;
   const remainingBooks = goal - booksRead;
   const isCompletedGoal = booksRead >= goal;
-  
+
   const getInitials = (name: string) => {
     if (!name) return "";
 
@@ -85,7 +85,7 @@ const ProfileDashboard = () => {
   const myRequestAccess = () => {
     navigate("/requests");
   }
-  
+
   const statsData = [
     {
       id: 1,
@@ -110,10 +110,10 @@ const ProfileDashboard = () => {
     },
     {
       id: 4,
-      title: "Avg Rating Given",
-      value: "4.5",
-      icon: whitestar,
-      gradient: "bg-gradient-to-br from-[#FF6900] to-[#F54900]",
+      title: "Total Fines Paid",
+      value: `₹${paidFines || 0}`,
+      icon: whitedoller,
+      gradient: "bg-gradient-to-br from-[#FF3B30] to-[#C40000]",
     },
   ];
 
@@ -272,7 +272,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
 
-      
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {statsData.map((item) => (
           <div
@@ -408,7 +408,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                 {memId}
+                  {memId}
                 </p>
               </div>
 
@@ -420,8 +420,8 @@ const ProfileDashboard = () => {
               >
                 <div className="flex gap-2 items-center">
                   <div className="flex items-center justify-center gap-2 mb-2 bg-[#00A63E] w-8 h-8 rounded">
-                  <img src={emailIcon} className="w-4 h-4" />
-                </div>
+                    <img src={emailIcon} className="w-4 h-4" />
+                  </div>
                   <p
                     style={{
                       ...FONTS.overdue_btn,
@@ -449,17 +449,17 @@ const ProfileDashboard = () => {
                 }}
               >
                 <div className="flex gap-2">
-                    <div className="flex items-center justify-center gap-2 mb-2 rounded w-8 h-8 bg-[#F54900]">
+                  <div className="flex items-center justify-center gap-2 mb-2 rounded w-8 h-8 bg-[#F54900]">
                     <img src={phoneIcon} className="w-4 h-4" />
                   </div>
-                    <p
-                      style={{
-                        ...FONTS.overdue_btn,
-                        color: COLORS.brown,
-                      }}
-                    >
-                      PHONE NUMBER
-                    </p>
+                  <p
+                    style={{
+                      ...FONTS.overdue_btn,
+                      color: COLORS.brown,
+                    }}
+                  >
+                    PHONE NUMBER
+                  </p>
                 </div>
                 <p
                   style={{
@@ -490,7 +490,7 @@ const ProfileDashboard = () => {
                 </p>
               </div>
               <p
-              
+
                 style={{
                   ...FONTS.overdue_sub3_pop,
                   color: COLORS.black1,
@@ -627,7 +627,7 @@ const ProfileDashboard = () => {
                   {booksRead}/{goal}
                 </p>
                 <p
-                
+
                   style={{
                     ...FONTS.cardsub_heading,
                     color: COLORS.gray,
@@ -638,7 +638,7 @@ const ProfileDashboard = () => {
               </div>
             </div>
 
-            <div style={{width: "100%", height: "10px", backgroundColor: "#eee", borderRadius: "5px", overflow: "hidden"}}>
+            <div style={{ width: "100%", height: "10px", backgroundColor: "#eee", borderRadius: "5px", overflow: "hidden" }}>
               <div style={{
                 width: `${progressPercentage}%`, height: "100%", background: "linear-gradient(to right, blue, purple)"
               }} />
@@ -655,13 +655,77 @@ const ProfileDashboard = () => {
                 (
                   <>
                     Great progress! You're {" "}
-                    <span style={{...FONTS.cardheading, color: COLORS.purple}}>
+                    <span style={{ ...FONTS.cardheading, color: COLORS.purple }}>
                       {remainingBooks} books
                     </span> {" "}
                     away from your goal.
                   </>
                 )}
             </p>
+          </div>
+        </div>
+      </div>
+      
+      {/* Fine Payment History Section */}
+      <div className="bg-white rounded-2xl shadow-[0px_0px_7px_-2px_#00000040] mt-8 overflow-hidden">
+        <div 
+          className="px-6 py-4"
+          style={{ background: BACKGROUND.main_bgheading }}
+        >
+          <div className="flex items-center gap-3">
+            <div 
+              className="p-2 rounded-lg"
+              style={{ background: BACKGROUND.primaryGradient }}
+            >
+              <img src={whitedoller} className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 style={{ ...FONTS.sub_head, color: COLORS.black1 }}>Fine Payment History</h3>
+              <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>List of all fines you have successfully paid</p>
+            </div>
+          </div>
+        </div>
+        
+        <div className="p-6">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="border-b border-gray-100">
+                <tr>
+                  <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Date</th>
+                  <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Reason</th>
+                  <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Method</th>
+                  <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {fineHistory && fineHistory.length > 0 ? (
+                  fineHistory.map((fine: any, idx: number) => (
+                    <tr key={idx} className="hover:bg-gray-50/50 transition">
+                      <td className="py-4 text-sm text-gray-600">
+                        {fine.paidAt ? new Date(fine.paidAt).toLocaleDateString() : 'N/A'}
+                      </td>
+                      <td className="py-4">
+                        <p className="text-sm font-medium text-gray-800">{fine.reason}</p>
+                      </td>
+                      <td className="py-4">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] bg-blue-50 text-blue-600 font-medium whitespace-nowrap">
+                          {fine.paymentMethod || 'CASH'}
+                        </span>
+                      </td>
+                      <td className="py-4 text-sm font-bold text-gray-900 text-right">
+                        ₹{fine.amount}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={4} className="py-10 text-center text-sm text-gray-400 italic">
+                      No payment records found. Keep up the good work!
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>

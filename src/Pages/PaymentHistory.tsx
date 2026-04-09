@@ -1,246 +1,384 @@
-import { useEffect, useState } from "react";
-import book1 from "../assets/book1.png";
-import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
-import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
-import ReviewPopup from "../Components/MyBooks/Popups/ReviewPopup";
-import BookDetailsPopup from "../Components/MyBooks/Popups/BookDetailsPopup";
-import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
-import { useAppSelector } from "../store/hooks";
-import BookCard from "../Components/MyBooks/ActivebookCard";
-import { useAppDispatch } from "../store/hooks";
-import { fetchRenewBooksData } from "../features/myBooks/thunks/renewBooksThunk";
-import type { Book } from "../DataTypes/type";
-import { createReviewThunk } from "../features/myBooks/thunks/createReviewThunk";
-import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
-import DamagePopup from "../Components/Dashboard/DamagePopup";
-import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
-import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
+import { useState, useEffect } from 'react';
+import { Search, User, Receipt } from 'lucide-react';
+import { FONTS } from '../UiConstants';
+import { useDispatch, useSelector } from 'react-redux';
+import type { AppDispatch, RootState } from '../store/store';
+import { 
+  clearPaymentsError, 
+  clearSuccessMessage, 
+  clearFines 
+} from '../store/slices/paymentsSlice';
+import { fetchMemberFines, payMemberFine } from '../features/payments/thunks/paymentThunks';
+import type { Fine } from '../features/payments/services';
+import Client from '../api';
+import toast from 'react-hot-toast';
 
+const api = new Client();
 
-export default function PaymentHistory() {
-  const [showRenew, setShowRenew] = useState(false);
-  const [showRenewSuccess, setShowRenewSuccess] = useState(false);
-  const [showReview, setShowReview] = useState(false);
-  const [showBookDetails, setShowBookDetails] = useState(false);
-  const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-  const [damageType, setDamageType] = useState<"damaged" | "lost" | null>(null);
-  const [showConfirmPopup, setShowConfirmPopup] = useState(false);
-  const [showDamagePopup, setShowDamagePopup] = useState(false);
-  const [showFinalConfirm, setShowFinalConfirm] = useState(false);
-  const [paymentData, setPaymentData] = useState<any>(null);
-  const dispatch = useAppDispatch();
-  const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
-  const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
+export const PaymentHistory = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { fines, isLoading, error, successMessage } = useSelector(
+    (state: RootState) => state.payments
+  );
+  const { footerStats } = useSelector((state: RootState) => state.member);
+  
+  // Get current member ID from store
+  const currentMemberId = footerStats.memberId || footerStats.memId;
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState<'pending' | 'paid'>('pending');
+
+  const pendingFines = fines.filter((f: Fine) => f.status === 'pending' || f.status === 'UNPAID');
+  const paidFines = fines.filter((f: Fine) => f.status === 'paid' || f.status === 'PAID' || f.status === 'SUCCESS');
+  const displayedFines = activeTab === 'pending' ? pendingFines : paidFines;
+
+  // Since it's member view, we only show their fines
+  const selectedMemberFines = pendingFines;
+  const selectedMemberPaidFines = paidFines;
+
+  const totalPendingAmount = selectedMemberFines.reduce((sum: number, f: Fine) => sum + f.amount, 0);
 
   useEffect(() => {
-    dispatch(fetchBooksData());
-  }, [dispatch]);
+    if (currentMemberId) {
+      console.log('Fetching fines for member:', currentMemberId);
+      dispatch(fetchMemberFines(currentMemberId));
+    }
 
-  const totalMyBooks = myBooks?.length || 0;
+    return () => {
+      dispatch(clearFines());
+    };
+  }, [dispatch, currentMemberId]);
 
-  const handlePayFine = (book: any) => {
-    const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };
-    setSelectedBook(normalizedBook);     
-    setShowDamagePopup(true);
+  const handleProcessRazorpay = async () => {
+    if (!currentMemberId || selectedMemberFines.length === 0) return;
+
+    const fine = selectedMemberFines[0];
+    if (!fine) return;
+
+    try {
+      const fineId = fine._id || fine.id;
+      
+      console.log('Initiating payment for Fine ID:', fineId);
+      const response = await api.member.payments.createOrder(fineId || '');
+      
+      console.log('Backend Response:', response.data);
+
+      const orderData = response.data?.data || response.data;
+      const { orderId, amount, currency } = orderData;
+
+      if (!orderId) {
+        throw new Error('Order ID not found in backend response');
+      }
+
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: amount,
+        currency: currency,
+        name: "Library Management System",
+        description: `Fine Payment: ${fine.reason}`,
+        image: "https://cdn-icons-png.flaticon.com/512/2232/2232688.png",
+        order_id: orderId,
+        handler: async (paymentResponse: any) => {
+          console.log('Razorpay Success Received. Now verifying with backend...', paymentResponse);
+          try {
+            await dispatch(
+              payMemberFine({
+                fineId: fineId || '',
+                data: {
+                  razorpayOrderId: paymentResponse.razorpay_order_id,
+                  razorpayPaymentId: paymentResponse.razorpay_payment_id,
+                  signature: paymentResponse.razorpay_signature,
+                },
+              })
+            ).unwrap();
+            
+            console.log('Verification Successful! Refreshing fines list...');
+            toast.success('Payment settled successfully!');
+            // Re-fetch fines after successful payment verification
+            if (currentMemberId) {
+                dispatch(fetchMemberFines(currentMemberId));
+            }
+          } catch (verifyError: any) {
+            console.error('Backend Verification Failed:', verifyError);
+            toast.error('Payment successful but verification failed: ' + (verifyError || 'Unknown error'));
+          }
+        },
+        prefill: {
+          name: footerStats.name,
+          email: footerStats.email || 'test@example.com',
+          contact: footerStats.phone || '9876543210',
+        },
+        notes: {
+          fineId: fineId,
+          memberId: currentMemberId,
+        },
+        theme: {
+          color: "#2563EB",
+        },
+      };
+
+      console.log('Razorpay Options:', options);
+      const rzp = new (window as any).Razorpay(options);
+      rzp.on('payment.failed', function (response: any) {
+        console.error('Payment Failed Event:', response.error);
+        alert('Payment Failed: ' + response.error.description);
+      });
+      rzp.open();
+    } catch (err: any) {
+      console.error('Checkout Error:', err);
+      toast.error(err.message || 'Failed to initiate payment.');
+    }
   };
 
-  const handleRenew = (book: any) => {
-    setSelectedBook(book);
-    setShowRenew(true);
+  const getStatusDisplay = (status: string) => {
+    if (status === 'pending' || status === 'UNPAID') return { text: 'Unpaid', className: 'bg-orange-100 text-orange-700' };
+    if (status === 'paid' || status === 'PAID' || status === 'SUCCESS') return { text: 'Paid', className: 'bg-green-100 text-green-700' };
+    return { text: status, className: 'bg-gray-100 text-gray-700' };
   };
-
-  const handleReview = (book: any) => {
-    console.log("book clicked :", book);
-    setSelectedBook(book);
-    setShowReview(true);
-  };
-
-  const handleView = (book: any) => {
-    setSelectedBook(book);
-    setShowBookDetails(true);
-  };
-
-  const [rating, setRating] = useState(0);
-
-  console.log("my books data :", myBooks);
 
   return (
-    <div className="  space-y-6">
-      
-        <div
-          className="  rounded-lg px-4 py-3 flex items-center  gap-2   w-full "
-          style={{
-            background: BACKGROUND.bg_lightblue,
-          }}
-        >
-          <img src={book1} alt="icon" className="w-6 h-6" />
-          <h1
-            className="text-xl font-semibold "
-            style={{
-              ...FONTS.page_heading,
-              color: COLORS.black1,
-            }}
-          >
-            Payment Completed Books
-          </h1>
+    <div className="p-6 min-h-screen">
+      {/* Title Bar */}
+      <div className="bg-white rounded-xl shadow-sm p-4 px-6 mb-6 flex items-center justify-between border border-[#0000001A]">
+        <h1 className="text-xl font-bold text-gray-800" style={{ ...FONTS.page_heading }}>
+          Fine & Payment History
+        </h1>
+        <div className="flex items-center gap-4">
+          <div className="relative hidden md:block">
+             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <Search size={16} className="text-gray-400" />
+             </div>
+             <input
+                type="text"
+                placeholder="Search history..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-64 transition-all"
+             />
+          </div>
+        </div>
+      </div>
+
+      {/* Messages */}
+      {error && (
+        <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex justify-between items-center">
+          <span className="text-red-600 text-sm">{error}</span>
+          <button onClick={() => dispatch(clearPaymentsError())} className="text-red-600 text-xs underline">Dismiss</button>
+        </div>
+      )}
+      {successMessage && (
+        <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6 flex justify-between items-center">
+          <span className="text-green-600 text-sm">{successMessage}</span>
+          <button onClick={() => dispatch(clearSuccessMessage())} className="text-green-600 text-xs underline">Dismiss</button>
+        </div>
+      )}
+
+      {/* Summary Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="bg-white rounded-xl shadow-sm p-4 border border-[#0000001A]">
+          <p className="text-sm text-gray-500">Total Records</p>
+          <p className="text-2xl font-bold text-gray-800">{fines.length}</p>
+        </div>
+        <div className="bg-white rounded-xl shadow-sm p-4 border border-[#0000001A]">
+          <p className="text-sm text-gray-500">Unpaid Fines</p>
+          <p className="text-2xl font-bold text-orange-600">{pendingFines.length}</p>
+        </div>
+        <div className="bg-white rounded-xl shadow-sm p-4 border border-[#0000001A]">
+          <p className="text-sm text-gray-500">Pending Amount</p>
+          <p className="text-2xl font-bold text-red-600">₹{totalPendingAmount.toFixed(2)}</p>
+        </div>
+      </div>
+
+      {/* Two Panel Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Left Panel: Fines Directory */}
+        <div className="bg-white rounded-xl shadow-sm p-6 border border-[#0000001A] lg:col-span-2">
+          <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
+            <div>
+              <h2 className="font-semibold text-gray-800 text-lg mb-1" style={{ ...FONTS.page_heading2 }}>
+                {activeTab === 'pending' ? 'Pending Fines' : 'Payment History'}
+              </h2>
+              <p className="text-sm text-gray-500">
+                {activeTab === 'pending' ? 'Settle your outstanding dues here' : 'History of all your past payments'}
+              </p>
+            </div>
+            <div className="flex bg-gray-100 p-1 rounded-lg">
+              <button
+                onClick={() => setActiveTab('pending')}
+                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === 'pending' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              >
+                Pending ({pendingFines.length})
+              </button>
+              <button
+                onClick={() => setActiveTab('paid')}
+                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === 'paid' ? 'bg-white text-green-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              >
+                Paid ({paidFines.length})
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto w-full max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+            <table className="w-full text-left border-collapse">
+              <thead className="sticky top-0 bg-white z-10 shadow-sm">
+                <tr className="border-b border-gray-100">
+                  <th className="pb-3 text-sm font-medium text-gray-500">Book</th>
+                  <th className="pb-3 text-sm font-medium text-gray-500">Reason</th>
+                  <th className="pb-3 text-sm font-medium text-gray-500 text-right">Amount</th>
+                  <th className="pb-3 text-sm font-medium text-gray-500 pl-6">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {isLoading ? (
+                  <tr>
+                    <td colSpan={4} className="py-12 text-center text-sm text-gray-400">
+                      <div className="animate-pulse flex justify-center">
+                        <div className="h-8 w-8 bg-gray-200 rounded-full"></div>
+                      </div>
+                      <p className="mt-4">Loading fines...</p>
+                    </td>
+                  </tr>
+                ) : displayedFines.length > 0 ? (
+                  displayedFines.map((fine: Fine) => {
+                    const status = getStatusDisplay(fine.status);
+                    return (
+                      <tr
+                        key={fine._id || fine.id}
+                        className="border-b border-gray-50 hover:bg-gray-50/50 transition"
+                      >
+                        <td className="py-4">
+                          <div className="text-sm text-gray-800 font-medium">{fine.bookId || 'Miscellaneous'}</div>
+                          <div className="text-[10px] text-gray-400 font-mono">{fine._id || fine.id}</div>
+                        </td>
+                        <td className="py-4 text-sm text-gray-600">{fine.reason}</td>
+                        <td className="py-4 text-sm text-gray-800 font-bold text-right">₹{fine.amount.toFixed(2)}</td>
+                        <td className="py-4 pl-6">
+                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${status.className}`}>
+                            {status.text}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })
+                ) : (
+                  <tr>
+                    <td colSpan={4} className="py-12 text-center text-sm text-gray-400 bg-gray-50/50 rounded-lg">
+                      {activeTab === 'pending' ? 'No pending fines. Good job!' : 'No payment history found.'}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        { loading && <p>Loading Books...</p>}
-        { error && <p className="text-red-500">Error loading books</p>}
+        {/* Right Panel: Payment Form */}
+        <div className="flex flex-col">
+          <div className="bg-white rounded-xl shadow-sm p-6 border border-[#0000001A] h-full flex flex-col">
+            <h2 className="font-semibold text-gray-800 text-lg mb-6" style={{ ...FONTS.page_heading2 }}>Checkout</h2>
 
-        <BookCard
-          books = {myBooks || []}
-          onRenew={handleRenew}
-          onView={handleView}
-          onReview={handleReview}
-          onPayFine={handlePayFine}
-        />
+            <div className="animate-in fade-in duration-300 flex-1 flex flex-col">
+              <div className={`mb-6 border rounded-xl p-4 bg-blue-50 border-blue-100`}>
+                <div className="flex items-center gap-2 font-medium text-base mb-1 text-blue-900">
+                  <User size={18} className="text-blue-600" />
+                  {footerStats.name || 'Member'} <span className="opacity-60 font-normal">({currentMemberId})</span>
+                </div>
+                <div className="text-xs ml-6 text-blue-700/80">
+                  {footerStats.email} {footerStats.phone && `• ${footerStats.phone}`}
+                </div>
+              </div>
 
-        {reviewError && (
-          <p className="text-red-500 text-sm px-2"> 
-            { typeof reviewError === "string"? reviewError : reviewError?.message || 
-            "Something went wrong"} </p>
-        )}
+              {activeTab === 'pending' ? (
+                <>
+                  <div className="flex-1">
+                    <h3 className="text-sm font-medium text-gray-500 mb-1">Total Outstanding</h3>
+                    <div className="text-4xl font-bold text-red-500 mb-6 tracking-tight">
+                      ₹{totalPendingAmount.toFixed(2)}
+                    </div>
 
-        {showRenew && (
-          <RenewPopup
-            book={selectedBook}
-            onClose={() => setShowRenew(false)}
-            onConfirm={async () => {
-              if (!selectedBook) return;
-              try {
-                await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
-                console.log("Selected Book FULL:", selectedBook);
-                console.log("Issue ID:", selectedBook?._id);
-                console.log("Book ID:", selectedBook?.bookId?._id);
-                dispatch(fetchBooksData());
-                setShowRenew(false);
-                setShowRenewSuccess(true);
-              } catch (error) {
-                console.error("Renew failed:", error);
-              }
-            }}
-          />
-        )}
+                    {selectedMemberFines.length > 0 ? (
+                      <div className="border border-[#0000001A] rounded-xl p-5 bg-gray-50/50">
+                        <div className="flex items-center gap-3 mb-6 p-3 bg-white rounded-lg border border-gray-100">
+                           <div className="bg-blue-100 p-2 rounded-md">
+                              <Receipt size={20} className="text-blue-600" />
+                           </div>
+                           <div>
+                              <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Payment Method</p>
+                              <p className="text-sm font-bold text-gray-800">Razorpay Secure Checkout</p>
+                           </div>
+                        </div>
 
-        {showRenewSuccess && (
-          <RenewSuccessPopup 
-          book={selectedBook}
-          onClose={() => setShowRenewSuccess(false)} />
-        )}
+                        <p className="text-[11px] text-gray-500 mb-4 px-1">
+                          By clicking the button below, you will be redirected to the secure Razorpay payment gateway to complete your transaction.
+                        </p>
 
-        {showReview && (
-          <ReviewPopup
-            book={selectedBook}
-            rating={rating}
-            setRating={setRating}
-            onClose={() => {setShowReview(false); setRating(0)}}
-            loading = {reviewLoading}
-            onSubmit={ async (data) => {
-
-              if(!selectedBook) return;
-
-              if (data.rating === 0) {
-                alert("Please select rating");
-                return;
-              }
-
-              const token = localStorage.getItem("authToken");
-
-              if(!token) {
-                alert("User not logged in");
-                return;
-              }
-
-              const decoded: any = JSON.parse(atob(token.split(".")[1]));
-
-              const memberID = decoded.userId || decoded.id;
-              const memberName = decoded.name || decoded.username || decoded.email || "Member";
-
-              if(!memberID || !memberName) {
-                alert("invalid token data");
-                return;
-              }
-
-              const finalBookId = typeof selectedBook.bookId === "string" ? selectedBook.bookId : selectedBook.bookId?._id;
-
-              try {
-                await dispatch(createReviewThunk({
-                  bookId: finalBookId,
-                  memberId: memberID,
-                  memberName: memberName,
-                  rating: data.rating,
-                  reviewTitle: data.reviewTitle,
-                  review: data.review,
-                  recommended: data.recommended,
-                })).unwrap();
-
-                console.log("API HIT SUCCESS");
-
-                dispatch(fetchBooksData());
-                setRating(0);
-                setShowReview(false);
-
-              } catch (error) {
-                console.log("API ERROR ", error);
-              }
-            }}
-          />
-        )}
-
-        {showBookDetails && (
-          <BookDetailsPopup
-            book={selectedBook}
-            onClose={() => setShowBookDetails(false)}
-            onRenew={() => {
-              setShowBookDetails(false);
-              setShowRenew(true);
-            }}
-          />
-        )}
-
-        {showConfirmPopup && (
-        <ConfirmPopup
-          book={selectedBook}
-          damageType={damageType}
-          paymentData={paymentData}
-          onClose={() => setShowConfirmPopup(false)}
-          onBack={() => {
-            setShowDamagePopup(true);
-            setShowConfirmPopup(false);
-          }}
-          onConfirm={(data) => {
-            console.log("Log after confirm to payment :", data);
-            setShowConfirmPopup(false);
-            setShowFinalConfirm(true);
-          }}
-        />
-      )}
-
-
-      {showDamagePopup && (
-        <DamagePopup
-          book={selectedBook}
-          onClose={() => setShowDamagePopup(false)}
-          onProcess={(data) => {
-            setDamageType(data.type);
-            setPaymentData(data);
-            setShowDamagePopup(false);
-            setShowConfirmPopup(true);
-          }}
-        />
-      )}
-
-
-      {showFinalConfirm && (
-        <FinalConfirmPopup onClose={() => setShowFinalConfirm(false)} />
-      )}
-
-
-        
+                        <button
+                          onClick={handleProcessRazorpay}
+                          disabled={isLoading || totalPendingAmount === 0}
+                          className="w-full py-4 rounded-xl text-white text-base font-bold transition hover:shadow-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center bg-blue-600 shadow-sm"
+                        >
+                          {isLoading ? (
+                            <div className="flex items-center gap-2">
+                              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                              <span>Processing...</span>
+                            </div>
+                          ) : (
+                            `Pay Now ₹${totalPendingAmount.toFixed(2)}`
+                          )}
+                        </button>
+                        
+                        <div className="mt-4 flex justify-center items-center gap-2 opacity-40">
+                          <img src="https://admin.razorpay.com/build/browser/static/razorpay-logo.5f9f9b9f.svg" alt="Razorpay" className="h-4" />
+                          <span className="text-[10px] font-medium text-gray-600">Secure Payments</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 opacity-70">
+                        <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-4">
+                           <Receipt size={40} className="text-green-500" />
+                        </div>
+                        <h3 className="text-gray-800 font-bold text-lg mb-1">All Clear!</h3>
+                        <p className="text-sm text-gray-500">You don't have any pending fines at the moment.</p>
+                      </div>
+                    )}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3 className="text-sm font-medium text-gray-500 mb-3">Recent Payments ({selectedMemberPaidFines.length})</h3>
+                  <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar">
+                    {selectedMemberPaidFines.length > 0 ? (
+                      selectedMemberPaidFines.map((fine: Fine) => (
+                        <div key={fine._id || fine.id} className="border border-[#0000001A] rounded-xl p-4 bg-white shadow-sm hover:border-green-200 transition">
+                          <div className="flex justify-between items-start mb-2">
+                            <div>
+                              <p className="font-semibold text-gray-800 text-sm">{fine.reason}</p>
+                              <p className="text-[9px] text-gray-400 font-mono">{fine._id || fine.id}</p>
+                            </div>
+                            <span className="text-green-600 font-bold">₹{fine.amount.toFixed(2)}</span>
+                          </div>
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span className="text-green-700 bg-green-50 px-2 py-0.5 rounded-full border border-green-100 font-medium">
+                              {fine.paymentMethod || 'RAZORPAY'}
+                            </span>
+                            <span className="text-gray-400">
+                              {fine.createdAt ? new Date(fine.createdAt).toLocaleDateString() : 'Paid'}
+                            </span>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-center py-12 text-gray-400 text-sm italic">No payment history found</p>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-   
   );
-}
+};
 
-
+export default PaymentHistory;
