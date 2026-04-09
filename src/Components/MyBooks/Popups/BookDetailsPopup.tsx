@@ -156,7 +156,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
             }`}
             style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
           >
-            Renew Book
+            {isOverdue ? "Renew (Overdue)" : "Renew Book"}
           </button>
         </div>
       </div>
