@@ -45,6 +45,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
     };
 
     const daysLeft = getDaysLeft(book.dueDate);
+    const isOverdue = daysLeft < 0;
     
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-3 sm:px-0">
@@ -149,11 +150,11 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
 
           <button
             onClick={onRenew}
-            className="w-1/2 text-white rounded-lg py-2"
-            style={{
-              ...FONTS.Request,
-              background: BACKGROUND.bg_blue,
-            }}
+            disabled = {isOverdue}
+            className= {`w-1/2 text-white rounded-lg py-2 ${
+              isOverdue? "bg-gray-500 text-gray-500 cursor-not-allowed" : "text-white"
+            }`}
+            style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
           >
             Renew Book
           </button>

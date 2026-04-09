@@ -46,7 +46,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
   return (
     <div className="space-y-4">
-      {books.map((book) => {
+      {books.filter((book) => book.status !== "Returned").map((book) => {
 
         const isTakingHome = book.issueType === "Taking Home";
         const daysLeft = getDaysLeft(book.dueDate);

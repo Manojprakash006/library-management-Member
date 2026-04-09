@@ -36,7 +36,7 @@ export default function MyBooks() {
     dispatch(fetchBooksData());
   }, [dispatch]);
 
-  const totalMyBooks = myBooks?.length || 0;
+  const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
 
   const handlePayFine = (book: any) => {
     const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };
