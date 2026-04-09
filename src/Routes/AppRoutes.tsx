@@ -7,6 +7,7 @@ import MyBooks from "../Pages/Mybooks";
 import Requests from "../Pages/Request";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
+import Notifications from "../Pages/Notifications";
 import ProtectedRoute from "../Components/ProtectedRoutes";
 import PaymentHistory from "../Pages/PaymentHistory";
 
@@ -32,6 +33,7 @@ const AppRoutes = () => {
         <Route path="payment" element={<PaymentHistory />}/>
         <Route path="favourite" element={<Favourite />} />
         <Route path="history" element={<History />} />
+        <Route path="notifications" element={<Notifications />} />
       </Route>
     </Routes>
   );

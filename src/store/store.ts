@@ -7,10 +7,13 @@ import memberReducer from "./slices/member/memberSlice";
 import overDueBooksReducer from './slices/dashboard/overDueBooksSlice';
 import recentRequestReducer from './slices/dashboard/recentRequestSlice';
 import borrowBooksReducer from './slices/dashboard/borrowBooksSlice';
+import notificationsReducer from "./slices/notifications/notificationsSlice";
 import renewBooksReducer from './slices/myBooks/renewBooksSlice';
 import favouriteReducer from "./slices/favorite/favouriteSlice";
 import reviewReducer from "./slices/myBooks/reviewSlice";
 import myBooksReducer from "./slices/myBooks/myBooksSlice";
+
+import paymentsReducer from "./slices/paymentsSlice";
 
 export const Store = configureStore({
   reducer: {
@@ -24,8 +27,10 @@ export const Store = configureStore({
     borrowBooks: borrowBooksReducer,
     renewBooksSlice: renewBooksReducer,
     favourites: favouriteReducer,
+    notifications: notificationsReducer,
     review: reviewReducer,
     myBooks: myBooksReducer,
+    payments: paymentsReducer,
   },
 });
 
