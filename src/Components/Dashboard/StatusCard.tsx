@@ -5,20 +5,12 @@ import reserveIcon from "../../assets/calendorcard.png";
 import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
 import { FONTS} from "../../UiConstants";
-import { useEffect } from "react";
-import { fetchDashboardData } from "../../features/dashboard/thunks/dashboardThunk";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { fetchOverdueBooksData } from "../../features/dashboard/thunks/overDueBooksThunk";
-import { fetchRecentRequestData } from "../../features/dashboard/thunks/recentRequestThunk";
-import { fetchBrowseBooksData } from "../../features/browseBooks/thunks/browseBooksThunk";
-import { fetchborrowedBooksData } from "../../features/dashboard/thunks/borrowedBooksThuk";
-import { fetchFavourites } from "../../features/favourites/thunks/favouriteThunk";
-import { jwtDecode } from "jwt-decode";
 
 const StatusCard = () => {
 
   const dispatch = useAppDispatch();
-  const { dashboardStats, status } = useAppSelector((state) => state.dashboard);
+  const { dashboardStats } = useAppSelector((state) => state.dashboard);
   const { data: overdueBooks = [] } = useAppSelector((state) => state.overDueBooks);
 
 const cards = [
@@ -45,7 +37,7 @@ const cards = [
   },
   {
     title: "Overdue Books",
-    value: overdueBooks.length,
+    value: dashboardStats.overdueBooks,
     subtitle: "Please return soon!",
     icon: overdueIcon,
     bg: "bg-gradient-to-br from-[#FA5A63] to-[#CB0F18]",
