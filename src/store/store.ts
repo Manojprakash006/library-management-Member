@@ -13,6 +13,8 @@ import favouriteReducer from "./slices/favorite/favouriteSlice";
 import reviewReducer from "./slices/myBooks/reviewSlice";
 import myBooksReducer from "./slices/myBooks/myBooksSlice";
 
+import paymentsReducer from "./slices/paymentsSlice";
+
 export const Store = configureStore({
   reducer: {
     auth: authReducer,
@@ -28,6 +30,7 @@ export const Store = configureStore({
     notifications: notificationsReducer,
     review: reviewReducer,
     myBooks: myBooksReducer,
+    payments: paymentsReducer,
   },
 });
 
