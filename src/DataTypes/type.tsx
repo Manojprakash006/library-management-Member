@@ -1,3 +1,19 @@
+
+export interface BookInfo {
+  title: string;
+  author: string;
+  category: string;
+  isbn?: string;
+  price?: number;
+  [key: string]: any; 
+}
+
+
+
+
+
+
+
 export interface Book {
   bookId: any;
   _id: string;
