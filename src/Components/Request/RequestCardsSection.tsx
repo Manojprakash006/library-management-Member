@@ -1,11 +1,11 @@
 import { useAppSelector } from "../../store/hooks";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
-import type { Request } from "../../DataTypes/Request";
+import type { BookRequest } from "../../DataTypes/Request";
 
 interface Props {
   onCancel: () => void;
   
-  onViewDetails: (req: Request) => void;
+  onViewDetails: (req: BookRequest) => void;
   onViewRejected: () => void;
   onViewEmail: () => void;
   onViewDecline: () => void;
@@ -18,6 +18,8 @@ const RequestCardsSection = ({
   onViewEmail,
   onViewDecline,
 }: Props) => {
+
+  const test: BookRequest | null = null;
 
   const requests = useAppSelector((state) => state.recentRequests.data);
   const formattedDate = (data: string): string => { return new Date(data).toLocaleDateString('en-GB').replace(/\//g, '-');};
@@ -112,7 +114,7 @@ const RequestCardsSection = ({
               )}
 
               <button
-                onClick={() => onViewDetails(req)}
+                onClick={() => onViewDetails(req as BookRequest)}
                 className="px-3 py-1.5  rounded-lg  shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
                 style={{
                   ...FONTS.section_column2,
