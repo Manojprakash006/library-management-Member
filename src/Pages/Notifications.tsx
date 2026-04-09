@@ -43,6 +43,11 @@ export default function Notifications() {
       case "request":
         navigate("/requests");
         break;
+      case "FINE_ADDED":
+      case "PAYMENT_SUCCESS":
+      case "PAYMENT_RECEIVED":
+        navigate("/payment");
+        break;
       default:
         navigate("");
     }
