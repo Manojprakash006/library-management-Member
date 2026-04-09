@@ -9,23 +9,25 @@ import userIcon from "../assets/profile.png";
 import historyIcon from "../assets/history.png";
 import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import { useAppSelector } from "../store/hooks";
+import paymentIcon from "../assets/paymentIcon.png";
 
 const navItems = [
   { name: "Dashboard", path: "/", icon: dashboardIcon },
   { name: "Browse Books", path: "/books", icon: searchIcon },
   { name: "My Books", path: "/my-books", icon: bookIcon },
   { name: "My Requests", path: "/requests", icon: requestIcon },
+  { name: "Payment History", path: "/payment", icon: paymentIcon },
   { name: "Favourite", path: "/Favourite", icon: userIcon },
   { name: "History", path: "/history", icon: historyIcon },
 ];
 
 const Navbar = () => {
 
-  const { borrowedBooks } = useAppSelector((state) => state.borrowBooks);
   const requests = useAppSelector((state) => state.recentRequests.data);
+  const { data: myBooks } = useAppSelector((state) => state.myBooks);
   
-  const totalMyBooks = borrowedBooks?.length || 0;
   const totalMyRequest = requests?.length || 0;
+  const totalMyBooks = myBooks?.length || 0;
 
   return (
     <div className="w-full py-2 sm:py-3 sticky top-0 z-50">
@@ -67,11 +69,13 @@ const Navbar = () => {
                         ? "Books"
                         : item.name === "My Requests"
                           ? "Req"
-                          : item.name === "Favourite"
-                            ? "Fav"
-                            : item.name === "Dashboard"
-                              ? "Home"
-                              : item.name}
+                            : item.name === "Payment History"
+                            ? "Pay"
+                              : item.name === "Favourite"
+                                ? "Fav"
+                                : item.name === "Dashboard"
+                                  ? "Home"
+                                  : item.name}
                   </span>
 
                   <span className="hidden sm:flex items-center gap-1">

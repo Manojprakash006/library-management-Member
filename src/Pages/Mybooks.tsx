@@ -1,22 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import book1 from "../assets/book1.png";
-import ActiveBookCard from "../Components/MyBooks/ActivebookCard";
-import OverdueBookCard from "../Components/MyBooks/OverdueBookCard";
 import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
 import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
 import ReviewPopup from "../Components/MyBooks/Popups/ReviewPopup";
 import BookDetailsPopup from "../Components/MyBooks/Popups/BookDetailsPopup";
-import OverdueDetailsPopup from "../Components/MyBooks/Popups/OverdueDetailsPopup";
-
-import FinePaidpopup from"../Components/MyBooks/Popups/FinePaidpopup"
-import OverdueViewDetailsPopup from "../Components/MyBooks/Popups/OverdueViewDetailsPopup";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 import { useAppSelector } from "../store/hooks";
 import BookCard from "../Components/MyBooks/ActivebookCard";
 import { useAppDispatch } from "../store/hooks";
 import { fetchRenewBooksData } from "../features/myBooks/thunks/renewBooksThunk";
-import { fetchborrowedBooksData } from "../features/dashboard/thunks/borrowedBooksThuk";
 import type { Book } from "../DataTypes/type";
+import { createReviewThunk } from "../features/myBooks/thunks/createReviewThunk";
+import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
+import DamagePopup from "../Components/Dashboard/DamagePopup";
+import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
+import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 
 
 export default function MyBooks() {
@@ -24,18 +22,26 @@ export default function MyBooks() {
   const [showRenewSuccess, setShowRenewSuccess] = useState(false);
   const [showReview, setShowReview] = useState(false);
   const [showBookDetails, setShowBookDetails] = useState(false);
-  const [showOverdueDetails, setShowOverdueDetails] = useState(false);
-  const [showFinePaid, setShowFinePaid] = useState(false);
-  
-  const [showOverdueViewDetails, setShowOverdueViewDetails] = useState(false);
-  const [showFinePopup, setShowFinePopup] = useState(false);
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-
+  const [damageType, setDamageType] = useState<"damaged" | "lost" | null>(null);
+  const [showConfirmPopup, setShowConfirmPopup] = useState(false);
+  const [showDamagePopup, setShowDamagePopup] = useState(false);
+  const [showFinalConfirm, setShowFinalConfirm] = useState(false);
+  const [paymentData, setPaymentData] = useState<any>(null);
   const dispatch = useAppDispatch();
+  const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
+  const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
+
+  useEffect(() => {
+    dispatch(fetchBooksData());
+  }, [dispatch]);
+
+  const totalMyBooks = myBooks?.length || 0;
 
   const handlePayFine = (book: any) => {
-    setSelectedBook(book);     
-    setShowFinePopup(true);
+    const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };
+    setSelectedBook(normalizedBook);     
+    setShowDamagePopup(true);
   };
 
   const handleRenew = (book: any) => {
@@ -44,6 +50,7 @@ export default function MyBooks() {
   };
 
   const handleReview = (book: any) => {
+    console.log("book clicked :", book);
     setSelectedBook(book);
     setShowReview(true);
   };
@@ -55,9 +62,7 @@ export default function MyBooks() {
 
   const [rating, setRating] = useState(0);
 
-  const { borrowedBooks, loading, error } = useAppSelector((state) => state.borrowBooks);
-  
-  const totalMyBooks = borrowedBooks.length;
+  console.log("my books data :", myBooks);
 
   return (
     <div className="  space-y-6">
@@ -80,20 +85,21 @@ export default function MyBooks() {
           </h1>
         </div>
 
+        { loading && <p>Loading Books...</p>}
+        { error && <p className="text-red-500">Error loading books</p>}
+
         <BookCard
+          books = {myBooks || []}
           onRenew={handleRenew}
           onView={handleView}
           onReview={handleReview}
           onPayFine={handlePayFine}
         />
 
-        {showFinePopup && ( <OverdueDetailsPopup book={selectedBook}
-          onClose={() => setShowFinePopup(false)}
-            onPayFine={() => {
-            setShowFinePopup(false);
-            setShowFinePaid(true);
-          }}
-          />
+        {reviewError && (
+          <p className="text-red-500 text-sm px-2"> 
+            { typeof reviewError === "string"? reviewError : reviewError?.message || 
+            "Something went wrong"} </p>
         )}
 
         {showRenew && (
@@ -107,7 +113,7 @@ export default function MyBooks() {
                 console.log("Selected Book FULL:", selectedBook);
                 console.log("Issue ID:", selectedBook?._id);
                 console.log("Book ID:", selectedBook?.bookId?._id);
-                dispatch(fetchborrowedBooksData());
+                dispatch(fetchBooksData());
                 setShowRenew(false);
                 setShowRenewSuccess(true);
               } catch (error) {
@@ -128,10 +134,56 @@ export default function MyBooks() {
             book={selectedBook}
             rating={rating}
             setRating={setRating}
-            onClose={() => setShowReview(false)}
-            onSubmit={() => {
-              setShowReview(false);
-              setShowRenewSuccess(true);
+            onClose={() => {setShowReview(false); setRating(0)}}
+            loading = {reviewLoading}
+            onSubmit={ async (data) => {
+
+              if(!selectedBook) return;
+
+              if (data.rating === 0) {
+                alert("Please select rating");
+                return;
+              }
+
+              const token = localStorage.getItem("authToken");
+
+              if(!token) {
+                alert("User not logged in");
+                return;
+              }
+
+              const decoded: any = JSON.parse(atob(token.split(".")[1]));
+
+              const memberID = decoded.userId || decoded.id;
+              const memberName = decoded.name || decoded.username || decoded.email || "Member";
+
+              if(!memberID || !memberName) {
+                alert("invalid token data");
+                return;
+              }
+
+              const finalBookId = typeof selectedBook.bookId === "string" ? selectedBook.bookId : selectedBook.bookId?._id;
+
+              try {
+                await dispatch(createReviewThunk({
+                  bookId: finalBookId,
+                  memberId: memberID,
+                  memberName: memberName,
+                  rating: data.rating,
+                  reviewTitle: data.reviewTitle,
+                  review: data.review,
+                  recommended: data.recommended,
+                })).unwrap();
+
+                console.log("API HIT SUCCESS");
+
+                dispatch(fetchBooksData());
+                setRating(0);
+                setShowReview(false);
+
+              } catch (error) {
+                console.log("API ERROR ", error);
+              }
             }}
           />
         )}
@@ -147,27 +199,46 @@ export default function MyBooks() {
           />
         )}
 
-        {showOverdueDetails && (
-          <OverdueDetailsPopup
-            book={selectedBook}
-            onClose={() => setShowOverdueDetails(false)}
-            onPayFine={() => {
-              setShowOverdueDetails(false);
-              setShowFinePaid(true);
-            }}
-          />
-        )}
+        {showConfirmPopup && (
+        <ConfirmPopup
+          book={selectedBook}
+          damageType={damageType}
+          paymentData={paymentData}
+          onClose={() => setShowConfirmPopup(false)}
+          onBack={() => {
+            setShowDamagePopup(true);
+            setShowConfirmPopup(false);
+          }}
+          onConfirm={(data) => {
+            console.log("Log after confirm to payment :", data);
+            setShowConfirmPopup(false);
+            setShowFinalConfirm(true);
+          }}
+        />
+      )}
 
-        {showFinePaid && (
-          <FinePaidpopup onClose={() => setShowFinePaid(false)} />
-        )}
 
-        {showOverdueViewDetails && (
-          <OverdueViewDetailsPopup
-            onClose={() => setShowOverdueViewDetails(false)}
-          />
-        )}
-      </div>
+      {showDamagePopup && (
+        <DamagePopup
+          book={selectedBook}
+          onClose={() => setShowDamagePopup(false)}
+          onProcess={(data) => {
+            setDamageType(data.type);
+            setPaymentData(data);
+            setShowDamagePopup(false);
+            setShowConfirmPopup(true);
+          }}
+        />
+      )}
+
+
+      {showFinalConfirm && (
+        <FinalConfirmPopup onClose={() => setShowFinalConfirm(false)} />
+      )}
+
+
+        
+    </div>
    
   );
 }

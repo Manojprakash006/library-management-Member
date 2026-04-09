@@ -1,19 +1,15 @@
-
-
 import { Routes, Route } from "react-router-dom";
 import DashboardLayout from "../Layouts/DashboardLayout";
-
 import ProfileDashboard from "../Pages/ProfileDashboard";
 import Dashboard from "../Pages/Dashboard";
 import Books from "../Pages/BrowseBooks";
 import MyBooks from "../Pages/Mybooks";
 import Requests from "../Pages/Request";
-// import Reservations from "../Pages/Reservation";
 import Favourite from "../Pages/Favourite";
 import History from "../Pages/History";
 import Notifications from "../Pages/Notifications";
 import ProtectedRoute from "../Components/ProtectedRoutes";
-import BrowsePage from "../Pages/BrowseBooks";
+import PaymentHistory from "../Pages/PaymentHistory";
 
 const AppRoutes = () => {
   return (
@@ -34,7 +30,7 @@ const AppRoutes = () => {
         <Route path="books" element={<Books />} />
         <Route path="my-books" element={<MyBooks />} />
         <Route path="requests" element={<Requests />} />
-        {/* <Route path="reservations" element={<Reservations />} /> */}
+        <Route path="payment" element={<PaymentHistory />}/>
         <Route path="favourite" element={<Favourite />} />
         <Route path="history" element={<History />} />
         <Route path="notifications" element={<Notifications />} />

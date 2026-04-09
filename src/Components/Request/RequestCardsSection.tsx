@@ -1,9 +1,11 @@
 import { useAppSelector } from "../../store/hooks";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
+import type { Request } from "../../DataTypes/Request";
 
 interface Props {
   onCancel: () => void;
-  onViewDetails: () => void;
+  
+  onViewDetails: (req: Request) => void;
   onViewRejected: () => void;
   onViewEmail: () => void;
   onViewDecline: () => void;
@@ -12,9 +14,6 @@ interface Props {
 const RequestCardsSection = ({
   onCancel,
   onViewDetails,
-  onViewRejected,
-  onViewEmail,
-  onViewDecline,
 }: Props) => {
 
   const requests = useAppSelector((state) => state.recentRequests.data);
@@ -24,113 +23,104 @@ const RequestCardsSection = ({
     <div className="space-y-4 pt-1 ">
       {requests.map((req) => {
         return (
+          <div
+            key={req._id}
+            className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
+            style={{
+              background: BACKGROUND.lite_gray,
+            }}
+          >
+            <div className="w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-6">
+                <h3
+                  className="wrap-break-word "
+                  style={{
+                    ...FONTS.section_head,
+                    color: COLORS.black1,
+                  }}
+                >
+                  {req.bookId.title}
+                </h3>
+                <span
+                  className="px-3 py-1 rounded-full  ml-4  whitespace-nowrap"
+                  style={{
+                    ...FONTS.section_column2,
+                    color: COLORS.light_yellow,
+                    background: BACKGROUND.bg_lightyellow2,
+                  }}
+                >
+                  {req.status}
+                </span>
+              </div>
+              <p
+                className="text-xs text-gray-500 mt-1"
+                style={{
+                  ...FONTS.section_column2,
+                  color: COLORS.sub_head,
+                }}
+              >
+                by {req.bookId.author}
+              </p>
+              <p
+                className="mt-2 "
+                style={{
+                  ...FONTS.section_column1,
+                  color: COLORS.gray,
+                }}
+              >
+                Request ID:
+                <span
+                  className="ml-4"
+                  style={{
+                    ...FONTS.section_column2,
+                    color: COLORS.black1,
+                  }}
+                >
+                  {req.requestId}
+                </span>
+                <span className="ml-4">
+                  Date:
+                  <span
+                    className="ml-4"
+                    style={{
+                      ...FONTS.section_column2,
+                      color: COLORS.black1,
+                    }}
+                  >
+                    {formattedDate(req.createdAt)}
+                  </span>
+                </span>
+              </p>
+            </div>
 
-      <div
-      key={req._id}
-        className=" rounded-lg p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start gap-4"
-        style={{
-          background: BACKGROUND.lite_gray,
-        }}
-      >
-        <div className="w-full sm:w-auto">
-          <div className="flex flex-wrap items-center gap-6">
-            <h3
-              className="wrap-break-word "
-              style={{
-                ...FONTS.section_head,
-                color: COLORS.black1,
-              }}
-            >
-              {req.bookId.title}
-            </h3>
-            <span
-              className="px-3 py-1 rounded-full  ml-4  whitespace-nowrap"
-              style={{
-                ...FONTS.section_column2,
-                color: COLORS.light_yellow,
-                background: BACKGROUND.bg_lightyellow2,
-              }}
-            >
-              {req.status}
-            </span>
-            <span
-              className="px-3 py-1 rounded-full  whitespace-nowrap"
-              style={{
-                ...FONTS.section_column2,
-                color: COLORS.locationtaghome,
-                background: BACKGROUND.bg_home,
-              }}
-            >
-              Normal
-            </span>
-          </div>
-          <p
-            className="text-xs text-gray-500 mt-1"
-            style={{
-              ...FONTS.section_column2,
-              color: COLORS.sub_head,
-            }}
-          >
-            by {req.bookId.author}
-          </p>
-          <p
-            className="mt-2 "
-            style={{
-              ...FONTS.section_column1,
-              color: COLORS.gray,
-            }}
-          >
-            Request ID:
-            <span
-              className="ml-4"
-              style={{
-                ...FONTS.section_column2,
-                color: COLORS.black1,
-              }}
-            >
-              {req.requestId}
-            </span>
-            <span className="ml-4">
-              Date:
-              <span
-                className="ml-4"
+            <div className="flex flex-wrap gap-3 w-full sm:w-auto">
+              {req.status.toLowerCase() === "pending" && (
+                <button
+                  onClick={onCancel}
+                  className="px-3 py-1.5 rounded-md hover:bg-red-200 transition w-full sm:w-auto"
+                  style={{
+                    ...FONTS.section_column2,
+                    color: COLORS.cancel_request,
+                    background: BACKGROUND.bg_litepink3,
+                  }}
+                >
+                  Cancel Request
+                </button>
+              )}
+
+              <button
+                onClick={() => onViewDetails(req)}
+                className="px-3 py-1.5  rounded-lg  shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.black1,
                 }}
               >
-                {formattedDate(req.createdAt)}
-              </span>
-            </span>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-          <button
-            onClick={onCancel}
-            className="px-3 py-1.5  rounded-md  hover:bg-red-200 transition w-full sm:w-auto"
-            style={{
-              ...FONTS.section_column2,
-              color: COLORS.cancel_request,
-              background: BACKGROUND.bg_litepink3,
-            }}
-          >
-            Cancel Request
-          </button>
-
-          <button
-            onClick={onViewDetails}
-            className="px-3 py-1.5  rounded-lg  shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
-            style={{
-              ...FONTS.section_column2,
-              color: COLORS.black1,
-            }}
-          >
-            View Details
-          </button>
-        </div>
-      </div>
-        )
+                View Details
+              </button>
+            </div>
+          </div>
+        );
       })}
       
     </div>
