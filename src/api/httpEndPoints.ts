@@ -38,6 +38,12 @@ export const API_END_POINTS = {
     get: "/library/members/notifications/member/my-notifications",
     Read: "/library/members/notifications/:id/read",
     markallread: "/library/members/notifications/mark-all-read",
+  },
+
+  payments: {
+    get: "/library/payments/fines/member/:id",
+    createPayment: "/library/payments/fines/:id/create-razorpay-order",
+    verifyPayment: "/library/payments/fines/verify-razorpay-payment",
   }
 
 }
