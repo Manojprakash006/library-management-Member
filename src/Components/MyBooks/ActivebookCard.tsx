@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { FONTS, BACKGROUND } from "../../UiConstants";
 import review from "../../assets/review.png";
 import warningicon from "../../assets/warningicon.png";
@@ -193,7 +194,15 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
             <div className="flex justify-end">
               <button
-                onClick={() => onReview(book)}
+                onClick={() => {
+                  if (book.hasReview) {
+                    toast.error(
+                      "Review already exists for this book by this member."
+                    );
+                    return;
+                  }
+                  onReview(book);
+                }}
                 className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg"
               >
                 <img src={review} className="w-4 h-4" />

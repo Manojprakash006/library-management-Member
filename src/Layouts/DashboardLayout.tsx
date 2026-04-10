@@ -18,6 +18,7 @@ import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooks
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
+import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 
 const DashboardLayout = () => {
 
@@ -41,11 +42,12 @@ const DashboardLayout = () => {
         dispatch(fetchborrowedBooksData());
         dispatch(fetchBrowseBooksData());
         dispatch(fetchUnreadNotifications());
+        dispatch(fetchBooksData());
         if(userId) {
           dispatch(fetchFavourites(userId));
         }
       }
-    }, [])
+    }, [dispatch]);
   
   const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);

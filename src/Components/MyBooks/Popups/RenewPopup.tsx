@@ -95,7 +95,8 @@ export default function RenewPopup({ onClose, onConfirm, book }: Props) {
                 }}
               >
                 Renewing will extend your due date by 7 days. You can renew up
-                to 2 times per book.
+                to 2 times per book. 
+                RenewCount : {book.renewCount}/2
               </p>
             </div>
           </div>

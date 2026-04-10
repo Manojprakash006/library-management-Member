@@ -31,10 +31,6 @@ export default function MyBooks() {
   const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
   const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
 
-  useEffect(() => {
-    dispatch(fetchBooksData());
-  }, [dispatch]);
-
   const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
 
   const handlePayFine = (book: any) => {
@@ -153,7 +149,7 @@ export default function MyBooks() {
               const decoded: any = JSON.parse(atob(token.split(".")[1]));
 
               const memberID = decoded.userId || decoded.id;
-              const memberName = decoded.name || decoded.username || decoded.email || "Member";
+              const memberName = decoded.name || decoded.name || decoded.name || "Member";
 
               if(!memberID || !memberName) {
                 alert("invalid token data");

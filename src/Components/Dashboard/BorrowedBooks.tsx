@@ -18,11 +18,6 @@ const CurrentlyBorrowed = () => {
 
   const [visibleCount, setVisibleCount] = useState(3);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    dispatch(fetchborrowedBooksData());
-  }, [dispatch]);
-
  
   const formatDate = (date?: string) => {
     if (!date) return "N/A";

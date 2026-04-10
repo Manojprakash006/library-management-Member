@@ -12,7 +12,7 @@ import renewBooksReducer from './slices/myBooks/renewBooksSlice';
 import favouriteReducer from "./slices/favorite/favouriteSlice";
 import reviewReducer from "./slices/myBooks/reviewSlice";
 import myBooksReducer from "./slices/myBooks/myBooksSlice";
-
+import getAllReviewsReducer from "./slices/browseBooks/bookReviewsSlice";
 import paymentsReducer from "./slices/paymentsSlice";
 
 export const Store = configureStore({
@@ -31,6 +31,7 @@ export const Store = configureStore({
     review: reviewReducer,
     myBooks: myBooksReducer,
     payments: paymentsReducer,
+    getReview: getAllReviewsReducer,
   },
 });
 
