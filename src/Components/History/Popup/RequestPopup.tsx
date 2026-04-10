@@ -2,13 +2,14 @@ import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 import send from "../../../assets/send.png";
 import close from "../../../assets/close.png";
 import alerticon1 from "../../../assets/alerticon1.png";
-
+import type { BookInfo } from "../../../DataTypes/type";
 interface Props {
+  book: BookInfo;
   onClose: () => void;
   onSubmit: () => void;
 }
 
-const RequestPopup = ({ onClose, onSubmit }: Props) => {
+const RequestPopup = ({book, onClose, onSubmit }: Props) => {
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white w-full max-w-175 rounded-xl shadow-xl overflow-hidden mx-4">
@@ -36,9 +37,7 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
 
           <button
             onClick={onClose}
-           
             style={{
-              
               color: COLORS.gray,
             }}
           >
@@ -99,7 +98,7 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                Working Effectively with Legacy Code
+                {book?.bookId?.title }
               </span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
@@ -117,7 +116,7 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                Michael Feathers
+                {book?.bookId?.author }
               </span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
@@ -135,7 +134,7 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                Software Engineering
+                {book?.bookId?.category }
               </span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
@@ -153,7 +152,8 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
                   color: COLORS.green,
                 }}
               >
-                3 of 5 available
+                {book?.bookId?.available || 0} of {book?.bookId?.quantity }{" "}
+                available
               </span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
@@ -171,7 +171,7 @@ const RequestPopup = ({ onClose, onSubmit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                B-11
+                {book?.bookId?.rackNumber}-{book?.bookId?.shelfNumber }
               </span>
             </div>
 

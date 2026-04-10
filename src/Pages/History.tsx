@@ -6,24 +6,55 @@ import EditReviewPopup from "../Components/History/Popup/EditReviewPopup";
 import { useState } from "react";
 import RequestPopup from "../Components/History/Popup/RequestPopup";
 import SuccessPopup from "../Components/History/Popup/SuccessPopup";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../store/hooks";
+import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 
 
 
 
 export default function ReadingHistory() {
+
+
+  const dispatch = useAppDispatch();
+  const {
+    data: myBooks,  } = useAppSelector((state) => state.myBooks);
+
+    
   const [showPopup, setShowPopup] = useState(false);
   const [showRequestPopup, setShowRequestPopup] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [showReviewPopup, setShowReviewPopup] = useState(false);
   const [showEditPopup, setShowEditPopup] = useState(false);
+  const [selectedBook, setSelectedBook] = useState<any>(null);
+  ;
+ 
+ useEffect(() => {
+   dispatch(fetchBooksData());
+ }, [dispatch]);
+
+  
+   const returnedBooks =
+     myBooks?.filter((book) => book.status === "Returned") || []; 
 
   return (
     <div className="space-y-3 bg-white ">
       <div className=" py-3">
         <HistoryList
-          onView={() => setShowPopup(true)}
-          onBorrow={() => setShowRequestPopup(true)}
-          onReview={() => setShowReviewPopup(true)}
+          
+          books={returnedBooks}
+          onView={(book) => {
+            setSelectedBook(book);
+            setShowPopup(true);
+          }}
+          onBorrow={(book) => {
+            setSelectedBook(book);
+            setShowRequestPopup(true);
+          }}
+          onReview={(book) => {
+            setSelectedBook(book);
+            setShowReviewPopup(true);
+          }}
         />
       </div>
 
@@ -32,10 +63,18 @@ export default function ReadingHistory() {
         onEditReview={() => setShowEditPopup(true)}
       />
 
-      {showPopup && <BookDetailsPopup onClose={() => setShowPopup(false)} />}
+     
+
+      {showPopup && selectedBook && (
+        <BookDetailsPopup
+          book={selectedBook}
+          onClose={() => setShowPopup(false)}
+        />
+      )}
 
       {showRequestPopup && (
         <RequestPopup
+          book={selectedBook}
           onClose={() => setShowRequestPopup(false)}
           onSubmit={() => {
             setShowRequestPopup(false);
@@ -57,8 +96,6 @@ export default function ReadingHistory() {
           }}
         />
       )}
-
-     
 
       {showEditPopup && (
         <EditReviewPopup
