@@ -10,6 +10,7 @@ type Props = {
   onPayFine: (book: any) => void;
 };
 
+
 function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
   
   const getDaysLeft = (dueDate: string) => {
@@ -124,9 +125,11 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
                 {!isReturned && !isOverdue && (
                   <button
                     onClick={() => onRenew(book)}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+                    disabled = {book.renewCount >= 2}
+                    className={`px-4 py-2 rounded-lg ${book.renewCount >= 2 ? 
+                      "bg-gray-400 cursor-not-allowed" : "bg-blue-600 text-white"}`}
                   >
-                    Renew
+                    {book.renewCount >= 2? "Limit Reached" : "Renew"}
                   </button>
                 )}
 

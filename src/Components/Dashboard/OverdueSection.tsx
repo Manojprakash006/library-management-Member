@@ -14,6 +14,8 @@ const OverdueSection = ({ onViewDetails }: Props) => {
   const overdueBooks = useAppSelector((state) => state.overDueBooks.data);
   const loading = useAppSelector((state) => state.overDueBooks.loading);
 
+  console.log(" log from overdueSection :", overdueBooks);
+
   const [visibleCount, setVisibleCount] = useState(2);
 
   if (loading) {

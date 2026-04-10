@@ -26,7 +26,6 @@ const DashboardLayout = () => {
   const { unreadCount } = useAppSelector((state) => state.notifications);
 
   useEffect(() => {
-      console.log("Calling api once");
       let userId = "";
       const token = localStorage.getItem("authToken");
   
@@ -35,7 +34,6 @@ const DashboardLayout = () => {
          userId = decoded.userId;
       }
 
-      console.log("User Id :", userId);
       if(status === "idle") {
         dispatch(fetchDashboardData());
         dispatch(fetchOverdueBooksData()); 
@@ -47,7 +45,6 @@ const DashboardLayout = () => {
           dispatch(fetchFavourites(userId));
         }
       }
-      console.log("Dashboard Useeffect running")
     }, [])
   
   const { name, memberSince, email, memberId, memId } = useAppSelector(

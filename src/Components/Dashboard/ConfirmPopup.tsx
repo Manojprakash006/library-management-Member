@@ -2,6 +2,7 @@ import React from "react";
 import { FONTS, COLORS } from "../../UiConstants";
 import close from "../../assets/close.png";
 import { useAppSelector } from "../../store/hooks";
+import { toast } from "react-hot-toast";
 
 interface Props {
   book: any
@@ -420,7 +421,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType 
             Go Back
           </button>
           <button
-            onClick = {() => { onConfirm(logData)}}
+            onClick = {() => { toast.error("Please return the book at library before Pay")}}
             className="px-6 py-2 text-xs rounded-md cursor-pointer"
             style={{
               ...FONTS.requestbutton,
