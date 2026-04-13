@@ -1,5 +1,6 @@
 import axios from "axios";
 import { ClearLocalStorage, GetLocalStorage } from "../utils/localStorage";
+import { APP_CONFIG } from "../Config/appConfig"; 
 
 const backEndUrl: string = import.meta.env.VITE_API_URL;
 
@@ -32,6 +33,7 @@ httpClient.interceptors.response.use(
     ) {
       localStorage.removeItem('authToken');
       ClearLocalStorage();
+      window.location.href = `${APP_CONFIG.WEBSITE_URL}/?login=true`;
       window.location.reload();
     }
     return Promise.reject(error);

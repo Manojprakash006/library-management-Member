@@ -18,12 +18,28 @@ import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooks
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
+import { ClearLocalStorage } from "../utils/localStorage";
+import { APP_CONFIG } from "../Config/appConfig";
 
 const DashboardLayout = () => {
 
   const dispatch = useAppDispatch();
   const { status } = useAppSelector((state) => state.dashboard);
   const { unreadCount } = useAppSelector((state) => state.notifications);
+
+
+useEffect(() => {
+  const token = localStorage.getItem("authToken");
+
+  if (!token) {
+    navigate("/?login=true", { replace: true });
+  }
+}, []);
+
+
+
+
+
 
   useEffect(() => {
       let userId = "";
@@ -87,8 +103,7 @@ const DashboardLayout = () => {
                   className="sm:text-sm"
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
-                  Welcome back, {name.toUpperCase()}! 
-                  
+                  Welcome back, {name.toUpperCase()}!
                 </p>
               </div>
             </div>
@@ -128,12 +143,18 @@ const DashboardLayout = () => {
               </button>
 
               <button
+                // onClick={() => {
+                //   setShowToast(true);
+                //   setTimeout(() => {
+                //     setShowToast(false);
+                //     navigate("/");
+                //   }, 2000);
+                // }}
                 onClick={() => {
-                  setShowToast(true);
-                  setTimeout(() => {
-                    setShowToast(false);
-                    navigate("/");
-                  }, 2000);
+                  ClearLocalStorage();
+                  localStorage.removeItem("authToken");
+
+                  window.location.href = `${APP_CONFIG.WEBSITE_URL}/?login=true`;
                 }}
                 className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:text-base rounded-lg border border-[#D12323]"
                 style={{ background: BACKGROUND.bg_red, color: COLORS.white }}
@@ -155,7 +176,6 @@ const DashboardLayout = () => {
         </div>
       )}
 
-      
       <div className="flex-1 w-full px-3 sm:px-4 md:px-6 ">
         <div className="w-full p-4 sm:p-6">
           <Outlet />
@@ -164,7 +184,7 @@ const DashboardLayout = () => {
 
       {!shouldHideStats && (
         <div className="space-y-6 px-3 sm:px-4 md:px-12 mb-8">
-            <UserStats />
+          <UserStats />
         </div>
       )}
 
