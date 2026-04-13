@@ -30,18 +30,13 @@ const DashboardLayout = () => {
   const { unreadCount } = useAppSelector((state) => state.notifications);
 
 
-useEffect(() => {
-  const token = localStorage.getItem("authToken");
+  useEffect(() => {
+    const token = localStorage.getItem("authToken");
 
-  if (!token) {
-    navigate("/?login=true", { replace: true });
-  }
-}, []);
-
-
-
-
-
+    if (!token) {
+      navigate("/?login=true", { replace: true });
+    }
+  }, []);
 
   useEffect(() => {
       let userId = "";
@@ -64,7 +59,7 @@ useEffect(() => {
           dispatch(fetchFavourites(userId));
         }
       }
-    }, [dispatch]);
+  }, [dispatch]);
   
   const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);
@@ -146,9 +141,6 @@ useEffect(() => {
               </button>
 
               <button
-                
-                
-
                 onClick={() => {
                   ClearLocalStorage();
                   localStorage.removeItem("authToken");
