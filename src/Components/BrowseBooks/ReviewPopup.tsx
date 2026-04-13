@@ -28,44 +28,52 @@ const ReviewPopup = ({ book, onClose }: any) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/40 flex justify-center items-center">
+    <div className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm flex justify-center items-center px-2">
       
-      <div className="relative bg-white rounded-xl w-[95%] sm:w-[600px] lg:w-[700px] max-h-[85vh] flex flex-col overflow-hidden">
+      <div className="relative bg-white/95 backdrop-blur-md rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         
-        <div className="sticky top-0 z-10 bg-white border-b px-4 py-3 flex justify-between items-center">
-          <h2 className="text-base sm:text-lg font-bold">Reviews</h2>
+        <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b px-5 py-4 flex justify-between items-center">
+          <h2 className="text-lg sm:text-xl font-semibold text-gray-800 tracking-wide">
+            Reviews
+          </h2>
 
           <button
             onClick={onClose}
-            className="text-xl sm:text-2xl font-bold text-gray-600 hover:text-red-500 transition"
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-100 text-gray-600 hover:text-red-500 transition"
           >
             ✕
           </button>
         </div>
 
-        <div className="overflow-y-auto px-4 py-3">
+        <div className="overflow-y-auto px-5 py-4 space-y-4">
+          
           {reviewsLoading ? (
-            <p>Loading...</p>
+            <p className="text-center text-gray-500">Loading...</p>
           ) : bookReviews.length === 0 ? (
-            <p>No reviews found</p>
+            <p className="text-center text-gray-500">No reviews found</p>
           ) : null}
 
           {bookReviews.map((reviews) => (
-            <div key={reviews._id} className="border-b py-3">
-              
-              <p className="font-semibold text-sm sm:text-base">
-                {reviews.memberName}
-              </p>
+            
+            <div
+              key={reviews._id}
+              className="bg-white rounded-xl p-4 shadow-sm border hover:shadow-md transition"
+            >
+              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                <p className="font-semibold text-gray-800 text-sm sm:text-base">
+                  {reviews.memberName}
+                </p>
 
-              <p className="text-xs sm:text-sm text-gray-500">
-                {reviews.reviewTitle}
-              </p>
+                <p className="text-xs sm:text-sm text-gray-400 mt-1 sm:mt-0">
+                  {reviews.reviewTitle}
+                </p>
+              </div>
 
-              <div className="flex items-center mt-1">
+              <div className="flex items-center mt-2">
                 {[...Array(5)].map((_, i) => (
-                  <img 
+                  <img
                     key={i}
-                    className="w-3 h-3 sm:w-4 sm:h-4"
+                    className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 hover:scale-110"
                     src={i < Math.round(reviews.rating || 0) ? star : star1}
                   />
                 ))}
@@ -75,29 +83,31 @@ const ReviewPopup = ({ book, onClose }: any) => {
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm mt-1">
+              <p className="text-sm text-gray-700 mt-2 leading-relaxed">
                 {reviews.review}
               </p>
 
-              <div className="flex items-center gap-2 mt-2">
+              <div className="flex items-center justify-end mt-3 gap-2">
                 <button
                   onClick={() => toggleLike(reviews._id)}
-                  className="flex items-center justify-center p-1 sm:p-2 rounded-full active:scale-95 transition"
+                  className="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-gray-100 active:scale-95 transition"
                 >
                   <img
-                    className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"
-                    src={ reviews?.likedBy?.some((id: any) => id?.toString() === userId)
-                        ? thumbBlack : thumbWhite}
+                    className="w-4 h-4 sm:w-5 sm:h-5"
+                    src={
+                      reviews?.likedBy?.some((id: any) => id?.toString() === userId)
+                        ? thumbBlack
+                        : thumbWhite
+                    }
                     alt="like"
                   />
+                  <span className="text-xs sm:text-sm text-gray-600">
+                    {reviews?.likeCount ?? 0}
+                  </span>
                 </button>
-
-                <span className="text-xs sm:text-sm md:text-base">
-                  {reviews?.likeCount ?? 0}
-                </span>
               </div>
-
             </div>
+
           ))}
         </div>
 
