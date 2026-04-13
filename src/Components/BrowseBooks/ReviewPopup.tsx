@@ -5,6 +5,8 @@ import star from "../../assets/star.png"
 import star1 from "../../assets/star1.png"
 import { toggleReviewLikeData } from "../../features/browseBooks/thunks/likeCountThunk";
 import { jwtDecode } from "jwt-decode";
+import thumbBlack from "../../assets/thumps_up_black.png";
+import thumbWhite from "../../assets/thumbs-up_white.png";
 
 const ReviewPopup = ({ book, onClose }: any) => {
 
@@ -26,8 +28,8 @@ const ReviewPopup = ({ book, onClose }: any) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex justify-center items-center">
-      <div className="bg-white p-5 rounded-xl w-175 max-h-[80vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/40 flex justify-center items-center">
+      <div className="relative z-50 bg-white p-5 rounded-xl w-[90%] sm:w-[600px] lg:w-[700px] max-h-[80vh] overflow-y-auto">
         <h2 className="text-lg font-bold mb-4 underline">Reviews</h2>
 
         {reviewsLoading ? (
@@ -57,13 +59,22 @@ const ReviewPopup = ({ book, onClose }: any) => {
 
             <p className="text-sm mt-1">{reviews.review}</p>
 
-            <button
-              onClick={() => toggleLike(reviews._id)}
-              className="mt-2 flex items-center gap-1"
-            >
-              {reviews.likedBy ?.some((id: any) => id.toString() === userId) ? "❤️" : "🤍"}
-              <span className="text-sm">{reviews.likeCount || 0}</span>
-            </button>
+            <div className="flex items-center gap-2 sm:gap-2">
+              <button
+                onClick={() => toggleLike(reviews._id)}
+                className="flex items-center justify-center p-1 sm:p-2 rounded-full active:scale-95 transition"
+              >
+                <img
+                  className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6"
+                  src={ reviews?.likedBy?.some((id: any) => id?.toString() === userId)
+                      ? thumbBlack : thumbWhite
+                  }
+                  alt="like"
+                />
+              </button>
+
+              <span className="text-xs sm:text-sm md:text-base"> {reviews?.likeCount ?? 0} </span>
+            </div>
           </div>
         ))}
 
