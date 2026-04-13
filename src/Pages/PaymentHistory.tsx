@@ -27,12 +27,9 @@ export const PaymentHistory = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'pending' | 'paid'>('pending');
-
   const pendingFines = fines.filter((f: Fine) => f.status === 'pending' || f.status === 'UNPAID');
   const paidFines = fines.filter((f: Fine) => f.status === 'paid' || f.status === 'PAID' || f.status === 'SUCCESS');
   const displayedFines = activeTab === 'pending' ? pendingFines : paidFines;
-
-  // Since it's member view, we only show their fines
   const selectedMemberFines = pendingFines;
   const selectedMemberPaidFines = paidFines;
 
@@ -43,7 +40,6 @@ export const PaymentHistory = () => {
       console.log('Fetching fines for member:', currentMemberId);
       dispatch(fetchMemberFines(currentMemberId));
     }
-
     return () => {
       dispatch(clearFines());
     };
@@ -56,13 +52,10 @@ export const PaymentHistory = () => {
     if (!fine) return;
 
     try {
-      const fineId = fine._id || fine.id;
-      
+      const fineId = fine._id || fine.id;      
       console.log('Initiating payment for Fine ID:', fineId);
-      const response = await api.member.payments.createOrder(fineId || '');
-      
+      const response = await api.member.payments.createOrder(fineId || '');      
       console.log('Backend Response:', response.data);
-
       const orderData = response.data?.data || response.data;
       const { orderId, amount, currency } = orderData;
 
@@ -287,7 +280,6 @@ export const PaymentHistory = () => {
                   {footerStats.email} {footerStats.phone && `• ${footerStats.phone}`}
                 </div>
               </div>
-
               {activeTab === 'pending' ? (
                 <>
                   <div className="flex-1">
@@ -303,16 +295,14 @@ export const PaymentHistory = () => {
                               <Receipt size={20} className="text-blue-600" />
                            </div>
                            <div>
-                              <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Payment Method</p>
+                       <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Payment Method</p>
                               <p className="text-sm font-bold text-gray-800">Razorpay Secure Checkout</p>
-                           </div>
+                    </div>
                         </div>
-
                         <p className="text-[11px] text-gray-500 mb-4 px-1">
-                          By clicking the button below, you will be redirected to the secure Razorpay payment gateway to complete your transaction.
+                  By clicking the button below, you will be redirected to the secure Razorpay payment gateway to complete your transaction.
                         </p>
-
-                        <button
+              <button
                           onClick={handleProcessRazorpay}
                           disabled={isLoading || totalPendingAmount === 0}
                           className="w-full py-4 rounded-xl text-white text-base font-bold transition hover:shadow-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center bg-blue-600 shadow-sm"

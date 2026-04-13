@@ -7,7 +7,7 @@ import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { useAppDispatch } from "../store/hooks";
 
 export default function App() {
-
+    
   const dispatch = useAppDispatch();
 
   useEffect(() => {

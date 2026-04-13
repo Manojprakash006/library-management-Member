@@ -10,7 +10,7 @@ import {
   markAllNotificationsAsRead,
 } from "../features/notifications/thunks/notificationsThunk";
 import { type Notification } from "../features/notifications/services/notifications";
-
+ 
 export default function Notifications() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();

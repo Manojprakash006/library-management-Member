@@ -5,7 +5,7 @@ import BookDetailsPopup from "../Components/BrowseBooks/BookDetailsPopup";
 import RequestPopup from "../Components/BrowseBooks/RequestPopup";
 import SuccessPopup from "../Components/BrowseBooks/successPopup";
 import type { Book } from "../DataTypes/type";
-
+   
 
 export default function BrowsePage() {
   const [searchText, setSearchText] = useState("");
