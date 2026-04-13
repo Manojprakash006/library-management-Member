@@ -42,6 +42,10 @@ export const API_END_POINTS = {
     markallread: "/library/members/notifications/mark-all-read",
   },
 
+  BookRequest: {
+    Cancel: "/library/requests/requests/:id/cancel",
+  },
+
   payments: {
     get: "/library/payments/fines/member/:id",
     createPayment: "/library/payments/fines/:id/create-razorpay-order",

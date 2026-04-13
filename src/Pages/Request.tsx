@@ -7,8 +7,12 @@ import RejectedDetailsPopup from "../Components/Request/RejectedDetailsPopup";
 import EmailPreviewPopup from "../Components/Request/EmailPreviewPopup";
 import DeclineEmailPopup from "../Components/Request/DeclineEmailPopup";
 import RequesrHeader from "../Components/Request/RequestHeader";
+import { useAppDispatch } from "../store/hooks";
+import { cancelRequestThunk } from "../features/bookRequest";
+import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 
 export default function MyRequests() {
+  const dispatch = useAppDispatch();
   const [showCancel, setShowCancel] = useState(false);
   const [showCancelSuccess, setShowCancelSuccess] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
@@ -24,12 +28,17 @@ export default function MyRequests() {
     setShowDetails(true);
   };
 
+  const handleCancelClick = (req: any) => {
+    setSelectedRequest(req);
+    setShowCancel(true);
+  };
+
   return (
     <div className=" bg-white space-y-6">
       <RequesrHeader />
 
       <RequestCardsSection
-        onCancel={() => setShowCancel(true)}
+        onCancel={handleCancelClick}
        
         onViewDetails={handleViewDetails}
         onViewRejected={() => setShowRejected(true)}
@@ -37,12 +46,22 @@ export default function MyRequests() {
         onViewDecline={() => setShowDecline(true)}
       />
 
-      {showCancel && (
+      {showCancel && selectedRequest && (
         <CancelPopup
           onClose={() => setShowCancel(false)}
+          request={selectedRequest}
           onConfirm={() => {
-            setShowCancel(false);
-            setShowCancelSuccess(true);
+            dispatch(cancelRequestThunk(selectedRequest._id))
+              .unwrap()
+              .then(() => {
+                setShowCancel(false);
+                setShowCancelSuccess(true);
+                dispatch(fetchRecentRequestData() as any);
+              })
+              .catch((err: any) => {
+                console.error("Failed to cancel: ", err);
+                setShowCancel(false);
+              });
           }}
         />
       )}
