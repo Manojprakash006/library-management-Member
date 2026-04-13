@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { FONTS, BACKGROUND } from "../../UiConstants";
 import review from "../../assets/review.png";
 import warningicon from "../../assets/warningicon.png";
@@ -9,6 +10,7 @@ type Props = {
   onReview: (book: any) => void;
   onPayFine: (book: any) => void;
 };
+
 
 function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
   
@@ -46,7 +48,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
   return (
     <div className="space-y-4">
-      {books.map((book) => {
+      {books.filter((book) => book.status !== "Returned").map((book) => {
 
         const isTakingHome = book.issueType === "Taking Home";
         const daysLeft = getDaysLeft(book.dueDate);
@@ -124,9 +126,11 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
                 {!isReturned && !isOverdue && (
                   <button
                     onClick={() => onRenew(book)}
-                    className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+                    disabled = {book.renewCount >= 2}
+                    className={`px-4 py-2 rounded-lg ${book.renewCount >= 2 ? 
+                      "bg-gray-400 cursor-not-allowed" : "bg-blue-600 text-white"}`}
                   >
-                    Renew
+                    {book.renewCount >= 2? "Limit Reached" : "Renew"}
                   </button>
                 )}
 
@@ -190,7 +194,15 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
             <div className="flex justify-end">
               <button
-                onClick={() => onReview(book)}
+                onClick={() => {
+                  if (book.hasReview) {
+                    toast.error(
+                      "Review already exists for this book by this member."
+                    );
+                    return;
+                  }
+                  onReview(book);
+                }}
                 className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg"
               >
                 <img src={review} className="w-4 h-4" />

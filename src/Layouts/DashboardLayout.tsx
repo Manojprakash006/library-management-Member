@@ -18,6 +18,7 @@ import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooks
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
+import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 
 const DashboardLayout = () => {
 
@@ -26,7 +27,6 @@ const DashboardLayout = () => {
   const { unreadCount } = useAppSelector((state) => state.notifications);
 
   useEffect(() => {
-      console.log("Calling api once");
       let userId = "";
       const token = localStorage.getItem("authToken");
   
@@ -35,7 +35,6 @@ const DashboardLayout = () => {
          userId = decoded.userId;
       }
 
-      console.log("User Id :", userId);
       if(status === "idle") {
         dispatch(fetchDashboardData());
         dispatch(fetchOverdueBooksData()); 
@@ -43,12 +42,12 @@ const DashboardLayout = () => {
         dispatch(fetchborrowedBooksData());
         dispatch(fetchBrowseBooksData());
         dispatch(fetchUnreadNotifications());
+        dispatch(fetchBooksData());
         if(userId) {
           dispatch(fetchFavourites(userId));
         }
       }
-      console.log("Dashboard Useeffect running")
-    }, [])
+    }, [dispatch]);
   
   const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);

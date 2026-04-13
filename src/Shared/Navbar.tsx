@@ -27,7 +27,7 @@ const Navbar = () => {
   const { data: myBooks } = useAppSelector((state) => state.myBooks);
   
   const totalMyRequest = requests?.length || 0;
-  const totalMyBooks = myBooks?.length || 0;
+  const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
 
   return (
     <div className="w-full py-2 sm:py-3 sticky top-0 z-50">
