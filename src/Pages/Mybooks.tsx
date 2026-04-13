@@ -149,9 +149,8 @@ export default function MyBooks() {
               const decoded: any = JSON.parse(atob(token.split(".")[1]));
 
               const memberID = decoded.userId || decoded.id;
-              const memberName = decoded.name || decoded.name || decoded.name || "Member";
 
-              if(!memberID || !memberName) {
+              if(!memberID) {
                 alert("invalid token data");
                 return;
               }
@@ -162,7 +161,6 @@ export default function MyBooks() {
                 await dispatch(createReviewThunk({
                   bookId: finalBookId,
                   memberId: memberID,
-                  memberName: memberName,
                   rating: data.rating,
                   reviewTitle: data.reviewTitle,
                   review: data.review,

@@ -10,6 +10,8 @@ const ReviewPopup = ({ book, onClose }: any) => {
 
   const dispatch = useAppDispatch();
   const { bookReviews, reviewsLoading } = useAppSelector((state) => state.getReview);
+  console.log("from review popup for names? :", bookReviews);
+  console.log("review count :", bookReviews);
   const token = localStorage.getItem("authToken");
   const userId = token? (jwtDecode(token) as any).userId: null;
 
@@ -59,7 +61,7 @@ const ReviewPopup = ({ book, onClose }: any) => {
               onClick={() => toggleLike(reviews._id)}
               className="mt-2 flex items-center gap-1"
             >
-              {reviews.likedBy ?.includes(userId) ? "❤️" : "🤍"}
+              {reviews.likedBy ?.some((id: any) => id.toString() === userId) ? "❤️" : "🤍"}
               <span className="text-sm">{reviews.likeCount || 0}</span>
             </button>
           </div>
