@@ -3,6 +3,7 @@ import send from "../../../assets/send.png";
 import close from "../../../assets/close.png";
 import alerticon1 from "../../../assets/alerticon1.png";
 import type { BookInfo } from "../../../DataTypes/type";
+import { useState } from "react";
 interface Props {
   book: BookInfo;
   onClose: () => void;
@@ -10,6 +11,9 @@ interface Props {
 }
 
 const RequestPopup = ({book, onClose, onSubmit }: Props) => {
+
+  const [requestType, setRequestType] = useState("");
+  
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white w-full max-w-175 rounded-xl shadow-xl overflow-hidden mx-4">
@@ -175,7 +179,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
               </span>
             </div>
 
-            <div>
+            {/* <div>
               <label
                 className=" sm:text-sm"
                 style={{
@@ -190,6 +194,31 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
                 placeholder="Enter request type..."
                 className="w-full mt-2 border border-gray-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
               />
+            </div> */}
+
+            <div className="px-5 py-4">
+              <label
+                className="block  mb-1 "
+                style={{
+                  ...FONTS.section_column2,
+                  color: COLORS.sub_head,
+                }}
+              >
+                Request Type
+              </label>
+              <select
+                value={requestType}
+                onChange={(e) => setRequestType(e.target.value)}
+                className="w-full rounded-lg bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+              >
+                <option value="" disabled>
+                  Select request type
+                </option>
+                <option value="Taking Home">Taking Home</option>
+                <option value="Reading Inside Library">
+                  Reading Inside Library
+                </option>
+              </select>
             </div>
           </div>
 

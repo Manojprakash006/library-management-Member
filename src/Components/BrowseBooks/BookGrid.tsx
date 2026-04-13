@@ -11,6 +11,7 @@ import star1 from '../../assets/star1.png';
 interface Props {
   onView: (book: Book) => void;
   onRequest: (book: Book) => void;
+  onViewReviews: (book: Book) => void;
   isFavouritePage?: boolean;
   searchText: string;
 }
@@ -18,6 +19,7 @@ interface Props {
 const BookGrid = ({
   onView,
   onRequest,
+  onViewReviews,
   isFavouritePage,
   searchText,
 }: Props) => {
@@ -73,9 +75,9 @@ const BookGrid = ({
       )}
 
       {Array.isArray(filteredBooks) &&
-        filteredBooks.map((book, index) => (
+        filteredBooks.map((book) => (
           <div
-            key={index}
+            key={book._id}
             className="rounded-xl bg-[#F9FAFB] p-5 shadow-[0_0_4px_0_rgba(0,0,0,0.25)]"
           >
             <div className="flex justify-between">
@@ -119,13 +121,13 @@ const BookGrid = ({
 
             <div className="flex items-center mt-2">
               {[...Array(5)].map((_, i) => (
-                <img key={i} src={star} className="w-4 h-4" />
+                <img key={i} src={i < Math.round(book.rating || 0)? star : star1} className="w-4 h-4" />
               ))}
               <span
                 className="ml-2 text-sm "
                 style={{ color: COLORS.close }}
               >
-                {book.rating}
+                {book.rating || 0}
               </span>
             </div>
 
@@ -145,45 +147,37 @@ const BookGrid = ({
             </div>
 
             <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              
-
+  
               {!isFavouritePage && (
-                <div className="flex gap-3 w-full sm:w-auto">
-                  <button
-                    className="w-full sm:w-auto border border-[#99A1AF]
-                      rounded-lg px-3 py-2 text-xs"
-                    style={{ ...FONTS.section_column2, color: COLORS.black1 }}
-                    onClick={() => onView(book)}
-                  >
-                    View Details
-                  </button>
-
-                  <button
-                    className="w-full sm:w-auto  text-white rounded-lg px-3 py-2 text-xs"
-                    style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
-                    onClick={() => onRequest(book)}
-                  >
-                    Request Book
-                  </button>
-
-                  <div className="flex items-center mt-2">
-                    {[...Array(5)].map((_, i) => (
-                      <img
-                        key={i}
-                        src={i < Math.round(book.avgRating || 0) ? star : star1}
-                        className="w-4 h-4"
-                      />
-                    ))}
-
-                    <span
-                      className="ml-2 text-sm"
-                      style={{ color: COLORS.close }}
+                <>
+                  <div>
+                    <button
+                      className="text-sm text-purple-600 underline mt-2"
+                      onClick={() => onViewReviews(book)}
                     >
-                      {book.avgRating || 0} ({book.totalReviews || 0})
-                    </span>
+                      View Reviews ({book.totalReviews || 0})
+                    </button>
                   </div>
 
-                </div>
+                  <div className="flex gap-3 w-full sm:w-auto justify-end">
+                    <button
+                      className="w-full sm:w-auto border border-[#99A1AF]
+                      rounded-lg px-3 py-2 text-xs"
+                      style={{ ...FONTS.section_column2, color: COLORS.black1 }}
+                      onClick={() => onView(book)}
+                    >
+                      View Details
+                    </button>
+
+                    <button
+                      className="w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs"
+                      style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
+                      onClick={() => onRequest(book)}
+                    >
+                      Request Book
+                    </button>
+                  </div>
+                </>
               )}
             </div>
           </div>

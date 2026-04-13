@@ -18,8 +18,10 @@ import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooks
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
-import { ClearLocalStorage } from "../utils/localStorage";
+import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import { APP_CONFIG } from "../Config/appConfig";
+import { ClearLocalStorage } from "../utils/localStorage";
+
 
 const DashboardLayout = () => {
 
@@ -57,11 +59,12 @@ useEffect(() => {
         dispatch(fetchborrowedBooksData());
         dispatch(fetchBrowseBooksData());
         dispatch(fetchUnreadNotifications());
+        dispatch(fetchBooksData());
         if(userId) {
           dispatch(fetchFavourites(userId));
         }
       }
-    }, [])
+    }, [dispatch]);
   
   const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);
@@ -143,13 +146,9 @@ useEffect(() => {
               </button>
 
               <button
-                // onClick={() => {
-                //   setShowToast(true);
-                //   setTimeout(() => {
-                //     setShowToast(false);
-                //     navigate("/");
-                //   }, 2000);
-                // }}
+                
+                
+
                 onClick={() => {
                   ClearLocalStorage();
                   localStorage.removeItem("authToken");

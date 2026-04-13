@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { useState } from "react";
 import { fetchBookRequestThunk } from "../../features/browseBooks/thunks/bookRequestThunk";
 import { jwtDecode } from "jwt-decode";
+import toast from "react-hot-toast";
 
 interface Props {
   book: Book;
@@ -43,15 +44,35 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
       const resultAction = await dispatch(fetchBookRequestThunk(payload));
 
       if (fetchBookRequestThunk.fulfilled.match(resultAction)) {
-        console.log("Request stored in DB :", resultAction.payload);
         onSubmit();
+        toast.success("Book Requested successfully");
       } else {
-        console.error("Request failed :", resultAction.payload);
+        const errorMessage =
+          resultAction.payload || "Something went wrong";
+
+        console.error("Request failed :", errorMessage);
+
+        if (
+          errorMessage.includes("already borrowed")
+        ) {
+          toast.error(
+            "You have already borrowed this book. Please return it before requesting again."
+          );
+        } else if (
+          errorMessage.includes("already requested")
+        ) {
+          toast.error(
+            "You already requested this book. Your request is still pending."
+          );
+        } else {
+          toast.error(errorMessage);
+        }
       }
     } catch (error) {
       console.error("Error :", error);
     }
   };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
       <div
