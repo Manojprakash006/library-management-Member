@@ -3,7 +3,7 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import type { Request } from "../../DataTypes/Request";
 
 interface Props {
-  onCancel: () => void;
+  onCancel: (req: Request) => void;
   
   onViewDetails: (req: Request) => void;
   onViewRejected: () => void;
@@ -96,7 +96,7 @@ const RequestCardsSection = ({
             <div className="flex flex-wrap gap-3 w-full sm:w-auto">
               {req.status.toLowerCase() === "pending" && (
                 <button
-                  onClick={onCancel}
+                  onClick={() => onCancel(req)}
                   className="px-3 py-1.5 rounded-md hover:bg-red-200 transition w-full sm:w-auto"
                   style={{
                     ...FONTS.section_column2,

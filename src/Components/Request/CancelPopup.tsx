@@ -7,9 +7,10 @@ import warningicon from "../../assets/warningicon.png";
 interface Props {
   onClose: () => void;
   onConfirm: () => void;
+  request: any;
 }
 
-export default function CancelPopup({ onClose, onConfirm }: Props) {
+export default function CancelPopup({ onClose, onConfirm, request }: Props) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -99,7 +100,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.black1,
                 }}
               >
-                The Art of Computer Programming
+                {request?.bookId?.title || "N/A"}
               </span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center pb-2 gap-1">
@@ -117,7 +118,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.black1,
                 }}
               >
-                Donald Knuth
+                {request?.bookId?.author || "N/A"}
               </span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1">
@@ -135,7 +136,7 @@ export default function CancelPopup({ onClose, onConfirm }: Props) {
                   color: COLORS.black1,
                 }}
               >
-                REQ-145
+                {request?.requestId || "N/A"}
               </span>
             </div>
           </div>
