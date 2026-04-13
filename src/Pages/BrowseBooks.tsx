@@ -6,9 +6,13 @@ import RequestPopup from "../Components/BrowseBooks/RequestPopup";
 import SuccessPopup from "../Components/BrowseBooks/successPopup";
 import type { Book } from "../DataTypes/type";
 import ReviewPopup from "../Components/BrowseBooks/ReviewPopup";
+import { useAppDispatch } from "../store/hooks";
+import { fetchDashboardData } from "../features/dashboard/thunks/dashboardThunk";
+import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 
 
 export default function BrowsePage() {
+
   const [searchText, setSearchText] = useState("");
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [showDetailsPopup, setShowDetailsPopup] = useState(false);
@@ -16,6 +20,8 @@ export default function BrowsePage() {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [requestedBook, setRequestedBook] = useState<string | null>(null);
   const [showReviewList, setShowReviewList] = useState(false);
+
+  const dispatch = useAppDispatch();
 
   const handleViewReviews = (book: Book) => {
     setSelectedBook(book);
@@ -57,10 +63,12 @@ export default function BrowsePage() {
         <RequestPopup
           book={selectedBook}
           onClose={() => setShowRequestPopup(false)}
-          onSubmit={() => {
+          onSubmit={async () => {
             setShowRequestPopup(false);
             setRequestedBook(selectedBook.title);
             setShowSuccessPopup(true);
+            await dispatch(fetchDashboardData()).unwrap();
+            await dispatch(fetchRecentRequestData()).unwrap();
           }}
         />
       )}
