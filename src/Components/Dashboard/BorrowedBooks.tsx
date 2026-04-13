@@ -4,13 +4,11 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import bluebook from "../../assets/bluebook.png";
 import arrow2 from "../../assets/arrow2.png";
 import { useNavigate } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { useEffect, useState, useRef } from "react";
-import { fetchborrowedBooksData } from "../../features/dashboard/thunks/borrowedBooksThuk";
+import { useAppSelector } from "../../store/hooks";
+import { useState, useRef } from "react";
 
 const CurrentlyBorrowed = () => {
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
 
   const { borrowedBooks, loading, error } = useAppSelector( (state) => state.borrowBooks );
 
@@ -154,7 +152,7 @@ const CurrentlyBorrowed = () => {
                     <p
                       style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                     >
-                      {formatDate(book._id)}
+                      {book.issueId}
                     </p>
                   </div>
 

@@ -19,7 +19,7 @@ const ReviewPopup = ({ book, onClose }: any) => {
 
   useEffect(() => {
     if(book?._id) {
-      dispatch(fetchBookReviewsData(book._id));
+      dispatch(fetchBookReviewsData(book._id));``
     }
   }, [book?._id]);
 

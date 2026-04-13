@@ -169,7 +169,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
                 <p>Issue ID</p>
-                <p>{book._id}</p>
+                <p>{book.issueId}</p>
               </div>
 
               <div>

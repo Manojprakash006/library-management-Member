@@ -11,7 +11,7 @@ type Props = {
 
 export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
 
-  const { borrowedBooks, loading, error } = useAppSelector((state) => state.borrowBooks);
+  const { loading, error } = useAppSelector((state) => state.borrowBooks);
   
     if (loading) return <p>Loading...</p>;
     if (error) return <p>{error}</p>;
@@ -87,7 +87,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
               <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                 Issue ID
               </p>
-              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>{book?._id}</p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>{book?.issueId}</p>
             </div>
 
             <div className="space-y-3">
