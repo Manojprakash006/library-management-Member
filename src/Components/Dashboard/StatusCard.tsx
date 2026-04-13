@@ -5,13 +5,13 @@ import reserveIcon from "../../assets/calendorcard.png";
 import overdueIcon from "../../assets/notcard.png";
 import fineIcon from "../../assets/dollrcard.png";
 import { FONTS} from "../../UiConstants";
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useAppSelector } from "../../store/hooks";
 
 const StatusCard = () => {
 
-  const dispatch = useAppDispatch();
   const { dashboardStats } = useAppSelector((state) => state.dashboard);
-  const { data: overdueBooks = [] } = useAppSelector((state) => state.overDueBooks);
+  const { data: myBooks } = useAppSelector((state) => state.myBooks);
+  const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
 
 const cards = [
   {
@@ -30,7 +30,7 @@ const cards = [
   },
   {
     title: "Active Reservations",
-    value: dashboardStats.activeReservations,
+    value: totalMyBooks,
     subtitle: "In queue",
     icon: reserveIcon,
     bg: "bg-gradient-to-bl from-[#BB80EA] to-[#720CBB]",

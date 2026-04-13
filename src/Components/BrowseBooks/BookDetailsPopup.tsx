@@ -3,6 +3,7 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import whitebook from "../../assets/whitebook.png";
 import close from "../../assets/close.png";
 import star from "../../assets/star.png";
+import star1 from "../../assets/star1.png";
 
 interface Props {
   book: Book;
@@ -63,8 +64,17 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
 
           <div className="flex flex-wrap items-center gap-4 mb-3">
             <div className="flex items-center gap-1">
-              <img src={star} alt="star" className="h-4 w-4" />
-              <span style={{ color: COLORS.close }}>{book.rating}</span>
+              {[1, 2, 3, 4, 5].map((i) => {
+                const rating = book.rating || 0;
+
+                if (rating >= i) {
+                  return <img key={i} src={star} className="h-4 w-4" />;
+                } else if (rating >= i - 0.5) {
+                  return <img key={i} src={star} className="h-4 w-4" />;
+                } else {
+                  return <img key={i} src={star1} className="h-4 w-4" />;
+                }
+              })}
             </div>
             <p style={{ color: COLORS.green }}>
               {book.available} of {book.quantity} available
