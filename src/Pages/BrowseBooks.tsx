@@ -71,7 +71,7 @@ export default function BrowsePage() {
             await dispatch(fetchRecentRequestData()).unwrap();
           }}
         />
-      )}
+      )}   
 
       {showSuccessPopup && (
         <SuccessPopup
