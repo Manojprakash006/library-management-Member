@@ -1,18 +1,24 @@
 import { FONTS,COLORS,  BACKGROUND } from "../../../UiConstants";
 import close from "../../../assets/close.png";
-
-import star from "../../../assets/star.png";
+import type {BookInfo} from "../../../DataTypes/type"
+import goldStar from "../../../assets/star.png";
+import star1 from "../../../assets/star1.png";
 import tick from "../../../assets/tick.png";
 import review from "../../../assets/review.png";
 import request from "../../../assets/request.png";
 import alerticon1 from "../../../assets/alerticon1.png";
+import { useAppSelector } from "../../../store/hooks";
 
 interface Props {
+  book: BookInfo;
   onClose: () => void;
   onEdit: () => void;
 }
 
-const ReviewPopup = ({ onClose, onEdit }: Props) => {
+const ReviewPopupView = ({ onClose, onEdit, book }: Props) => {
+
+  const { bookReviews } = useAppSelector((state) => state.getReview);
+  
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       
@@ -43,7 +49,8 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.black2,
                 }}
               >
-                Review submitted on 2023-11-29
+                Review submitted on {bookReviews.length > 0 ? new Date(bookReviews[0].createdAt).toLocaleDateString() :
+                  "No reviews"}
               </p>
             </div>
           </div>
@@ -76,7 +83,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                Code Complete
+                {book?.bookId?.title}
               </p>
               <p
                 style={{
@@ -84,7 +91,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.black2,
                 }}
               >
-                Steve McConnell
+                {book?.bookId?.author}
               </p>
               <p
                 className="text-xs text-gray-400"
@@ -93,7 +100,8 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                Read: 2023-11-10 - 2023-11-28
+                {book.issueDate ? new Date(book.issueDate).toLocaleDateString() : "N/A"} - 
+                {book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "N/A"}
               </p>
             </div>
           </div>
@@ -114,12 +122,10 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
               Your Rating
             </p>
             <div className="flex items-center gap-2">
-              {[...Array(4)].map((_, i) => (
-                <img key={i} src={star} className="w-5 h-5" alt="star" />
+              {[1,2,3,4,5].map((star) => (
+                <img key={star} 
+                src={star <= (bookReviews[0]?.rating || 0) ? goldStar : star1} className="w-5 h-5" alt="star" />
               ))}
-              <span className="text-base sm:text-lg font-semibold text-yellow-600">
-                4/5
-              </span>
             </div>
           </div>
 
@@ -253,4 +259,4 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
   );
 };
 
-export default ReviewPopup;
+export default ReviewPopupView;

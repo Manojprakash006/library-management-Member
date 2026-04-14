@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 import review from "../../../assets/review.png";
@@ -10,19 +8,17 @@ import alerticon1 from "../../../assets/alerticon1.png";
 import close from "../../../assets/close.png";
 
 interface Props {
+  book: any;
   onClose: () => void;
   onSave: () => void;
 }
 
-const EditReviewPopup = ({ onClose, onSave }: Props) => {
+const EditReviewPopup = ({ onClose, onSave, book }: Props) => {
+
   const [isEditing, setIsEditing] = useState(false);
-  const [rating, setRating] = useState(5);
-  const [title, setTitle] = useState(
-    "Comprehensive guide to writing better code",
-  );
-  const [reviewText, setReviewText] = useState(
-    "Incredibly thorough coverage of software construction. Some sections feel a bit dated, but the core principles remain relevant. Great reference book to have on your shelf.",
-  );
+  const [rating, setRating] = useState(book.rating);
+  const [title, setTitle] = useState(book.reviewTitle);
+  const [reviewText, setReviewText] = useState(book.review);
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">

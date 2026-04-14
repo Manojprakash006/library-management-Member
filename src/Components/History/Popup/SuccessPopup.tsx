@@ -4,9 +4,10 @@ import close from "../../../assets/close.png";
 
 interface Props {
   onClose: () => void;
+  book: any;
 }
 
-const SuccessPopup = ({ onClose }: Props) => {
+const SuccessPopup = ({ onClose, book }: Props) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
       <div className="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -49,7 +50,7 @@ const SuccessPopup = ({ onClose }: Props) => {
             <p>
               Book Request Submitted Successfully! You Will BE NOtified When{" "}
               <span className="font-semibold">
-                "WORKING Effectively With LEgacy Code"{" "}
+                "{book?.bookId?.title}"{" "}
               </span>{" "}
               is Ready to Pickup
             </p>

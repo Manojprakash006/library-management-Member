@@ -12,8 +12,6 @@ const ReviewPopup = ({ book, onClose }: any) => {
 
   const dispatch = useAppDispatch();
   const { bookReviews, reviewsLoading } = useAppSelector((state) => state.getReview);
-  console.log("from review popup for names? :", bookReviews);
-  console.log("review count :", bookReviews);
   const token = localStorage.getItem("authToken");
   const userId = token? (jwtDecode(token) as any).userId: null;
 
@@ -79,7 +77,7 @@ const ReviewPopup = ({ book, onClose }: any) => {
                 ))}
 
                 <span className="ml-2 text-xs sm:text-sm text-gray-500">
-                  {reviews.rating || 0}
+                  ({reviews.rating || 0})
                 </span>
               </div>
 

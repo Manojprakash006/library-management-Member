@@ -9,7 +9,8 @@ import ReviewPopup from "../Components/BrowseBooks/ReviewPopup";
 import { useAppDispatch } from "../store/hooks";
 import { fetchDashboardData } from "../features/dashboard/thunks/dashboardThunk";
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
-
+import { useLocation } from "react-router-dom";
+import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 
 export default function BrowsePage() {
 
@@ -22,6 +23,13 @@ export default function BrowsePage() {
   const [showReviewList, setShowReviewList] = useState(false);
 
   const dispatch = useAppDispatch();
+  const location = useLocation();
+
+  useEffect(() => {
+    if(location.pathname === "/books") {
+      dispatch(fetchBooksData());
+    }
+  }, [location, dispatch]);
 
   const handleViewReviews = (book: Book) => {
     setSelectedBook(book);
