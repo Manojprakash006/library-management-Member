@@ -4,16 +4,32 @@ import star1 from "../../assets/star1.png";
 import eye from "../../assets/eye.png";
 import edit from "../../assets/edit.png";
 import tick from "../../assets/tick.png";
+import { getMyReviewsThunk } from "../../features/history/thunks/getMyReviewThunk";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useEffect } from "react";
 
 interface Props {
-  onViewReview: () => void;
-  onEditReview: () => void;
+  onViewReview: (review: any) => void;
+  onEditReview: (review: any) => void;
 }
 
 const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
+
+  const dispatch = useAppDispatch();
+  const { myReviews, loading } = useAppSelector((state) => state.getMyReview);
+  console.log("log from reviewsection :", myReviews);
+
+  useEffect(() => {
+    dispatch(getMyReviewsThunk());
+  }, [dispatch]);
+
+  if(!myReviews || myReviews.length === 0) {
+    return <p>No reviews found</p>
+  }
+
   return (
     <div className="space-y-4">
-      {[1, 2, 3].map((_, index) => (
+      {myReviews?.map((review: any, index: number) => (
         <div
           key={index}
           className=" rounded-xl border-t-[1.17px] border-t-[#E9D4FF]  p-4 sm:p-5 shadow-sm w-full"
@@ -30,7 +46,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
               color: COLORS.black1,
             }}
           >
-            The Pragmatic Programmer
+            {review.bookId?.title}
           </h3>
           <p
             className=" sm:text-sm mb-2"
@@ -39,15 +55,15 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
               color: COLORS.sub_head,
             }}
           >
-            by Author
+            by {review.bookId?.author}
           </p>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
             <div className="flex gap-1">
-              {[...Array(4)].map((_, i) => (
+              {[...Array(5)].map((_, i) => (
                 <img
                   key={i}
-                  src={i < (index === 0 ? 4 : 3) ? star : star1}
+                  src={i < review.rating ? star : star1}
                   className="w-3.5 h-3.5 sm:w-4 sm:h-4"
                   alt="star"
                 />
@@ -60,7 +76,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
                 color: COLORS.gray,
               }}
             >
-              2023-11-29
+              {new Date(review.createdAt).toLocaleDateString()}
             </span>
             <span
               className="text-xs   px-2 py-0.5 rounded-full"
@@ -82,7 +98,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
                 color: COLORS.black1,
               }}
             >
-              An Absolute Must-Read Fot every Developer!
+              {review.reviewTitle}
             </p>
             <p
               style={{
@@ -90,9 +106,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
                 color: COLORS.black2,
               }}
             >
-              This Book fundamentally Changed How I Approach software
-              Development.The practical Advice Ans timeless Principal
-              Invaluable.Every Chapter OfferAntionaut use daily in my work
+              {review.review}
             </p>
           </div>
 
@@ -109,7 +123,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
 
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
             <button
-              onClick={onViewReview}
+              onClick={() => onViewReview(review)}
               className="px-4 py-2 0 hover:bg-purple-700  rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
               style={{
                 ...FONTS.overdue_sub3,
@@ -121,7 +135,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
               View Full Review
             </button>
             <button
-              onClick={onEditReview}
+              onClick={() => onEditReview(review)}
               className="bg-gray-200 hover:bg-gray-300 text-gray-600 text-xs px-4 py-2 rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
               style={{
                 ...FONTS.overdue_sub3,

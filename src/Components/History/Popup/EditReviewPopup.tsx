@@ -1,24 +1,30 @@
 import { useState } from "react";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
-import review from "../../../assets/review.png";
+import reviewIcon from "../../../assets/review.png";
 import request from "../../../assets/request.png";
 import star from "../../../assets/star.png";
 import tick from "../../../assets/tick.png";
 import alerticon1 from "../../../assets/alerticon1.png";
 import close from "../../../assets/close.png";
+import { updateReviewThunk } from "../../../features/history/thunks/editReviewThunk";
+import { useAppDispatch } from "../../../store/hooks";
+import toast from "react-hot-toast";
 
 interface Props {
   book: any;
+  review: any;
   onClose: () => void;
   onSave: () => void;
 }
 
-const EditReviewPopup = ({ onClose, onSave, book }: Props) => {
+const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
 
-  const [isEditing, setIsEditing] = useState(false);
-  const [rating, setRating] = useState(book.rating);
-  const [title, setTitle] = useState(book.reviewTitle);
-  const [reviewText, setReviewText] = useState(book.review);
+  const dispatch = useAppDispatch();
+
+  const [isEditing, setIsEditing] = useState(true);
+  const [rating, setRating] = useState(review.rating || 0);
+  const [title, setTitle] = useState(review.reviewTitle || "");
+  const [reviewText, setReviewText] = useState(review.review || "");
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
@@ -29,7 +35,7 @@ const EditReviewPopup = ({ onClose, onSave, book }: Props) => {
         >
           <div className="flex items-center gap-3">
             <div className="bg-[linear-gradient(135deg,#00A63E_0%,#009966_100%)] p-2 rounded-full">
-              <img src={review} className="w-4 h-4" />
+              <img src={reviewIcon} className="w-4 h-4" />
             </div>
             <div>
               <h2
@@ -185,8 +191,20 @@ const EditReviewPopup = ({ onClose, onSave, book }: Props) => {
 
             {isEditing ? (
               <button
-                onClick={() => {
+                onClick={ async () => {
                   setIsEditing(false);
+
+                  await dispatch(
+                    updateReviewThunk({
+                      reviewId: review._id,
+                      data: {
+                        rating,
+                        reviewTitle: title,
+                        review: reviewText,
+                      },
+                    })
+                  );
+                  toast.success("Review updated sucessfully")
                   onSave();
                 }}
                 className="flex-1 py-2.5 rounded-md"
@@ -200,7 +218,19 @@ const EditReviewPopup = ({ onClose, onSave, book }: Props) => {
               </button>
             ) : (
               <button
-                onClick={() => setIsEditing(true)}
+                onClick={async() => {
+                  setIsEditing(true);
+
+                  await dispatch(updateReviewThunk({
+                    reviewId: review._id,
+                    data: {
+                      rating,
+                      reviewTitle: title,
+                      review: reviewText
+                    }
+                  }));
+                  onSave();
+                }}
                 className="flex-1 py-2.5 rounded-md"
                 style={{
                   ...FONTS.overdue_sub3_pop,

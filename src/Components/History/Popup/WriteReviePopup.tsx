@@ -50,6 +50,11 @@ export default function WriteReviewPopup({
       return;
     }
 
+    if (reviewText.length < 10 ) {
+      toast.error("Minimum 10 character length required to submit the review");
+      return;
+    }
+
     try {
       const token = localStorage.getItem("authToken");
 
@@ -73,7 +78,7 @@ export default function WriteReviewPopup({
       const resultAction = await dispatch(createReviewThunk(payload));
 
       if (createReviewThunk.fulfilled.match(resultAction)) {
-        toast.success("Review submitted successfully ✅");
+        toast.success("Review submitted successfully");
 
         onSubmit(); 
       } else {
@@ -317,8 +322,5 @@ export default function WriteReviewPopup({
       </div>
     </div>
   );
-}
-function dispatch(arg0: any) {
-  throw new Error("Function not implemented.");
 }
 
