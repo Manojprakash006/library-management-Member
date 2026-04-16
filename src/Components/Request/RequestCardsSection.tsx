@@ -43,12 +43,30 @@ const RequestCardsSection = ({
                 >
                   {req.bookId.title}
                 </h3>
+                
+
                 <span
-                  className="px-3 py-1 rounded-full  ml-4  whitespace-nowrap"
+                  className="px-3 py-1 rounded-full ml-4 whitespace-nowrap"
                   style={{
                     ...FONTS.section_column2,
-                    color: COLORS.light_yellow,
-                    background: BACKGROUND.bg_lightyellow2,
+
+                    color:
+                      req.status === "Approved"
+                        ? "#00A63E"
+                        : req.status === "Rejected"
+                          ? "#842029"
+                          : req.status === "Cancelled"
+                            ? "#BD1414"
+                            : "#894B00",
+
+                    background:
+                      req.status === "Approved"
+                        ? "#CBF9DD"
+                        : req.status === "Rejected"
+                          ? "f8d7da"
+                          : req.status === "Cancelled"
+                            ? "#FDCED0"
+                            : "#FEF9C2",
                   }}
                 >
                   {req.status}

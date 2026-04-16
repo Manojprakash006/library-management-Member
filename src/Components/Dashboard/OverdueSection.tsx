@@ -4,12 +4,22 @@ import alerticon from "../../assets/alerticon.png";
 import finealert from "../../assets/finealert.png";
 import { useAppSelector } from "../../store/hooks";
 import { useState } from "react";
+import { useEffect } from "react";
+import { useAppDispatch } from "../../store/hooks";
+import { fetchOverdueBooksData } from "../../features/dashboard/thunks/overDueBooksThunk";
 
 type Props = {
   onViewDetails: (book: any) => void;
 };
 
+
 const OverdueSection = ({ onViewDetails }: Props) => {
+
+   const dispatch = useAppDispatch(); 
+
+   useEffect(() => {
+     dispatch(fetchOverdueBooksData());
+   }, [dispatch]);
   const dashboard = useAppSelector((state) => state.dashboard.dashboardStats);
   const overdueBooks = useAppSelector((state) => state.overDueBooks.data);
   const loading = useAppSelector((state) => state.overDueBooks.loading);
