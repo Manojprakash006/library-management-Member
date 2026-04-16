@@ -7,19 +7,30 @@ import RejectedDetailsPopup from "../Components/Request/RejectedDetailsPopup";
 import EmailPreviewPopup from "../Components/Request/EmailPreviewPopup";
 import DeclineEmailPopup from "../Components/Request/DeclineEmailPopup";
 import RequesrHeader from "../Components/Request/RequestHeader";
+import { useAppDispatch } from "../store/hooks";
+import { cancelRequestThunk } from "../features/bookRequest";
+import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 
 export default function MyRequests() {
+  const dispatch = useAppDispatch();
   const [showCancel, setShowCancel] = useState(false);
   const [showCancelSuccess, setShowCancelSuccess] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [showRejected, setShowRejected] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const [showDecline, setShowDecline] = useState(false);
-  const [selectedRequest, setSelectedRequest] = useState<any>(null);
+ const [selectedRequest, setSelectedRequest] = useState<any | null>(
+   null,
+ );
 
-  const handleViewDetails= (req: any) => {
+  const handleViewDetails = (req:any) => {
     setSelectedRequest(req);
     setShowDetails(true);
+  };
+
+  const handleCancelClick = (req: any) => {
+    setSelectedRequest(req);
+    setShowCancel(true);
   };
 
   return (
@@ -27,7 +38,7 @@ export default function MyRequests() {
       <RequesrHeader />
 
       <RequestCardsSection
-        onCancel={() => setShowCancel(true)}
+        onCancel={handleCancelClick}
        
         onViewDetails={handleViewDetails}
         onViewRejected={() => setShowRejected(true)}
@@ -35,12 +46,22 @@ export default function MyRequests() {
         onViewDecline={() => setShowDecline(true)}
       />
 
-      {showCancel && (
+      {showCancel && selectedRequest && (
         <CancelPopup
           onClose={() => setShowCancel(false)}
+          request={selectedRequest}
           onConfirm={() => {
-            setShowCancel(false);
-            setShowCancelSuccess(true);
+            dispatch(cancelRequestThunk(selectedRequest._id))
+              .unwrap()
+              .then(() => {
+                setShowCancel(false);
+                setShowCancelSuccess(true);
+                dispatch(fetchRecentRequestData() as any);
+              })
+              .catch((err: any) => {
+                console.error("Failed to cancel: ", err);
+                setShowCancel(false);
+              });
           }}
         />
       )}

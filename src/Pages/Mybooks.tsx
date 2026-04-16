@@ -13,8 +13,8 @@ import type { Book } from "../DataTypes/type";
 import { createReviewThunk } from "../features/myBooks/thunks/createReviewThunk";
 import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
 import DamagePopup from "../Components/Dashboard/DamagePopup";
-import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
+import toast from "react-hot-toast";
 
 export default function MyBooks() {
   const [showRenew, setShowRenew] = useState(false);
@@ -25,17 +25,12 @@ export default function MyBooks() {
   const [damageType, setDamageType] = useState<"damaged" | "lost" | null>(null);
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [showDamagePopup, setShowDamagePopup] = useState(false);
-  const [showFinalConfirm, setShowFinalConfirm] = useState(false);
   const [paymentData, setPaymentData] = useState<any>(null);
   const dispatch = useAppDispatch();
   const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
   const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
 
-  useEffect(() => {
-    dispatch(fetchBooksData());
-  }, [dispatch]);
-
-  const totalMyBooks = myBooks?.length || 0;
+  const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
 
   const handlePayFine = (book: any) => {
     const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };
@@ -60,8 +55,6 @@ export default function MyBooks() {
   };
 
   const [rating, setRating] = useState(0);
-
-  console.log("my books data :", myBooks);
 
   return (
     <div className="  space-y-6">
@@ -107,16 +100,17 @@ export default function MyBooks() {
             onClose={() => setShowRenew(false)}
             onConfirm={async () => {
               if (!selectedBook) return;
+              console.log("selected book from my-books :", selectedBook)
               try {
-                await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
-                console.log("Selected Book FULL:", selectedBook);
-                console.log("Issue ID:", selectedBook?._id);
-                console.log("Book ID:", selectedBook?.bookId?._id);
+                const response = await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
+                console.log("Renew API response :", response);
+                toast.success("Book renewed successfully");
                 dispatch(fetchBooksData());
                 setShowRenew(false);
                 setShowRenewSuccess(true);
-              } catch (error) {
+              } catch (error: any) {
                 console.error("Renew failed:", error);
+                toast.error(error.message || "Renew failed");
               }
             }}
           />
@@ -154,9 +148,8 @@ export default function MyBooks() {
               const decoded: any = JSON.parse(atob(token.split(".")[1]));
 
               const memberID = decoded.userId || decoded.id;
-              const memberName = decoded.name || decoded.username || decoded.email || "Member";
 
-              if(!memberID || !memberName) {
+              if(!memberID) {
                 alert("invalid token data");
                 return;
               }
@@ -167,7 +160,6 @@ export default function MyBooks() {
                 await dispatch(createReviewThunk({
                   bookId: finalBookId,
                   memberId: memberID,
-                  memberName: memberName,
                   rating: data.rating,
                   reviewTitle: data.reviewTitle,
                   review: data.review,
@@ -211,7 +203,6 @@ export default function MyBooks() {
           onConfirm={(data) => {
             console.log("Log after confirm to payment :", data);
             setShowConfirmPopup(false);
-            setShowFinalConfirm(true);
           }}
         />
       )}
@@ -230,13 +221,6 @@ export default function MyBooks() {
         />
       )}
 
-
-      {showFinalConfirm && (
-        <FinalConfirmPopup onClose={() => setShowFinalConfirm(false)} />
-      )}
-
-
-        
     </div>
    
   );

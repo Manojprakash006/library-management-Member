@@ -15,6 +15,8 @@ export const API_END_POINTS = {
   browseBooks: {
     browseBooks: "/library/books/books",
     bookRequest: "/library/requests/requests",
+    bookReviews: "library/members/member-dashboard/book-reviews",
+    likesCount: "library/books/books"
   },
 
   myBooks: {
@@ -38,6 +40,10 @@ export const API_END_POINTS = {
     get: "/library/members/notifications/member/my-notifications",
     Read: "/library/members/notifications/:id/read",
     markallread: "/library/members/notifications/mark-all-read",
+  },
+
+  BookRequest: {
+    Cancel: "/library/requests/requests/:id/cancel",
   },
 
   payments: {

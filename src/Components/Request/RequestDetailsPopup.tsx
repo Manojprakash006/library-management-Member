@@ -1,10 +1,10 @@
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import clockwhite from "../../assets/clock white.png";
 import close from "../../assets/close.png";
-import type  { Request } from "../../DataTypes/Request";
+import type { BookRequest } from "../../DataTypes/Request";
 interface Props {
   onClose: () => void;
-  request:Request;
+  request: BookRequest;
 }
 
 const RequestDetailsPopup = ({ onClose,request }: Props) => {
@@ -67,14 +67,16 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                {request.requestId}
+                Request Id
               </p>
               <p
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.black1,
                 }}
-              ></p>
+              >
+                {request.requestId}
+              </p>
             </div>
             <div className="space-y-3">
               <p
@@ -83,14 +85,17 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                {new Date(request.createdAt).toLocaleDateString("en-GB")}
+                RequestDate
               </p>
               <p
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.black1,
                 }}
-              ></p>
+              >
+                
+                {new Date(request.requestDate).toLocaleDateString("en-GB")}
+              </p>
             </div>
             <div className="space-y-3">
               <p
@@ -108,7 +113,7 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                978-0132350884
+                {request.bookId.isbn ?? "N/A"}
               </p>
             </div>
             <div className="space-y-3">
@@ -147,7 +152,7 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                Software Engineering
+                {request.bookId.category ?? "N/A"}
               </p>
             </div>
             <div className="space-y-3">
@@ -185,7 +190,7 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                B-03
+                {request.bookId.rackNumber ?? "N/A"}
               </p>
             </div>
             <div className="space-y-3">
@@ -203,7 +208,9 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.green,
                 }}
               >
-                2024-01-27
+                {request.processedDate
+                  ? new Date(request.processedDate).toLocaleDateString("en-GB")
+                  : "N/A"}
               </p>
             </div>
           </div>

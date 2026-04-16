@@ -8,6 +8,20 @@ type Props = {
 };
 
 export default function RenewSuccessPopup({ onClose, book }: Props) {
+
+  const getNewDueDate = (date?: string) => {
+    if (!date) return "N/A";
+
+    const newDate = new Date(date);
+    newDate.setDate(newDate.getDate() + 7);
+
+    return newDate.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-0">
       <div className="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -49,7 +63,8 @@ export default function RenewSuccessPopup({ onClose, book }: Props) {
             <img src={success} alt="success" className="w-5 h-5 mt-1" />
             <p>
               Book <span className="font-semibold">{book?.bookId.title}</span> has
-              been renewed successfully! New due date: 2024-02-19
+              been renewed successfully! New due date: {getNewDueDate(book?.dueDate)}
+              <p>Renew Count : {book?.renewCount}/2</p>
             </p>
           </div>
         </div>

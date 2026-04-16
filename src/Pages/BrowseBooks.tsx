@@ -5,7 +5,12 @@ import BookDetailsPopup from "../Components/BrowseBooks/BookDetailsPopup";
 import RequestPopup from "../Components/BrowseBooks/RequestPopup";
 import SuccessPopup from "../Components/BrowseBooks/successPopup";
 import type { Book } from "../DataTypes/type";
+<<<<<<< HEAD
    
+=======
+import ReviewPopup from "../Components/BrowseBooks/ReviewPopup";
+
+>>>>>>> 688b3e1595d42ddbb47fb3457eeb10ff025a8ee9
 
 export default function BrowsePage() {
   const [searchText, setSearchText] = useState("");
@@ -14,6 +19,12 @@ export default function BrowsePage() {
   const [showRequestPopup, setShowRequestPopup] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [requestedBook, setRequestedBook] = useState<string | null>(null);
+  const [showReviewList, setShowReviewList] = useState(false);
+
+  const handleViewReviews = (book: Book) => {
+    setSelectedBook(book);
+    setShowReviewList(true);
+  }
 
   return (
    <div className=" space-y-6  ">
@@ -21,8 +32,10 @@ export default function BrowsePage() {
       <BrowseHeader searchText={searchText} setSearchText={setSearchText} />
 
       <BookGrid
+        onViewReviews={handleViewReviews}
         onView={(book) => {
           setSelectedBook(book);
+          setShowReviewList(false);
           setShowDetailsPopup(true);
         }}
         onRequest={(book) => {
@@ -38,6 +51,7 @@ export default function BrowsePage() {
           onClose={() => setShowDetailsPopup(false)}
           onRequest={() => {
             setShowDetailsPopup(false);
+            setShowReviewList(false);
             setShowRequestPopup(true);
           }}
         />
@@ -61,6 +75,17 @@ export default function BrowsePage() {
           onClose={() => setShowSuccessPopup(false)}
         />
       )}
+
+      {showReviewList && selectedBook && (
+        <ReviewPopup 
+          book={selectedBook}
+          onClose={() => {
+            setSelectedBook(null);
+            setShowReviewList(false);
+          }} 
+        />
+      )}
+
     </div>
   );
 }

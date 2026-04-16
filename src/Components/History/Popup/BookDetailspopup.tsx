@@ -2,12 +2,13 @@ import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 import star from "../../../assets/star.png";
 import historygreen from "../../../assets/historygreen.png";
 import close from "../../../assets/close.png";
-
+import type {BookInfo} from "../../../DataTypes/type"
 interface Props {
+  book:BookInfo;
   onClose: () => void;
 }
 
-const BookDetailsPopup = ({ onClose }: Props) => {
+const BookDetailsPopup = ({ book,onClose }: Props) => {
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-xl flex flex-col max-h-[90vh]">
@@ -35,20 +36,22 @@ const BookDetailsPopup = ({ onClose }: Props) => {
 
         <div className="px-6 py-5 overflow-y-auto flex-1">
           <h3 style={{ ...FONTS.overdue, color: COLORS.black1 }}>
-            Working Effectively with Legacy Code
+            {book.bookId?.title }
           </h3>
           <p
             className=" mb-2"
             style={{ ...FONTS.overdue_sub1, color: COLORS.sub_head }}
           >
-            by Michael Feathers
+            by {book.bookId?.author }
           </p>
 
           <div className="flex items-center gap-1 mb-5">
             {[...Array(4)].map((_, i) => (
               <img key={i} src={star} className="w-4 h-4" alt="star" />
             ))}
-            <span className="text-xs text-gray-500 ml-2">(4/5)</span>
+            <span className="text-xs text-gray-500 ml-2">
+              ({book.bookId?.rating })
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-5 gap-x-10 text-sm text-gray-600">
@@ -59,6 +62,7 @@ const BookDetailsPopup = ({ onClose }: Props) => {
               >
                 History ID
               </p>
+
               <p
                 className="text-gray-800 mt-1 font-medium"
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
@@ -68,13 +72,13 @@ const BookDetailsPopup = ({ onClose }: Props) => {
             </div>
             <div>
               <p style={{ ...FONTS.cardsub_heading, color: COLORS.gray }}>
-                Borrowed Date
+                Issue Date
               </p>
               <p
                 className=" mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                2023-10-15
+                {book.issueDate?.split("T")[0]  }
               </p>
             </div>
             <div>
@@ -85,7 +89,7 @@ const BookDetailsPopup = ({ onClose }: Props) => {
                 className="mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                978-0131177055
+                {book.bookId?.isbn }
               </p>
             </div>
             <div>
@@ -96,7 +100,7 @@ const BookDetailsPopup = ({ onClose }: Props) => {
                 className="mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                2023-11-05
+                {book.dueDate?.split("T")[0]  }
               </p>
             </div>
             <div>
@@ -107,7 +111,7 @@ const BookDetailsPopup = ({ onClose }: Props) => {
                 className=" mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                Software Engineering
+                {book.bookId?.category  }
               </p>
             </div>
             <div>
@@ -118,7 +122,7 @@ const BookDetailsPopup = ({ onClose }: Props) => {
                 className=" mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                21 days
+                {book.daysOverdue  } days
               </p>
             </div>
           </div>
