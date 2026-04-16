@@ -15,6 +15,8 @@ import myBooksReducer from "./slices/myBooks/myBooksSlice";
 import getAllReviewsReducer from "./slices/browseBooks/bookReviewsSlice";
 import paymentsReducer from "./slices/paymentsSlice";
 import cancelRequestReducer from "./slices/bookRequest/cancelRequestSlice";
+import editReviewReducer from "./slices/history/editReviewSlice";
+import getMyReviewReducer from "./slices/history/getMyReviewSlice";
 
 export const Store = configureStore({
   reducer: {
@@ -34,6 +36,8 @@ export const Store = configureStore({
     payments: paymentsReducer,
     cancelRequest: cancelRequestReducer,
     getReview: getAllReviewsReducer,
+    editReview: editReviewReducer,
+    getMyReview: getMyReviewReducer,
   },
 });
 

@@ -15,6 +15,7 @@ import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
 import DamagePopup from "../Components/Dashboard/DamagePopup";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import toast from "react-hot-toast";
+import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooksThunk";
 
 
 export default function MyBooks() {
@@ -27,6 +28,7 @@ export default function MyBooks() {
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [showDamagePopup, setShowDamagePopup] = useState(false);
   const [paymentData, setPaymentData] = useState<any>(null);
+  
   const dispatch = useAppDispatch();
   const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
   const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
@@ -167,14 +169,15 @@ export default function MyBooks() {
                   recommended: data.recommended,
                 })).unwrap();
 
-                console.log("API HIT SUCCESS");
-
                 dispatch(fetchBooksData());
+                await dispatch(fetchBrowseBooksData()).unwrap();
                 setRating(0);
                 setShowReview(false);
+                toast.success("Review Submitted successfully");
 
               } catch (error) {
                 console.log("API ERROR ", error);
+                toast.error("Review not submitted");
               }
             }}
           />

@@ -1,18 +1,31 @@
 import { FONTS,COLORS,  BACKGROUND } from "../../../UiConstants";
 import close from "../../../assets/close.png";
-
-import star from "../../../assets/star.png";
+import type {BookInfo} from "../../../DataTypes/type"
+import goldStar from "../../../assets/star.png";
+import star1 from "../../../assets/star1.png";
 import tick from "../../../assets/tick.png";
-import review from "../../../assets/review.png";
+import reviewIcon from "../../../assets/review.png";
 import request from "../../../assets/request.png";
 import alerticon1 from "../../../assets/alerticon1.png";
 
 interface Props {
+  book: BookInfo;
+  review: any;
   onClose: () => void;
   onEdit: () => void;
 }
 
-const ReviewPopup = ({ onClose, onEdit }: Props) => {
+const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
+
+  if(!review) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+        <div className="bg-white p-5 rounded">No review found</div>
+        <button className="text-white bg-red-500 p-5 rounded-lg" onClick={onClose}>Close</button>
+      </div>
+    )
+  }
+  
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       
@@ -25,7 +38,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
         >
           <div className="flex items-center gap-3">
             <div className="bg-[linear-gradient(135deg,#00A63E_0%,#009966_100%)] p-2 rounded-full">
-              <img src={review} className="w-4 h-4" alt="review" />
+              <img src={reviewIcon} className="w-4 h-4" alt="review" />
             </div>
             <div>
               <h2
@@ -43,7 +56,8 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.black2,
                 }}
               >
-                Review submitted on 2023-11-29
+                Review submitted on {review.length > 0 ? new Date(review.createdAt).toLocaleDateString() :
+                  "No reviews"}
               </p>
             </div>
           </div>
@@ -76,7 +90,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                Code Complete
+                {book?.bookId?.title}
               </p>
               <p
                 style={{
@@ -84,7 +98,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.black2,
                 }}
               >
-                Steve McConnell
+                {book?.bookId?.author}
               </p>
               <p
                 className="text-xs text-gray-400"
@@ -93,7 +107,8 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                Read: 2023-11-10 - 2023-11-28
+                {book.issueDate ? new Date(book.issueDate).toLocaleDateString() : "N/A"} - 
+                {book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "N/A"}
               </p>
             </div>
           </div>
@@ -114,12 +129,10 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
               Your Rating
             </p>
             <div className="flex items-center gap-2">
-              {[...Array(4)].map((_, i) => (
-                <img key={i} src={star} className="w-5 h-5" alt="star" />
+              {[1,2,3,4,5].map((star) => (
+                <img key={star} 
+                src={star <= (review?.rating || 0) ? goldStar : star1} className="w-5 h-5" alt="star" />
               ))}
-              <span className="text-base sm:text-lg font-semibold text-yellow-600">
-                4/5
-              </span>
             </div>
           </div>
 
@@ -139,7 +152,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                 color: COLORS.black1,
               }}
             >
-              Comprehensive guide to writing better code
+              {review?.reviewTitle}
             </p>
           </div>
 
@@ -158,9 +171,7 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
                 color: COLORS.black2,
               }}
             >
-              Incredibly thorough coverage of software construction. Some
-              sections feel a bit dated, but the core principles remain
-              relevant. Great reference book to have on your shelf.
+              {review?.review}
             </p>
           </div>
 
@@ -253,4 +264,4 @@ const ReviewPopup = ({ onClose, onEdit }: Props) => {
   );
 };
 
-export default ReviewPopup;
+export default ReviewPopupView;

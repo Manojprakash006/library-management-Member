@@ -423,6 +423,12 @@ export const FONTS = {
     lineHeight: "20px",
     style: "Regular",
   },
+
+  history: {
+    fontFamily: "Arimo",
+    fontSize: "20px",
+    lineHeight: "28px",
+  }
 };
 
 export const BACKGROUND = {
