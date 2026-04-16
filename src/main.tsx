@@ -1,4 +1,3 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
@@ -9,7 +8,6 @@ const token = params.get("token");
 if (token) {
   localStorage.clear();
   localStorage.setItem("authToken", token);
-  console.log("TOKEN SAVED (main.tsx):", token);
 
   window.history.replaceState({}, document.title, "/");
 }

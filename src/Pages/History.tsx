@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import WriteReviewPopup from "../Components/History/Popup/WriteReviePopup";
 import { fetchBookReviewsData } from "../features/browseBooks/thunks/bookReviewsThunk";
+import { getMyReviewsThunk } from "../features/history/thunks/getMyReviewThunk";
 
 export default function ReadingHistory() {
 
@@ -23,6 +24,7 @@ export default function ReadingHistory() {
   const [showEditPopup, setShowEditPopup] = useState(false);
   const [selectedBook, setSelectedBook] = useState<any>(null);
   const [selectedReview, setSelectedReview] = useState<any>(null);
+  const [reviewMode, setReviewMode] = useState<"write" | "view" | null>(null);
  
 useEffect(() => {
   dispatch(fetchBooksData());
@@ -52,17 +54,29 @@ useEffect(() => {
               const res = await dispatch(fetchBookReviewsData(book.bookId._id)).unwrap();
               const myReview = res.find((review: any) => review.isCurrentUser);              
               setSelectedReview(myReview);
-              setShowReviewPopup(true);
+              setReviewMode("view");
+              // setShowReviewPopup(true);
             } else {
-              setShowReviewPopup(true);
+              // setShowReviewPopup(true);
+              setReviewMode("write");
             }
+            setShowReviewPopup(true);
           }}
         />
       </div>
 
       <ReviewsSection
-        onViewReview={() => setShowReviewPopup(true)}
-        onEditReview={() => setShowEditPopup(true)}
+        onViewReview={(review) => {
+          setSelectedReview(review);
+          setSelectedBook(review.bookId);
+          setReviewMode("view");
+          setShowReviewPopup(true)
+        }}
+        onEditReview={(review) => {
+          setSelectedReview(review);
+          setSelectedBook(review.bookId);
+          setShowEditPopup(true)
+        }}
       />
 
       {showPopup && selectedBook && (
@@ -94,22 +108,30 @@ useEffect(() => {
           onClose={() => setShowSuccessPopup(false)} />
       )}
 
-      {showReviewPopup && selectedBook && !selectedBook.reviewed && (
+      {showReviewPopup && reviewMode === "write" && selectedBook && (
         <WriteReviewPopup
-          book = {selectedBook}
-          onClose={() => setShowReviewPopup(false)}
+          book={selectedBook}
+          onClose={() => {
+            setShowReviewPopup(false);
+            setReviewMode(null);
+          }}
           onSubmit={() => {
             setShowReviewPopup(false);
+            setReviewMode(null);
             dispatch(fetchBooksData());
+            dispatch(getMyReviewsThunk());
           }}
         />
       )}
 
-      {showReviewPopup && selectedBook && selectedBook.reviewed && (
+      {showReviewPopup && reviewMode === "view" && selectedReview && (
         <ReviewPopupView
           book={selectedBook}
-          review = {selectedReview}
-          onClose={() => setShowReviewPopup(false)}
+          review={selectedReview}
+          onClose={() => {
+            setShowReviewPopup(false);
+            setReviewMode(null);
+          }}
           onEdit={() => {
             setShowReviewPopup(false);
             setShowEditPopup(true);
@@ -125,6 +147,7 @@ useEffect(() => {
           onSave={() => {
             setShowEditPopup(false);
             dispatch(fetchBooksData());
+            dispatch(getMyReviewsThunk());
           }}
         />
       )}

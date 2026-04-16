@@ -40,7 +40,6 @@ export const PaymentHistory = () => {
 
   useEffect(() => {
     if (currentMemberId) {
-      console.log('Fetching fines for member:', currentMemberId);
       dispatch(fetchMemberFines(currentMemberId));
     }
 

@@ -16,7 +16,7 @@ const navItems = [
   { name: "Browse Books", path: "/books", icon: searchIcon },
   { name: "My Books", path: "/my-books", icon: bookIcon },
   { name: "My Requests", path: "/requests", icon: requestIcon },
-  { name: "Payment History", path: "/payment", icon: paymentIcon },
+  { name: "Payment", path: "/payment", icon: paymentIcon },
   { name: "Favourite", path: "/Favourite", icon: userIcon },
   { name: "History", path: "/history", icon: historyIcon },
 ];
@@ -69,7 +69,7 @@ const Navbar = () => {
                         ? "Books"
                         : item.name === "My Requests"
                           ? "Req"
-                            : item.name === "Payment History"
+                            : item.name === "Payment"
                             ? "Pay"
                               : item.name === "Favourite"
                                 ? "Fav"

@@ -4,6 +4,7 @@ import historygreen from "../../../assets/historygreen.png";
 import close from "../../../assets/close.png";
 import type {BookInfo} from "../../../DataTypes/type"
 import star1 from "../../../assets/star1.png";
+import halfStarIcon from "../../../assets/halfStarIcon.webp";
 
 interface Props {
   book:BookInfo;
@@ -28,6 +29,11 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
 
     return `${diffInDays} day${diffInDays > 1 ? "s" : ""}`;
   };
+
+  const rating = book.bookId.rating || 0;
+  const roundedRating = Math.floor(rating * 2)/2;
+  const fullStars = Math.floor(roundedRating);
+  const hasHalfStar = rating % 1 !== 0;
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
@@ -66,14 +72,18 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
           </p>
 
           <div className="flex items-center mt-2">
-            {[...Array(5)].map((_, i) => (
-              <img key={i} src={i < Math.round(book?.bookId?.rating || 0)? star : star1} className="w-4 h-4" />
-            ))}
-            <span
-              className="ml-2 text-sm "
-              style={{ color: COLORS.close }}
-            >
-              {book?.bookId?.rating || 0}
+            {[...Array(5)].map((_, i) => {
+              if (i < fullStars) {
+                return <img key={i} src={star} className="w-4 h-4" />;
+              } else if (i === fullStars && hasHalfStar) {
+                return <img key={i} src={halfStarIcon} className="w-4 h-4" />;
+              } else {
+                return <img key={i} src={star1} className="w-4 h-4" />;
+              }
+            })}
+
+            <span className="ml-2 text-sm" style={{ color: COLORS.close }}>
+              {rating}
             </span>
           </div>
 

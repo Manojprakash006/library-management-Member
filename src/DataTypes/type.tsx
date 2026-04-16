@@ -6,6 +6,7 @@ export interface BookInfo {
   isbn?: string;
   price?: number;
   [key: string]: any; 
+  rating: number;
 }
 
 

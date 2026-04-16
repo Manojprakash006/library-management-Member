@@ -56,8 +56,8 @@ const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
                   color: COLORS.black2,
                 }}
               >
-                Review submitted on {review.length > 0 ? new Date(review.createdAt).toLocaleDateString() :
-                  "No reviews"}
+                Review submitted on {review.createdAt ? new Date(review.createdAt).toLocaleDateString() :
+                  "(No Date available)"}
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@ const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
                   color: COLORS.gray,
                 }}
               >
-                {book.issueDate ? new Date(book.issueDate).toLocaleDateString() : "N/A"} - 
+                Read : {book.issueDate ? new Date(book.issueDate).toLocaleDateString() : "N/A"} - 
                 {book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "N/A"}
               </p>
             </div>
@@ -175,32 +175,53 @@ const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
             </p>
           </div>
 
-          <div
-            className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-start gap-3"
-            style={{
-              background: BACKGROUND.bg_lightgreen3,
-            }}
-          >
-            <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
-            <div>
-              <p
-                style={{
-                  ...FONTS.cardheading,
-                  color: COLORS.green3,
-                }}
-              >
-                You recommended this book
-              </p>
-              <p
-                style={{
-                  ...FONTS.cardsub_heading,
-                  color: COLORS.green,
-                }}
-              >
-                You marked this book as recommended to other readers
-              </p>
+          {review.recommended ? (
+            <div
+              className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-start gap-3"
+              style={{
+                background: BACKGROUND.bg_lightgreen3,
+              }}
+            >
+              <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.cardheading,
+                    color: COLORS.green3,
+                  }}
+                >
+                  You recommended this book
+                </p>
+                <p
+                  style={{
+                    ...FONTS.cardsub_heading,
+                    color: COLORS.green,
+                  }}
+                >
+                  You marked this book as recommended to other readers
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div
+              className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-center gap-3"
+              style={{
+                background: BACKGROUND.bg_lightgreen3,
+              }}
+            >
+              <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.cardheading,
+                    color: "red",
+                  }}
+                >
+                  You didn't recommended this book
+                </p>
+              </div>
+            </div>
+          )}
 
           <div
             className=" border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-start gap-3"
