@@ -164,7 +164,7 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
         <div className="flex gap-3 px-5 py-4  bg-white shrink-0">
           <button
             onClick={onClose}
-            className="flex-1  hover:bg-gray-300  py-2.5 rounded-lg transition"
+            className="flex-1  hover:bg-gray-300 cursor-pointer py-2.5 rounded-lg transition"
             style={{
               ...FONTS.overdue_sub3_pop,
               background: BACKGROUND.bg_dark_gray,
@@ -174,7 +174,7 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
           </button>
 
           <button
-            className="flex-1  text-white py-2.5 rounded-lg transition"
+            className="flex-1  text-white py-2.5 rounded-lg transition cursor-pointer"
             onClick={() => {onBorrow(book)}}
             style={{
               ...FONTS.overdue_sub3_pop,

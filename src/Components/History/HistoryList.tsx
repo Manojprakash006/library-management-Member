@@ -186,7 +186,7 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
                 <div className="flex flex-col sm:flex-row gap-2 w-full">
                   <button
                     onClick={() => onView(book)}
-                    className="px-3 sm:px-4 py-2 rounded-md whitespace-nowrap transition-colors w-full sm:w-auto text-xs sm:text-sm"
+                    className="px-3 sm:px-4 py-2 cursor-pointer rounded-md whitespace-nowrap transition-colors w-full sm:w-auto text-xs sm:text-sm"
                     style={{
                       ...FONTS.overdue_sub3,
                       color: COLORS.black2,
@@ -199,7 +199,7 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
                   <button
                     onClick={() => onBorrow(book)}
                     disabled={book.requested}
-                    className="px-3 sm:px-4 py-2 rounded-md whitespace-nowrap transition-colors w-full sm:w-auto text-xs sm:text-sm"
+                    className="px-3 sm:px-4 py-2 cursor-pointer rounded-md whitespace-nowrap transition-colors w-full sm:w-auto text-xs sm:text-sm"
                     style={{
                       ...FONTS.overdue_sub3,
                       color: COLORS.white,
@@ -212,7 +212,7 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
 
                 <button
                   onClick={() => onReview(book)}
-                  className="px-3 sm:px-4 py-2 rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto text-xs sm:text-sm"
+                  className="px-3 sm:px-4 py-2 cursor-pointer rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto text-xs sm:text-sm"
                   style={{
                     ...FONTS.overdue_sub3,
                     color: COLORS.white,

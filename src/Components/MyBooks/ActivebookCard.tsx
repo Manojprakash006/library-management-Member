@@ -123,18 +123,18 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
               </div>
 
               <div className="flex gap-2">
-                {!isReturned && !isOverdue && (
+                {!isReturned && !isOverdue && isTakingHome && (
                   <button
                     onClick={() => onRenew(book)}
                     disabled = {book.renewCount >= 2}
-                    className={`px-4 py-2 rounded-lg ${book.renewCount >= 2 ? 
+                    className={`px-4 py-2 rounded-lg cursor-pointer ${book.renewCount >= 2 ? 
                       "bg-gray-400 cursor-not-allowed" : "bg-blue-600 text-white"}`}
                   >
                     {book.renewCount >= 2? "Limit Reached" : "Renew"}
                   </button>
                 )}
 
-                {!isReturned && isOverdue && (
+                {!isReturned && isOverdue &&  (
                   <button
                     onClick={() => onPayFine(book)}
                     className="px-4 py-2 bg-red-600 text-white rounded-lg"
@@ -145,7 +145,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
                 <button
                   onClick={() => onView(book)}
-                  className="px-4 py-2 rounded-lg shadow"
+                  className="px-4 py-2 rounded-lg shadow cursor-pointer"
                 >
                   View Details
                 </button>

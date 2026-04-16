@@ -9,6 +9,8 @@ const initialState = {
     overdueBooks: 0,
     totalFines: 0,
     loading: false,
+    takingHome: 0,
+    inLibrary: 0,
   },
   status: "idle",
 
@@ -33,6 +35,8 @@ const dashboardSlice = createSlice({
             state.dashboardStats.activeReservations = action.payload.activeReservations;
             state.dashboardStats.overdueBooks = action.payload.overdueBooks;
             state.dashboardStats.totalFines = action.payload.totalFines;
+            state.dashboardStats.takingHome = action.payload.takingHome;
+            state.dashboardStats.inLibrary = action.payload.inLibrary;
         })
         .addCase(fetchDashboardData.rejected, (state) => {
             state.dashboardStats.loading =false;

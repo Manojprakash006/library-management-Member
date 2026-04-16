@@ -157,7 +157,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                 <>
                   <div>
                     <button
-                      className="text-sm text-purple-600 underline mt-2"
+                      className="text-sm text-purple-600 underline mt-2 cursor-pointer"
                       onClick={() => onViewReviews(book)}
                     >
                       View Reviews ({book.totalReviews || 0})
@@ -167,7 +167,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                   <div className="flex gap-3 w-full sm:w-auto justify-end">
                     <button
                       className="w-full sm:w-auto border border-[#99A1AF]
-                      rounded-lg px-3 py-2 text-xs"
+                      rounded-lg px-3 py-2 text-xs cursor-pointer"
                       style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                       onClick={() => onView(book)}
                     >
@@ -175,7 +175,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                     </button>
 
                     <button
-                      className="w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs"
+                      className="w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs cursor-pointer"
                       style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
                       onClick={() => onRequest(book)}
                     >

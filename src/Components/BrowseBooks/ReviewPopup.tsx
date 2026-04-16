@@ -88,7 +88,7 @@ const ReviewPopup = ({ book, onClose }: any) => {
               <div className="flex items-center justify-end mt-3 gap-2">
                 <button
                   onClick={() => toggleLike(reviews._id)}
-                  className="flex items-center gap-1 px-2 py-1 rounded-full hover:bg-gray-100 active:scale-95 transition"
+                  className="flex items-center gap-1 px-2 py-1 cursor-pointer rounded-full hover:bg-gray-100 active:scale-95 transition"
                 >
                   <img
                     className="w-4 h-4 sm:w-5 sm:h-5"

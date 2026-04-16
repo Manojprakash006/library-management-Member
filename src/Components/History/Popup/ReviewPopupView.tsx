@@ -255,7 +255,7 @@ const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row cursor-pointer gap-3 sm:gap-4 pt-4">
             <button
               onClick={onClose}
               className="flex-1  hover:bg-gray-300  py-2.5 rounded-md transition-colors"
@@ -269,7 +269,7 @@ const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
             </button>
             <button
               onClick={onEdit}
-              className="flex-1    py-2.5 rounded-md transition-colors"
+              className="flex-1 cursor-pointer   py-2.5 rounded-md transition-colors"
               style={{
                 ...FONTS.overdue_sub3_pop,
                 color: COLORS.white,

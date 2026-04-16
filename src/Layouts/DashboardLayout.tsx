@@ -130,7 +130,7 @@ const DashboardLayout = () => {
               {/* Notification Bell */}
               <button
                 onClick={() => navigate("/notifications")}
-                className="relative p-2 rounded-full hover:bg-gray-100 transition-colors"
+                className="relative p-2 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 <IoNotifications className="w-6 h-6 text-gray-700" />
                 {unreadCount > 0 && (
@@ -147,7 +147,7 @@ const DashboardLayout = () => {
 
                   window.location.href = `${APP_CONFIG.WEBSITE_URL}/?login=true`;
                 }}
-                className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:text-base rounded-lg border border-[#D12323]"
+                className="flex items-center gap-2 cursor-pointer px-3 sm:px-4 py-2 sm:text-base rounded-lg border border-[#D12323]"
                 style={{ background: BACKGROUND.bg_red, color: COLORS.white }}
               >
                 <img src={logoutIcon} alt="Logout" className="w-4 h-4" />
