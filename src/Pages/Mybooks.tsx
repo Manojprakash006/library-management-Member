@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import book1 from "../assets/book1.png";
 import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
 import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
@@ -33,7 +33,7 @@ export default function MyBooks() {
   const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
   const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
 
-  const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
+  const totalMyBooks = useMemo(() => myBooks?.filter((book) => book.status !== "Returned").length || 0, [myBooks]);
 
   const handlePayFine = (book: any) => {
     const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };
@@ -47,7 +47,6 @@ export default function MyBooks() {
   };
 
   const handleReview = (book: any) => {
-    console.log("book clicked :", book);
     setSelectedBook(book);
     setShowReview(true);
   };
@@ -103,10 +102,8 @@ export default function MyBooks() {
             onClose={() => setShowRenew(false)}
             onConfirm={async () => {
               if (!selectedBook) return;
-              console.log("selected book from my-books :", selectedBook)
               try {
                 const response = await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
-                console.log("Renew API response :", response);
                 toast.success("Book renewed successfully");
                 dispatch(fetchBooksData());
                 setShowRenew(false);
@@ -176,7 +173,7 @@ export default function MyBooks() {
                 toast.success("Review Submitted successfully");
 
               } catch (error) {
-                console.log("API ERROR ", error);
+                console.error("API ERROR ", error);
                 toast.error("Review not submitted");
               }
             }}
@@ -205,7 +202,6 @@ export default function MyBooks() {
             setShowConfirmPopup(false);
           }}
           onConfirm={(data) => {
-            console.log("Log after confirm to payment :", data);
             setShowConfirmPopup(false);
           }}
         />

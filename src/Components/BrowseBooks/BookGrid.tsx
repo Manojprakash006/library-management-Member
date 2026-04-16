@@ -46,6 +46,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
   const sourceBooks = isFavouritePage ? favouriteBooks
     .map((fav) => fav.book).filter((book) => book != null) : books;
 
+
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
           book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
