@@ -666,7 +666,7 @@ const ProfileDashboard = () => {
         </div>
       </div>
       
-      {/* Fine Payment History Section */}
+      {/* Fine History Section */}
       <div className="bg-white rounded-2xl shadow-[0px_0px_7px_-2px_#00000040] mt-8 overflow-hidden">
         <div 
           className="px-6 py-4"
@@ -680,8 +680,8 @@ const ProfileDashboard = () => {
               <img src={whitedoller} className="w-5 h-5" />
             </div>
             <div>
-              <h3 style={{ ...FONTS.sub_head, color: COLORS.black1 }}>Fine Payment History</h3>
-              <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>List of all fines you have successfully paid</p>
+              <h3 style={{ ...FONTS.sub_head, color: COLORS.black1 }}>Fine History</h3>
+              <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>List of all your library fines</p>
             </div>
           </div>
         </div>
@@ -694,6 +694,7 @@ const ProfileDashboard = () => {
                   <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Date</th>
                   <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Reason</th>
                   <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Method</th>
+                  <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
                   <th className="pb-3 text-xs font-semibold text-gray-400 uppercase tracking-wider text-right">Amount</th>
                 </tr>
               </thead>
@@ -702,14 +703,23 @@ const ProfileDashboard = () => {
                   fineHistory.map((fine: any, idx: number) => (
                     <tr key={idx} className="hover:bg-gray-50/50 transition">
                       <td className="py-4 text-sm text-gray-600">
-                        {fine.paidAt ? new Date(fine.paidAt).toLocaleDateString() : 'N/A'}
+                        {fine.paidAt ? new Date(fine.paidAt).toLocaleDateString() : '--'}
                       </td>
                       <td className="py-4">
                         <p className="text-sm font-medium text-gray-800">{fine.reason}</p>
                       </td>
                       <td className="py-4">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] bg-blue-50 text-blue-600 font-medium whitespace-nowrap">
-                          {fine.paymentMethod || 'CASH'}
+                        {fine.paymentMethod ? (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] bg-blue-50 text-blue-600 font-medium whitespace-nowrap">
+                            {fine.paymentMethod}
+                          </span>
+                        ) : (
+                          <span className="text-gray-400 text-xs">--</span>
+                        )}
+                      </td>
+                      <td className="py-4">
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-medium whitespace-nowrap ${fine.status === 'PAID' ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-600'}`}>
+                          {fine.status || 'UNPAID'}
                         </span>
                       </td>
                       <td className="py-4 text-sm font-bold text-gray-900 text-right">
@@ -719,8 +729,8 @@ const ProfileDashboard = () => {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={4} className="py-10 text-center text-sm text-gray-400 italic">
-                      No payment records found. Keep up the good work!
+                    <td colSpan={5} className="py-10 text-center text-sm text-gray-400 italic">
+                      No fine records found.
                     </td>
                   </tr>
                 )}
