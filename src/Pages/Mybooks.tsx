@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import book1 from "../assets/book1.png";
 import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
 import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
@@ -33,7 +33,7 @@ export default function MyBooks() {
   const { loading: reviewLoading, error: reviewError } = useAppSelector((state) => state.review);
   const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
 
-  const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
+  const totalMyBooks = useMemo(() => myBooks?.filter((book) => book.status !== "Returned").length || 0, [myBooks]);
 
   const handlePayFine = (book: any) => {
     const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };

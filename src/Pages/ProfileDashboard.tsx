@@ -30,7 +30,7 @@ import send from "../assets/send.png";
 import progress from "../assets/progress.png";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { fetchFooterStats } from "../features/member/thunks/memberThunk";
 import { useNavigate } from "react-router-dom";
 
@@ -86,7 +86,7 @@ const ProfileDashboard = () => {
     navigate("/requests");
   }
 
-  const statsData = [
+  const statsData = useMemo(() => [
     {
       id: 1,
       title: "Currently Reading",
@@ -115,9 +115,9 @@ const ProfileDashboard = () => {
       icon: whitedoller,
       gradient: "bg-gradient-to-br from-[#FF3B30] to-[#C40000]",
     },
-  ];
+  ], [dashboardStats.issuedBooks, booksRead, dashboardStats.pendingRequests, paidFines]);
 
-  const badges = [
+  const badges = useMemo(() => [
     {
       id: 1,
       title: "Bookworm",
@@ -164,9 +164,9 @@ const ProfileDashboard = () => {
       icon: whitedoller,
       active: false,
     },
-  ];
+  ], []);
 
-  const stats = [
+  const stats = useMemo(() => [
     {
       id: 1,
       value: "12",
@@ -200,7 +200,7 @@ const ProfileDashboard = () => {
       text: "text-purple-700",
       subText: "text-purple-600",
     },
-  ];
+  ], []);
 
   return (
     <div className="space-y-8 px-4 sm:px-6 lg:px-0 ">

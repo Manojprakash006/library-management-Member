@@ -3,10 +3,9 @@ import ReviewsSection from "../Components/History/ReviewsSection";
 import BookDetailsPopup from "../Components/History/Popup/BookDetailspopup";
 import ReviewPopupView from "../Components/History/Popup/ReviewPopupView";
 import EditReviewPopup from "../Components/History/Popup/EditReviewPopup";
-import { useState } from "react";
+import { useState, useMemo, useEffect } from "react";
 import RequestPopup from "../Components/History/Popup/RequestPopup";
 import SuccessPopup from "../Components/History/Popup/SuccessPopup";
-import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import WriteReviewPopup from "../Components/History/Popup/WriteReviePopup";
@@ -29,7 +28,7 @@ useEffect(() => {
 }, [dispatch]);
 
   
-  const returnedBooks = myBooks?.filter((book) => book.status === "Returned") || []; 
+  const returnedBooks = useMemo(() => myBooks?.filter((book) => book.status === "Returned") || [], [myBooks]); 
 
   return (
     <div className="space-y-3 bg-white ">
