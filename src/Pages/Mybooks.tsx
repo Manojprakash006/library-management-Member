@@ -47,7 +47,6 @@ export default function MyBooks() {
   };
 
   const handleReview = (book: any) => {
-    console.log("book clicked :", book);
     setSelectedBook(book);
     setShowReview(true);
   };
@@ -103,10 +102,8 @@ export default function MyBooks() {
             onClose={() => setShowRenew(false)}
             onConfirm={async () => {
               if (!selectedBook) return;
-              console.log("selected book from my-books :", selectedBook)
               try {
                 const response = await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
-                console.log("Renew API response :", response);
                 toast.success("Book renewed successfully");
                 dispatch(fetchBooksData());
                 setShowRenew(false);
@@ -176,7 +173,7 @@ export default function MyBooks() {
                 toast.success("Review Submitted successfully");
 
               } catch (error) {
-                console.log("API ERROR ", error);
+                console.error("API ERROR ", error);
                 toast.error("Review not submitted");
               }
             }}
@@ -205,7 +202,6 @@ export default function MyBooks() {
             setShowConfirmPopup(false);
           }}
           onConfirm={(data) => {
-            console.log("Log after confirm to payment :", data);
             setShowConfirmPopup(false);
           }}
         />

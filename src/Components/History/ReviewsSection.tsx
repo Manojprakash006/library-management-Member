@@ -17,7 +17,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
 
   const dispatch = useAppDispatch();
   const { myReviews, loading } = useAppSelector((state) => state.getMyReview);
-  console.log("log from reviewsection :", myReviews);
+
 
   useEffect(() => {
     dispatch(getMyReviewsThunk());

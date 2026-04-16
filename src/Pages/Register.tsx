@@ -79,7 +79,7 @@ const Register = () => {
 
       if(registerMemberThunk.fulfilled.match(resultAction)) {
 
-        console.log("Registration Successful");
+
 
         setFormData({
           name: '',
@@ -90,18 +90,18 @@ const Register = () => {
           confirmPassword: '',
           });
           setError({});
-          console.log('Register', payload);
+
 
           navigate("/login");
       }
     } catch(error) {
-      console.log("Registration Failed", error);
+      console.error("Registration Failed", error);
     }
     
   };
 
   const handleCancel = () => {
-    console.log('Cancel');
+
     navigate(-1);
   };
 

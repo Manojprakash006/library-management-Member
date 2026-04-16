@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { Search, User, Receipt } from 'lucide-react';
 import { FONTS } from '../UiConstants';
 import { useDispatch, useSelector } from 'react-redux';
@@ -15,6 +15,16 @@ import toast from 'react-hot-toast';
 
 const api = new Client();
 
+const loadRazorpayScript = () => {
+  return new Promise((resolve) => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+};
+
 export const PaymentHistory = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { fines, isLoading, error, successMessage } = useSelector(
@@ -28,20 +38,22 @@ export const PaymentHistory = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'pending' | 'paid'>('pending');
 
-  const pendingFines = fines.filter((f: Fine) => f.status === 'pending' || f.status === 'UNPAID');
-  const paidFines = fines.filter((f: Fine) => f.status === 'paid' || f.status === 'PAID' || f.status === 'SUCCESS');
+  const pendingFines = useMemo(() => fines.filter((f: Fine) => f.status === 'pending' || f.status === 'UNPAID'), [fines]);
+  const paidFines = useMemo(() => fines.filter((f: Fine) => f.status === 'paid' || f.status === 'PAID' || f.status === 'SUCCESS'), [fines]);
   const displayedFines = activeTab === 'pending' ? pendingFines : paidFines;
 
   // Since it's member view, we only show their fines
   const selectedMemberFines = pendingFines;
   const selectedMemberPaidFines = paidFines;
 
-  const totalPendingAmount = selectedMemberFines.reduce((sum: number, f: Fine) => sum + f.amount, 0);
+  const totalPendingAmount = useMemo(() => selectedMemberFines.reduce((sum: number, f: Fine) => sum + f.amount, 0), [selectedMemberFines]);
+
+  const lastFetchRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (currentMemberId) {
-      console.log('Fetching fines for member:', currentMemberId);
+    if (currentMemberId && lastFetchRef.current !== currentMemberId) {
       dispatch(fetchMemberFines(currentMemberId));
+      lastFetchRef.current = currentMemberId;
     }
 
     return () => {
@@ -56,12 +68,15 @@ export const PaymentHistory = () => {
     if (!fine) return;
 
     try {
+      const res = await loadRazorpayScript();
+      if (!res) {
+        toast.error('Razorpay SDK failed to load. Are you online?');
+        return;
+      }
+
       const fineId = fine._id || fine.id;
 
-      console.log('Initiating payment for Fine ID:', fineId);
       const response = await api.member.payments.createOrder(fineId || '');
-
-      console.log('Backend Response:', response.data);
 
       const orderData = response.data?.data || response.data;
       const { orderId, amount, currency } = orderData;
@@ -79,7 +94,6 @@ export const PaymentHistory = () => {
         image: "https://cdn-icons-png.flaticon.com/512/2232/2232688.png",
         order_id: orderId,
         handler: async (paymentResponse: any) => {
-          console.log('Razorpay Success Received. Now verifying with backend...', paymentResponse);
           try {
             await dispatch(
               payMemberFine({
@@ -92,7 +106,6 @@ export const PaymentHistory = () => {
               })
             ).unwrap();
 
-            console.log('Verification Successful! Refreshing fines list...');
             toast.success('Payment settled successfully!');
             // Re-fetch fines after successful payment verification
             if (currentMemberId) {
@@ -117,7 +130,6 @@ export const PaymentHistory = () => {
         },
       };
 
-      console.log('Razorpay Options:', options);
       const rzp = new (window as any).Razorpay(options);
       rzp.on('payment.failed', function (response: any) {
         console.error('Payment Failed Event:', response.error);

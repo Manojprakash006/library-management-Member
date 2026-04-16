@@ -51,7 +51,7 @@ const BookGrid = ({
 
   const sourceBooks = isFavouritePage ? favouriteBooks
     .map((fav) => fav.book).filter((book) => book != null) : books;
-    console.log("source book :", sourceBooks);
+
 
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||

@@ -165,7 +165,7 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
 
           <button
             className="flex-1  text-white py-2.5 rounded-lg transition"
-            onClick={() => {onBorrow(book), console.log("button clicked")}}
+            onClick={() => {onBorrow(book)}}
             style={{
               ...FONTS.overdue_sub3_pop,
               background: BACKGROUND.bg_blue,
