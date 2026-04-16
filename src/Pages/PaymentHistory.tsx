@@ -139,21 +139,24 @@ export const PaymentHistory = () => {
     <div className="p-6 min-h-screen">
       {/* Title Bar */}
       <div className="bg-white rounded-xl shadow-sm p-4 px-6 mb-6 flex items-center justify-between border border-[#0000001A]">
-        <h1 className="text-xl font-bold text-gray-800" style={{ ...FONTS.page_heading }}>
+        <h1
+          className="text-xl font-bold text-gray-800"
+          style={{ ...FONTS.page_heading }}
+        >
           Fine & Payment History
         </h1>
         <div className="flex items-center gap-4">
           <div className="relative hidden md:block">
-             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Search size={16} className="text-gray-400" />
-             </div>
-             <input
-                type="text"
-                placeholder="Search history..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-64 transition-all"
-             />
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <Search size={16} className="text-gray-400" />
+            </div>
+            <input
+              type="text"
+              placeholder="Search history..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-64 transition-all"
+            />
           </div>
         </div>
       </div>
@@ -162,13 +165,23 @@ export const PaymentHistory = () => {
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex justify-between items-center">
           <span className="text-red-600 text-sm">{error}</span>
-          <button onClick={() => dispatch(clearPaymentsError())} className="text-red-600 text-xs underline">Dismiss</button>
+          <button
+            onClick={() => dispatch(clearPaymentsError())}
+            className="text-red-600 text-xs underline"
+          >
+            Dismiss
+          </button>
         </div>
       )}
       {successMessage && (
         <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6 flex justify-between items-center">
           <span className="text-green-600 text-sm">{successMessage}</span>
-          <button onClick={() => dispatch(clearSuccessMessage())} className="text-green-600 text-xs underline">Dismiss</button>
+          <button
+            onClick={() => dispatch(clearSuccessMessage())}
+            className="text-green-600 text-xs underline"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 
@@ -180,11 +193,15 @@ export const PaymentHistory = () => {
         </div>
         <div className="bg-white rounded-xl shadow-sm p-4 border border-[#0000001A]">
           <p className="text-sm text-gray-500">Unpaid Fines</p>
-          <p className="text-2xl font-bold text-orange-600">{pendingFines.length}</p>
+          <p className="text-2xl font-bold text-orange-600">
+            {pendingFines.length}
+          </p>
         </div>
         <div className="bg-white rounded-xl shadow-sm p-4 border border-[#0000001A]">
           <p className="text-sm text-gray-500">Pending Amount</p>
-          <p className="text-2xl font-bold text-red-600">₹{totalPendingAmount.toFixed(2)}</p>
+          <p className="text-2xl font-bold text-red-600">
+            ₹{totalPendingAmount.toFixed(2)}
+          </p>
         </div>
       </div>
 
@@ -194,23 +211,28 @@ export const PaymentHistory = () => {
         <div className="bg-white rounded-xl shadow-sm p-6 border border-[#0000001A] lg:col-span-2">
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
-              <h2 className="font-semibold text-gray-800 text-lg mb-1" style={{ ...FONTS.page_heading2 }}>
-                {activeTab === 'pending' ? 'Pending Fines' : 'Payment History'}
+              <h2
+                className="font-semibold text-gray-800 text-lg mb-1"
+                style={{ ...FONTS.page_heading2 }}
+              >
+                {activeTab === "pending" ? "Pending Fines" : "Payment History"}
               </h2>
               <p className="text-sm text-gray-500">
-                {activeTab === 'pending' ? 'Settle your outstanding dues here' : 'History of all your past payments'}
+                {activeTab === "pending"
+                  ? "Settle your outstanding dues here"
+                  : "History of all your past payments"}
               </p>
             </div>
             <div className="flex bg-gray-100 p-1 rounded-lg">
               <button
-                onClick={() => setActiveTab('pending')}
-                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === 'pending' ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                onClick={() => setActiveTab("pending")}
+                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === "pending" ? "bg-white text-blue-600 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
               >
                 Pending ({pendingFines.length})
               </button>
               <button
-                onClick={() => setActiveTab('paid')}
-                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === 'paid' ? 'bg-white text-green-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                onClick={() => setActiveTab("paid")}
+                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === "paid" ? "bg-white text-green-600 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
               >
                 Paid ({paidFines.length})
               </button>
@@ -221,16 +243,27 @@ export const PaymentHistory = () => {
             <table className="w-full text-left border-collapse">
               <thead className="sticky top-0 bg-white z-10 shadow-sm">
                 <tr className="border-b border-gray-100">
-                  <th className="pb-3 text-sm font-medium text-gray-500">Book</th>
-                  <th className="pb-3 text-sm font-medium text-gray-500">Reason</th>
-                  <th className="pb-3 text-sm font-medium text-gray-500 text-right">Amount</th>
-                  <th className="pb-3 text-sm font-medium text-gray-500 pl-6">Status</th>
+                  <th className="pb-3 text-sm font-medium text-gray-500">
+                    Book
+                  </th>
+                  <th className="pb-3 text-sm font-medium text-gray-500">
+                    Reason
+                  </th>
+                  <th className="pb-3 text-sm font-medium text-gray-500 text-right">
+                    Amount
+                  </th>
+                  <th className="pb-3 text-sm font-medium text-gray-500 pl-6">
+                    Status
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {isLoading ? (
                   <tr>
-                    <td colSpan={4} className="py-12 text-center text-sm text-gray-400">
+                    <td
+                      colSpan={4}
+                      className="py-12 text-center text-sm text-gray-400"
+                    >
                       <div className="animate-pulse flex justify-center">
                         <div className="h-8 w-8 bg-gray-200 rounded-full"></div>
                       </div>
@@ -246,13 +279,23 @@ export const PaymentHistory = () => {
                         className="border-b border-gray-50 hover:bg-gray-50/50 transition"
                       >
                         <td className="py-4">
-                          <div className="text-sm text-gray-800 font-medium">{fine.bookId || 'Miscellaneous'}</div>
-                          <div className="text-[10px] text-gray-400 font-mono">{fine._id || fine.id}</div>
+                          <div className="text-sm text-gray-800 font-medium">
+                            {fine.bookId || "Miscellaneous"}
+                          </div>
+                          <div className="text-[10px] text-gray-400 font-mono">
+                            {fine._id || fine.id}
+                          </div>
                         </td>
-                        <td className="py-4 text-sm text-gray-600">{fine.reason}</td>
-                        <td className="py-4 text-sm text-gray-800 font-bold text-right">₹{fine.amount.toFixed(2)}</td>
+                        <td className="py-4 text-sm text-gray-600">
+                          {fine.reason}
+                        </td>
+                        <td className="py-4 text-sm text-gray-800 font-bold text-right">
+                          ₹{fine.amount.toFixed(2)}
+                        </td>
                         <td className="py-4 pl-6">
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium ${status.className}`}>
+                          <span
+                            className={`px-2 py-1 rounded-full text-xs font-medium ${status.className}`}
+                          >
                             {status.text}
                           </span>
                         </td>
@@ -261,8 +304,13 @@ export const PaymentHistory = () => {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={4} className="py-12 text-center text-sm text-gray-400 bg-gray-50/50 rounded-lg">
-                      {activeTab === 'pending' ? 'No pending fines. Good job!' : 'No payment history found.'}
+                    <td
+                      colSpan={4}
+                      className="py-12 text-center text-sm text-gray-400 bg-gray-50/50 rounded-lg"
+                    >
+                      {activeTab === "pending"
+                        ? "No pending fines. Good job!"
+                        : "No payment history found."}
                     </td>
                   </tr>
                 )}
@@ -274,23 +322,42 @@ export const PaymentHistory = () => {
         {/* Right Panel: Payment Form */}
         <div className="flex flex-col">
           <div className="bg-white rounded-xl shadow-sm p-6 border border-[#0000001A] h-full flex flex-col">
-            <h2 className="font-semibold text-gray-800 text-lg mb-6" style={{ ...FONTS.page_heading2 }}>Checkout</h2>
+            <h2
+              className="font-semibold text-gray-800 text-lg mb-6"
+              style={{ ...FONTS.page_heading2 }}
+            >
+              Checkout
+            </h2>
 
             <div className="animate-in fade-in duration-300 flex-1 flex flex-col">
-              <div className={`mb-6 border rounded-xl p-4 bg-blue-50 border-blue-100`}>
-                <div className="flex items-center gap-2 font-medium text-base mb-1 text-blue-900">
-                  <User size={18} className="text-blue-600" />
-                  {footerStats.name || 'Member'} <span className="opacity-60 font-normal">({currentMemberId})</span>
+              <div
+                className={`mb-6 border rounded-xl p-4 bg-blue-50 border-blue-100`}
+              >
+                <div className="flex gap-2 font-medium text-base mb-1 text-blue-900">
+                  <User size={18} className="text-blue-600 shrink-0 mt-1" />
+
+                  <div className="flex flex-col min-w-0">
+                    <span className="break-word">
+                      {footerStats.name || "Member"}
+                    </span>
+
+                    <span className="opacity-60 font-normal text-xs break-all">
+                      ({currentMemberId})
+                    </span>
+                  </div>
                 </div>
                 <div className="text-xs ml-6 text-blue-700/80">
-                  {footerStats.email} {footerStats.phone && `• ${footerStats.phone}`}
+                  {footerStats.email}{" "}
+                  {footerStats.phone && `• ${footerStats.phone}`}
                 </div>
               </div>
 
-              {activeTab === 'pending' ? (
+              {activeTab === "pending" ? (
                 <>
                   <div className="flex-1">
-                    <h3 className="text-sm font-medium text-gray-500 mb-1">Total Outstanding</h3>
+                    <h3 className="text-sm font-medium text-gray-500 mb-1">
+                      Total Outstanding
+                    </h3>
                     <div className="text-4xl font-bold text-red-500 mb-6 tracking-tight">
                       ₹{totalPendingAmount.toFixed(2)}
                     </div>
@@ -298,17 +365,23 @@ export const PaymentHistory = () => {
                     {selectedMemberFines.length > 0 ? (
                       <div className="border border-[#0000001A] rounded-xl p-5 bg-gray-50/50">
                         <div className="flex items-center gap-3 mb-6 p-3 bg-white rounded-lg border border-gray-100">
-                           <div className="bg-blue-100 p-2 rounded-md">
-                              <Receipt size={20} className="text-blue-600" />
-                           </div>
-                           <div>
-                              <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Payment Method</p>
-                              <p className="text-sm font-bold text-gray-800">Razorpay Secure Checkout</p>
-                           </div>
+                          <div className="bg-blue-100 p-2 rounded-md">
+                            <Receipt size={20} className="text-blue-600" />
+                          </div>
+                          <div>
+                            <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">
+                              Payment Method
+                            </p>
+                            <p className="text-sm font-bold text-gray-800">
+                              Razorpay Secure Checkout
+                            </p>
+                          </div>
                         </div>
 
                         <p className="text-[11px] text-gray-500 mb-4 px-1">
-                          By clicking the button below, you will be redirected to the secure Razorpay payment gateway to complete your transaction.
+                          By clicking the button below, you will be redirected
+                          to the secure Razorpay payment gateway to complete
+                          your transaction.
                         </p>
 
                         <button
@@ -325,49 +398,74 @@ export const PaymentHistory = () => {
                             `Pay Now ₹${totalPendingAmount.toFixed(2)}`
                           )}
                         </button>
-                        
+
                         <div className="mt-4 flex justify-center items-center gap-2 opacity-40">
-                          <img src="https://admin.razorpay.com/build/browser/static/razorpay-logo.5f9f9b9f.svg" alt="Razorpay" className="h-4" />
-                          <span className="text-[10px] font-medium text-gray-600">Secure Payments</span>
+                          <img
+                            src="https://admin.razorpay.com/build/browser/static/razorpay-logo.5f9f9b9f.svg"
+                            alt="Razorpay"
+                            className="h-4"
+                          />
+                          <span className="text-[10px] font-medium text-gray-600">
+                            Secure Payments
+                          </span>
                         </div>
                       </div>
                     ) : (
                       <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 opacity-70">
                         <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-4">
-                           <Receipt size={40} className="text-green-500" />
+                          <Receipt size={40} className="text-green-500" />
                         </div>
-                        <h3 className="text-gray-800 font-bold text-lg mb-1">All Clear!</h3>
-                        <p className="text-sm text-gray-500">You don't have any pending fines at the moment.</p>
+                        <h3 className="text-gray-800 font-bold text-lg mb-1">
+                          All Clear!
+                        </h3>
+                        <p className="text-sm text-gray-500">
+                          You don't have any pending fines at the moment.
+                        </p>
                       </div>
                     )}
                   </div>
                 </>
               ) : (
                 <>
-                  <h3 className="text-sm font-medium text-gray-500 mb-3">Recent Payments ({selectedMemberPaidFines.length})</h3>
+                  <h3 className="text-sm font-medium text-gray-500 mb-3">
+                    Recent Payments ({selectedMemberPaidFines.length})
+                  </h3>
                   <div className="space-y-3 max-h-[400px] overflow-y-auto pr-1 custom-scrollbar">
                     {selectedMemberPaidFines.length > 0 ? (
                       selectedMemberPaidFines.map((fine: Fine) => (
-                        <div key={fine._id || fine.id} className="border border-[#0000001A] rounded-xl p-4 bg-white shadow-sm hover:border-green-200 transition">
+                        <div
+                          key={fine._id || fine.id}
+                          className="border border-[#0000001A] rounded-xl p-4 bg-white shadow-sm hover:border-green-200 transition"
+                        >
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <p className="font-semibold text-gray-800 text-sm">{fine.reason}</p>
-                              <p className="text-[9px] text-gray-400 font-mono">{fine._id || fine.id}</p>
+                              <p className="font-semibold text-gray-800 text-sm">
+                                {fine.reason}
+                              </p>
+                              <p className="text-[9px] text-gray-400 font-mono">
+                                {fine._id || fine.id}
+                              </p>
                             </div>
-                            <span className="text-green-600 font-bold">₹{fine.amount.toFixed(2)}</span>
+                            <span className="text-green-600 font-bold">
+                              ₹{fine.amount.toFixed(2)}
+                            </span>
                           </div>
                           <div className="flex justify-between items-center text-[10px]">
                             <span className="text-green-700 bg-green-50 px-2 py-0.5 rounded-full border border-green-100 font-medium">
-                              {fine.paymentMethod || 'RAZORPAY'}
+                              {fine.paymentMethod || "RAZORPAY"}
                             </span>
                             <span className="text-gray-400">
-                              {fine.createdAt ? new Date(fine.createdAt).toLocaleDateString() : 'Paid'}
+                              {fine.createdAt
+                                ? new Date(fine.createdAt).toLocaleDateString()
+                                : "Paid"}
                             </span>
                           </div>
                         </div>
                       ))
                     ) : (
-                      <p className="text-center py-12 text-gray-400 text-sm italic">No payment history found</p>
+                      <p className="text-center py-12 text-gray-400 text-sm italic">
+                        No payment history found
+                      </p>
                     )}
                   </div>
                 </>
