@@ -169,7 +169,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
                 <p>Issue ID</p>
-                <p>{book._id}</p>
+                <p>{book.issueId}</p>
               </div>
 
               <div>
@@ -203,10 +203,12 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
                   }
                   onReview(book);
                 }}
-                className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg"
+                disabled = {book.reviewed}
+                className={`flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg 
+                  ${book.reviewed ? "cursor-not-allowed" : "cursor-pointer"}`}
               >
                 <img src={review} className="w-4 h-4" />
-                Write Review
+                {book.reviewed ? "Reviewed" : "Write Review"}
               </button>
             </div>
           </div>

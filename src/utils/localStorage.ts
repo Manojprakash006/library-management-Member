@@ -18,5 +18,5 @@ export const RemoveLocalStorage = (key: string) => {
 };
 
 export const ClearLocalStorage = () => {
-  secureStorage.clear();
+  localStorage.clear();
 };

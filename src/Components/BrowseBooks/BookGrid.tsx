@@ -51,6 +51,7 @@ const BookGrid = ({
 
   const sourceBooks = isFavouritePage ? favouriteBooks
     .map((fav) => fav.book).filter((book) => book != null) : books;
+    console.log("source book :", sourceBooks);
 
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -146,35 +147,37 @@ const BookGrid = ({
             </div>
 
             <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              
-
+  
               {!isFavouritePage && (
-                <div className="flex gap-3 w-full sm:w-auto">
-                  <button
-                    className="w-full sm:w-auto border border-[#99A1AF]
+                <>
+                  <div>
+                    <button
+                      className="text-sm text-purple-600 underline mt-2"
+                      onClick={() => onViewReviews(book)}
+                    >
+                      View Reviews ({book.totalReviews || 0})
+                    </button>
+                  </div>
+
+                  <div className="flex gap-3 w-full sm:w-auto justify-end">
+                    <button
+                      className="w-full sm:w-auto border border-[#99A1AF]
                       rounded-lg px-3 py-2 text-xs"
-                    style={{ ...FONTS.section_column2, color: COLORS.black1 }}
-                    onClick={() => onView(book)}
-                  >
-                    View Details
-                  </button>
+                      style={{ ...FONTS.section_column2, color: COLORS.black1 }}
+                      onClick={() => onView(book)}
+                    >
+                      View Details
+                    </button>
 
-                  <button
-                    className="w-full sm:w-auto  text-white rounded-lg px-3 py-2 text-xs"
-                    style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
-                    onClick={() => onRequest(book)}
-                  >
-                    Request Book
-                  </button>
-
-                  <button
-                    className="text-sm text-purple-600 ubderline mt-2"
-                    onClick={() => onViewReviews(book)}
-                  >
-                    View Reviews ({book.totalReviews || 0})
-                  </button>
-
-                </div>
+                    <button
+                      className="w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs"
+                      style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
+                      onClick={() => onRequest(book)}
+                    >
+                      Request Book
+                    </button>
+                  </div>
+                </>
               )}
             </div>
           </div>

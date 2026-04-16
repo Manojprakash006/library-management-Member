@@ -3,10 +3,10 @@ import { Search, User, Receipt } from 'lucide-react';
 import { FONTS } from '../UiConstants';
 import { useDispatch, useSelector } from 'react-redux';
 import type { AppDispatch, RootState } from '../store/store';
-import { 
-  clearPaymentsError, 
-  clearSuccessMessage, 
-  clearFines 
+import {
+  clearPaymentsError,
+  clearSuccessMessage,
+  clearFines
 } from '../store/slices/paymentsSlice';
 import { fetchMemberFines, payMemberFine } from '../features/payments/thunks/paymentThunks';
 import type { Fine } from '../features/payments/services';
@@ -21,7 +21,7 @@ export const PaymentHistory = () => {
     (state: RootState) => state.payments
   );
   const { footerStats } = useSelector((state: RootState) => state.member);
-  
+
   // Get current member ID from store
   const currentMemberId = footerStats.memberId || footerStats.memId;
 
@@ -52,9 +52,11 @@ export const PaymentHistory = () => {
     if (!fine) return;
 
     try {
-      const fineId = fine._id || fine.id;      
+      const fineId = fine._id || fine.id;
+
       console.log('Initiating payment for Fine ID:', fineId);
-      const response = await api.member.payments.createOrder(fineId || '');      
+      const response = await api.member.payments.createOrder(fineId || '');
+
       console.log('Backend Response:', response.data);
       const orderData = response.data?.data || response.data;
       const { orderId, amount, currency } = orderData;
@@ -84,12 +86,12 @@ export const PaymentHistory = () => {
                 },
               })
             ).unwrap();
-            
+
             console.log('Verification Successful! Refreshing fines list...');
             toast.success('Payment settled successfully!');
             // Re-fetch fines after successful payment verification
             if (currentMemberId) {
-                dispatch(fetchMemberFines(currentMemberId));
+              dispatch(fetchMemberFines(currentMemberId));
             }
           } catch (verifyError: any) {
             console.error('Backend Verification Failed:', verifyError);
@@ -138,16 +140,16 @@ export const PaymentHistory = () => {
         </h1>
         <div className="flex items-center gap-4">
           <div className="relative hidden md:block">
-             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Search size={16} className="text-gray-400" />
-             </div>
-             <input
-                type="text"
-                placeholder="Search history..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-64 transition-all"
-             />
+            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <Search size={16} className="text-gray-400" />
+            </div>
+            <input
+              type="text"
+              placeholder="Search history..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-gray-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-blue-500 w-64 transition-all"
+            />
           </div>
         </div>
       </div>
@@ -291,13 +293,13 @@ export const PaymentHistory = () => {
                     {selectedMemberFines.length > 0 ? (
                       <div className="border border-[#0000001A] rounded-xl p-5 bg-gray-50/50">
                         <div className="flex items-center gap-3 mb-6 p-3 bg-white rounded-lg border border-gray-100">
-                           <div className="bg-blue-100 p-2 rounded-md">
-                              <Receipt size={20} className="text-blue-600" />
-                           </div>
-                           <div>
-                       <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Payment Method</p>
-                              <p className="text-sm font-bold text-gray-800">Razorpay Secure Checkout</p>
-                    </div>
+                          <div className="bg-blue-100 p-2 rounded-md">
+                            <Receipt size={20} className="text-blue-600" />
+                          </div>
+                          <div>
+                          <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">Payment Method</p>
+                            <p className="text-sm font-bold text-gray-800">Razorpay Secure Checkout</p>
+                          </div>
                         </div>
                         <p className="text-[11px] text-gray-500 mb-4 px-1">
                   By clicking the button below, you will be redirected to the secure Razorpay payment gateway to complete your transaction.
@@ -316,7 +318,7 @@ export const PaymentHistory = () => {
                             `Pay Now ₹${totalPendingAmount.toFixed(2)}`
                           )}
                         </button>
-                        
+
                         <div className="mt-4 flex justify-center items-center gap-2 opacity-40">
                           <img src="https://admin.razorpay.com/build/browser/static/razorpay-logo.5f9f9b9f.svg" alt="Razorpay" className="h-4" />
                           <span className="text-[10px] font-medium text-gray-600">Secure Payments</span>
@@ -325,7 +327,7 @@ export const PaymentHistory = () => {
                     ) : (
                       <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 opacity-70">
                         <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mb-4">
-                           <Receipt size={40} className="text-green-500" />
+                          <Receipt size={40} className="text-green-500" />
                         </div>
                         <h3 className="text-gray-800 font-bold text-lg mb-1">All Clear!</h3>
                         <p className="text-sm text-gray-500">You don't have any pending fines at the moment.</p>

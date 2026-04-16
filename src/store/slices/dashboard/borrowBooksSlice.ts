@@ -10,6 +10,7 @@ type BorrowedBook = {
     isbn?: string;
   };
   issueDate?: string;
+  issueId?: string,
   dueDate: string;
   status: string;
   issueType: string;
