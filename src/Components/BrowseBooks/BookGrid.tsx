@@ -50,7 +50,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
           book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
-          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
+          book.category?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
 
   if (loading) return <p>Loading books...</p>;
   if (error) return <p>{error}</p>;    
