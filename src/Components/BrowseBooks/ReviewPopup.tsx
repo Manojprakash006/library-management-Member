@@ -12,8 +12,6 @@ const ReviewPopup = ({ book, onClose }: any) => {
 
   const dispatch = useAppDispatch();
   const { bookReviews, reviewsLoading } = useAppSelector((state) => state.getReview);
-  console.log("from review popup for names? :", bookReviews);
-  console.log("review count :", bookReviews);
   const token = localStorage.getItem("authToken");
   const userId = token? (jwtDecode(token) as any).userId: null;
 
@@ -61,7 +59,7 @@ const ReviewPopup = ({ book, onClose }: any) => {
             >
               <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center">
                 <p className="font-semibold text-gray-800 text-sm sm:text-base">
-                  {reviews.memberName}
+                  {(reviews.memberName.toUpperCase())}
                 </p>
 
                 <p className="text-xs sm:text-sm text-gray-400 mt-1 sm:mt-0">
@@ -79,7 +77,7 @@ const ReviewPopup = ({ book, onClose }: any) => {
                 ))}
 
                 <span className="ml-2 text-xs sm:text-sm text-gray-500">
-                  {reviews.rating || 0}
+                  ({reviews.rating || 0})
                 </span>
               </div>
 

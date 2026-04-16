@@ -3,17 +3,43 @@ import star from "../../../assets/star.png";
 import historygreen from "../../../assets/historygreen.png";
 import close from "../../../assets/close.png";
 import type {BookInfo} from "../../../DataTypes/type"
+import star1 from "../../../assets/star1.png";
+import halfStarIcon from "../../../assets/halfStarIcon.webp";
+
 interface Props {
   book:BookInfo;
   onClose: () => void;
+  onBorrow: (book: BookInfo) => void;
 }
 
-const BookDetailsPopup = ({ book,onClose }: Props) => {
+const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
+
+  const getReadingDuration = (issueDate?: string, returnDate?: string) => {
+    
+    if (!issueDate || !returnDate) return "N/A";
+
+    const issue = new Date(issueDate);
+    const returned = new Date(returnDate);
+
+    const diffInMs = returned.getTime() - issue.getTime();
+
+    if (diffInMs < 0) return "Invalid dates";
+
+    const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+
+    return `${diffInDays} day${diffInDays > 1 ? "s" : ""}`;
+  };
+
+  const rating = book.bookId.rating || 0;
+  const roundedRating = Math.floor(rating * 2)/2;
+  const fullStars = Math.floor(roundedRating);
+  const hasHalfStar = rating % 1 !== 0;
+
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-xl flex flex-col max-h-[90vh]">
         <div
-          className="flex items-center justify-between px-5 py-4  shrink-0"
+          className="flex items-center justify-between px-5 py-4 rounded-2xl shrink-0"
           style={{ background: BACKGROUND.bg_renew1 }}
         >
           <div className="flex items-center gap-3">
@@ -45,12 +71,19 @@ const BookDetailsPopup = ({ book,onClose }: Props) => {
             by {book.bookId?.author }
           </p>
 
-          <div className="flex items-center gap-1 mb-5">
-            {[...Array(4)].map((_, i) => (
-              <img key={i} src={star} className="w-4 h-4" alt="star" />
-            ))}
-            <span className="text-xs text-gray-500 ml-2">
-              ({book.bookId?.rating })
+          <div className="flex items-center mt-2">
+            {[...Array(5)].map((_, i) => {
+              if (i < fullStars) {
+                return <img key={i} src={star} className="w-4 h-4" />;
+              } else if (i === fullStars && hasHalfStar) {
+                return <img key={i} src={halfStarIcon} className="w-4 h-4" />;
+              } else {
+                return <img key={i} src={star1} className="w-4 h-4" />;
+              }
+            })}
+
+            <span className="ml-2 text-sm" style={{ color: COLORS.close }}>
+              {rating}
             </span>
           </div>
 
@@ -67,7 +100,7 @@ const BookDetailsPopup = ({ book,onClose }: Props) => {
                 className="text-gray-800 mt-1 font-medium"
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                HIST-063
+                {book.issueId}
               </p>
             </div>
             <div>
@@ -100,7 +133,7 @@ const BookDetailsPopup = ({ book,onClose }: Props) => {
                 className="mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                {book.dueDate?.split("T")[0]  }
+                {book.returnDate?.split("T")[0]  }
               </p>
             </div>
             <div>
@@ -122,7 +155,7 @@ const BookDetailsPopup = ({ book,onClose }: Props) => {
                 className=" mt-1 "
                 style={{ ...FONTS.overdue_sub3_pop, color: COLORS.black1 }}
               >
-                {book.daysOverdue  } days
+                {getReadingDuration(book.issueDate, book.returnDate)  }
               </p>
             </div>
           </div>
@@ -142,6 +175,7 @@ const BookDetailsPopup = ({ book,onClose }: Props) => {
 
           <button
             className="flex-1  text-white py-2.5 rounded-lg transition"
+            onClick={() => {onBorrow(book), console.log("button clicked")}}
             style={{
               ...FONTS.overdue_sub3_pop,
               background: BACKGROUND.bg_blue,

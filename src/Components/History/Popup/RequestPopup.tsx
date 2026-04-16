@@ -4,6 +4,11 @@ import close from "../../../assets/close.png";
 import alerticon1 from "../../../assets/alerticon1.png";
 import type { BookInfo } from "../../../DataTypes/type";
 import { useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
+import { fetchBookRequestThunk } from "../../../features/browseBooks/thunks/bookRequestThunk";
+import { jwtDecode } from "jwt-decode";
+import toast from "react-hot-toast";
+
 interface Props {
   book: BookInfo;
   onClose: () => void;
@@ -12,7 +17,56 @@ interface Props {
 
 const RequestPopup = ({book, onClose, onSubmit }: Props) => {
 
+  const dispatch = useAppDispatch();
+  const loading = useAppSelector((state) => state.bookRequest.loading);
+
   const [requestType, setRequestType] = useState("");
+
+  const handleSubmit = async () => {
+    if (!requestType) {
+      toast.error("Please select request type");
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem("authToken");
+
+      if (!token) {
+        toast.error("User not authenticated");
+        return;
+      }
+
+      const decoded: any = jwtDecode(token);
+      const memberId = decoded.userId;
+
+      const payload = {
+        bookId: book.bookId._id,
+        memberId,
+        requestType,
+      };
+
+      const resultAction = await dispatch(fetchBookRequestThunk(payload));
+
+      if (fetchBookRequestThunk.fulfilled.match(resultAction)) {
+        toast.success("Book requested successfully");
+        onSubmit();
+      } else {
+        const errorMessage =
+          resultAction.payload || "Something went wrong";
+
+        if (errorMessage.includes("already borrowed")) {
+          toast.error("Already borrowed this book");
+        } else if (errorMessage.includes("already requested")) {
+          toast.error("Already requested this book");
+        } else {
+          toast.error(errorMessage);
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Something went wrong");
+    }
+  };
   
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
@@ -167,7 +221,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
                   color: COLORS.black2,
                 }}
               >
-                Rack Location:
+                Rack Number:
               </span>
               <span
                 style={{
@@ -175,26 +229,9 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
                   color: COLORS.black1,
                 }}
               >
-                {book?.bookId?.rackNumber}-{book?.bookId?.shelfNumber }
+                {book?.bookId?.rackNumber}
               </span>
             </div>
-
-            {/* <div>
-              <label
-                className=" sm:text-sm"
-                style={{
-                  ...FONTS.overdue_sub3,
-                  color: COLORS.black2,
-                }}
-              >
-                Request Type
-              </label>
-              <input
-                type="text"
-                placeholder="Enter request type..."
-                className="w-full mt-2 border border-gray-200 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400"
-              />
-            </div> */}
 
             <div className="px-5 py-4">
               <label
@@ -234,14 +271,15 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
               Cancel
             </button>
             <button
-              onClick={onSubmit}
+              onClick={handleSubmit}
+              disabled ={loading}
               className="flex-1   text-white py-2.5 rounded-md transition-colors"
               style={{
                 ...FONTS.overdue_sub3_pop,
                 background: BACKGROUND.bg_purple,
               }}
             >
-              Submit Request
+              {loading ? "Submitting..." : "Submit Request"}
             </button>
           </div>
         </div>

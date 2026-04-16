@@ -1,28 +1,30 @@
-
-
 import { useState } from "react";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
-import review from "../../../assets/review.png";
+import reviewIcon from "../../../assets/review.png";
 import request from "../../../assets/request.png";
 import star from "../../../assets/star.png";
 import tick from "../../../assets/tick.png";
 import alerticon1 from "../../../assets/alerticon1.png";
 import close from "../../../assets/close.png";
+import { updateReviewThunk } from "../../../features/history/thunks/editReviewThunk";
+import { useAppDispatch } from "../../../store/hooks";
+import toast from "react-hot-toast";
 
 interface Props {
+  book: any;
+  review: any;
   onClose: () => void;
   onSave: () => void;
 }
 
-const EditReviewPopup = ({ onClose, onSave }: Props) => {
-  const [isEditing, setIsEditing] = useState(false);
-  const [rating, setRating] = useState(5);
-  const [title, setTitle] = useState(
-    "Comprehensive guide to writing better code",
-  );
-  const [reviewText, setReviewText] = useState(
-    "Incredibly thorough coverage of software construction. Some sections feel a bit dated, but the core principles remain relevant. Great reference book to have on your shelf.",
-  );
+const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
+
+  const dispatch = useAppDispatch();
+
+  const [isEditing, setIsEditing] = useState(true);
+  const [rating, setRating] = useState(review.rating || 0);
+  const [title, setTitle] = useState(review.reviewTitle || "");
+  const [reviewText, setReviewText] = useState(review.review || "");
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
@@ -33,7 +35,7 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
         >
           <div className="flex items-center gap-3">
             <div className="bg-[linear-gradient(135deg,#00A63E_0%,#009966_100%)] p-2 rounded-full">
-              <img src={review} className="w-4 h-4" />
+              <img src={reviewIcon} className="w-4 h-4" />
             </div>
             <div>
               <h2
@@ -43,7 +45,8 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
                 Your Review
               </h2>
               <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>
-                Review submitted on 2023-12-21
+                Review submitted on {review.createdAt ? new Date(review.createdAt).toLocaleDateString() :
+                  "(No Date available)"}
               </p>
             </div>
           </div>
@@ -67,13 +70,14 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
 
             <div>
               <p style={{ ...FONTS.Request, color: COLORS.black1 }}>
-                The Pragmatic Programmer
+                {book?.bookId?.title}
               </p>
               <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>
-                Andrew Hunt
+                {book?.bookId?.author}
               </p>
               <p style={{ ...FONTS.cardsub_heading, color: COLORS.gray }}>
-                Read: 2023-12-01 - 2023-12-20
+                Read: {book.issueDate ? new Date(book.issueDate).toLocaleDateString() : "N/A"} - 
+                {book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "N/A"}
               </p>
             </div>
           </div>
@@ -104,7 +108,7 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
             </div>
           </div>
 
-          <div className="bg-[#F9FAFB] border rounded-lg p-4">
+          <div className="bg-[#F9FAFB] border-[1.17px] border-[#E5E7EB] rounded-lg p-4">
             <p
               className="mb-1"
               style={{ ...FONTS.cardheading, color: COLORS.black2 }}
@@ -124,7 +128,7 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
             )}
           </div>
 
-          <div className="bg-white border rounded-lg p-4">
+          <div className="bg-white border-[1.17px] border-[#E9D4FF] rounded-lg p-4">
             <p style={{ ...FONTS.cardheading, color: COLORS.black2 }}>
               Your Review
             </p>
@@ -144,23 +148,56 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
             )}
           </div>
 
-          <div
-            className="border rounded-lg p-4 flex gap-3"
-            style={{ background: BACKGROUND.bg_lightgreen3 }}
-          >
-            <img src={tick} className="w-5 h-5 mt-1" />
-            <div>
-              <p style={{ ...FONTS.cardheading, color: COLORS.green3 }}>
-                You recommended this book
-              </p>
-              <p style={{ ...FONTS.cardsub_heading, color: COLORS.green }}>
-                You marked this book as recommended to other readers
-              </p>
+          {review.recommended ? (
+            <div
+              className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-start gap-3"
+              style={{
+                background: BACKGROUND.bg_lightgreen3,
+              }}
+            >
+              <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.cardheading,
+                    color: COLORS.green3,
+                  }}
+                >
+                  You recommended this book
+                </p>
+                <p
+                  style={{
+                    ...FONTS.cardsub_heading,
+                    color: COLORS.green,
+                  }}
+                >
+                  You marked this book as recommended to other readers
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div
+              className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-center gap-3"
+              style={{
+                background: BACKGROUND.bg_lightgreen3,
+              }}
+            >
+              <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.cardheading,
+                    color: "red",
+                  }}
+                >
+                  You didn't recommended this book
+                </p>
+              </div>
+            </div>
+          )}
 
           <div
-            className="border rounded-lg p-4 flex gap-3"
+            className="border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-start gap-3"
             style={{ background: BACKGROUND.bg_lightblue3 }}
           >
             <img src={alerticon1} className="w-5 h-5 mt-1" />
@@ -189,8 +226,20 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
 
             {isEditing ? (
               <button
-                onClick={() => {
+                onClick={ async () => {
                   setIsEditing(false);
+
+                  await dispatch(
+                    updateReviewThunk({
+                      reviewId: review._id,
+                      data: {
+                        rating,
+                        reviewTitle: title,
+                        review: reviewText,
+                      },
+                    })
+                  );
+                  toast.success("Review updated sucessfully")
                   onSave();
                 }}
                 className="flex-1 py-2.5 rounded-md"
@@ -204,7 +253,19 @@ const EditReviewPopup = ({ onClose, onSave }: Props) => {
               </button>
             ) : (
               <button
-                onClick={() => setIsEditing(true)}
+                onClick={async() => {
+                  setIsEditing(true);
+
+                  await dispatch(updateReviewThunk({
+                    reviewId: review._id,
+                    data: {
+                      rating,
+                      reviewTitle: title,
+                      review: reviewText
+                    }
+                  }));
+                  onSave();
+                }}
                 className="flex-1 py-2.5 rounded-md"
                 style={{
                   ...FONTS.overdue_sub3_pop,

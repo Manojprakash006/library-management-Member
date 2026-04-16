@@ -29,7 +29,7 @@ const cards = [
     bg: "bg-gradient-to-tr from-[#FF6702] to-[#B94914]",
   },
   {
-    title: "Active Reservations",
+    title: "Active Reading",
     value: totalMyBooks,
     subtitle: "In queue",
     icon: reserveIcon,
@@ -45,7 +45,7 @@ const cards = [
   {
     title: "Total Fines",
     value: dashboardStats.totalFines,
-    subtitle: "₹5 per day overdue",
+    subtitle: "₹10 per day overdue",
     icon: fineIcon,
     bg: "bg-gradient-to-bl from-[#EB1081] to-[#B50F65]",
   },
