@@ -85,7 +85,7 @@ export const PaymentHistory = () => {
     if (!currentMemberId || selectedMemberFines.length === 0) return;
 
     const fine = selectedMemberFines[0];
-    if (!fine) return;
+    if (!fine) return; 
 
     try {
       const res = await loadRazorpayScript();
