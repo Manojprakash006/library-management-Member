@@ -283,13 +283,13 @@ export const PaymentHistory = () => {
             <div className="flex bg-gray-100 p-1 rounded-lg">
               <button
                 onClick={() => setActiveTab("pending")}
-                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === "pending" ? "bg-white text-blue-600 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                className={`px-4 py-1.5 text-xs font-medium cursor-pointer rounded-md transition ${activeTab === "pending" ? "bg-white text-blue-600 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
               >
                 Pending ({pendingFines.length})
               </button>
               <button
                 onClick={() => setActiveTab("paid")}
-                className={`px-4 py-1.5 text-xs font-medium rounded-md transition ${activeTab === "paid" ? "bg-white text-green-600 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
+                className={`px-4 py-1.5 text-xs font-medium rounded-md cursor-pointer transition ${activeTab === "paid" ? "bg-white text-green-600 shadow-sm" : "text-gray-500 hover:text-gray-700"}`}
               >
                 Paid ({paidFines.length})
               </button>
@@ -330,6 +330,7 @@ export const PaymentHistory = () => {
                 ) : displayedFines.length > 0 ? (
                   displayedFines.map((fine: Fine) => {
                     const status = getStatusDisplay(fine.status);
+                    console.log("fine :", fine)
                     return (
                       <tr
                         key={fine._id || fine.id}
@@ -444,7 +445,7 @@ export const PaymentHistory = () => {
                         <button
                           onClick={handleProcessRazorpay}
                           disabled={isLoading || totalPendingAmount === 0}
-                          className="w-full py-4 rounded-xl text-white text-base font-bold transition hover:shadow-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center bg-blue-600 shadow-sm"
+                          className="w-full cursor-pointer py-4 rounded-xl text-white text-base font-bold transition hover:shadow-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center bg-blue-600 shadow-sm"
                         >
                           {isLoading ? (
                             <div className="flex items-center gap-2">

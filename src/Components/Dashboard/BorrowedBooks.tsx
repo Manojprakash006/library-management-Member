@@ -63,7 +63,7 @@ const CurrentlyBorrowed = () => {
 
         <button
           onClick={() => navigate("/my-books")}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 cursor-pointer"
           style={{ ...FONTS.cardheading, color: COLORS.purple }}
         >
           View All

@@ -99,7 +99,7 @@ const RequestCardsSection = ({
               {req.status.toLowerCase() === "pending" && (
                 <button
                   onClick={() => onCancel(req)}
-                  className="px-3 py-1.5 rounded-md hover:bg-red-200 transition w-full sm:w-auto"
+                  className="px-3 py-1.5 rounded-md hover:bg-red-200 cursor-pointer transition w-full sm:w-auto"
                   style={{
                     ...FONTS.section_column2,
                     color: COLORS.cancel_request,
@@ -112,7 +112,7 @@ const RequestCardsSection = ({
 
               <button
                 onClick={() => onViewDetails(req as BookRequest)}
-                className="px-3 py-1.5  rounded-lg  shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
+                className="px-3 py-1.5  rounded-lg cursor-pointer shadow-[inset_0_0_7px_#00000059]  hover:bg-gray-50 transition w-full sm:w-auto"
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.black1,

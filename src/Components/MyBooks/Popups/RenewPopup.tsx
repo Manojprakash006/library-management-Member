@@ -205,7 +205,7 @@ export default function RenewPopup({ onClose, onConfirm, book }: Props) {
         <div className="flex gap-4 p-5 pt-0">
           <button
             onClick={onClose}
-            className="w-1/2 border border-[#99A1AF] hover:bg-gray-50 rounded-lg py-2.5 text-sm font-medium  transition-colors"
+            className="w-1/2 border border-[#99A1AF] hover:bg-gray-50 cursor-pointer rounded-lg py-2.5 text-sm font-medium  transition-colors"
             style={{
               ...FONTS.section_column2,
             }}
@@ -214,7 +214,7 @@ export default function RenewPopup({ onClose, onConfirm, book }: Props) {
           </button>
           <button
             onClick={onConfirm}
-            className="w-1/2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-2.5 text-sm font-medium transition-colors"
+            className="w-1/2 bg-blue-600 hover:bg-blue-700 cursor-pointer text-white rounded-lg py-2.5 text-sm font-medium transition-colors"
             style={{
               ...FONTS.Request,
               background: BACKGROUND.bg_blue,

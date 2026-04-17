@@ -17,7 +17,7 @@ const cards = [
   {
     title: "Books Issued",
     value: dashboardStats.issuedBooks,
-    subtitle: "5 home + 2 in library",
+    subtitle: `${dashboardStats.takingHome} home + ${dashboardStats.inLibrary} in library`,
     icon: booksIcon,
     bg: "bg-gradient-to-bl from-[#1B69FB] to-[#153776]",
   },

@@ -37,7 +37,6 @@ export const authSlice = createSlice({
       })
 
       .addCase(registerMemberThunk.rejected, (state, action) => {
-        console.log("Registration Error", action);
         state.loading = false;
         state.error = action.payload as string|| "Registration failed"
       })

@@ -133,7 +133,7 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
         <div className="flex flex-col sm:flex-row gap-3 px-4 sm:px-5 pb-5">
           <button
             onClick={onClose}
-            className="w-full sm:w-1/2 rounded-lg border border-[#99A1AF] py-2"
+            className="w-full sm:w-1/2 rounded-lg border border-[#99A1AF] py-2 cursor-pointer"
             style={FONTS.section_column2}
           >
             Close
@@ -141,7 +141,7 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
 
           <button
             onClick={onRequest}
-            className="w-full sm:w-1/2 rounded-lg py-2"
+            className="w-full sm:w-1/2 rounded-lg py-2 cursor-pointer"
             style={{
               ...FONTS.Request,
               background: BACKGROUND.bg_purple,

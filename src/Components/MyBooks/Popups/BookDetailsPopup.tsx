@@ -143,7 +143,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
         <div className="flex gap-4 p-8 pt-0">
           <button
             onClick={onClose}
-            className="w-1/2 border border-gray-300 hover:bg-gray-50 rounded-lg py-2 text-sm font-medium"
+            className="w-1/2 border border-gray-300 cursor-pointer hover:bg-gray-50 rounded-lg py-2 text-sm font-medium"
           >
             Close
           </button>
@@ -151,7 +151,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
           <button
             onClick={onRenew}
             disabled = {isOverdue}
-            className= {`w-1/2 text-white rounded-lg py-2 ${
+            className= {`w-1/2 text-white rounded-lg py-2 cursor-pointer ${
               isOverdue? "bg-gray-500 text-gray-500 cursor-not-allowed" : "text-white"
             }`}
             style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}

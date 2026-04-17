@@ -60,7 +60,7 @@ const SuccessPopup = ({ onClose, book }: Props) => {
         <div className="p-5 pt-0">
           <button
             onClick={onClose}
-            className="w-full  hover:bg-green-700  py-2.5 rounded-lg text-sm font-medium transition-colors"
+            className="w-full  hover:bg-green-700 cursor-pointer py-2.5 rounded-lg text-sm font-medium transition-colors"
             style={{
               background: BACKGROUND.bg_green,
               color: COLORS.white,
