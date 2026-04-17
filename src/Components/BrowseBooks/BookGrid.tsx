@@ -74,7 +74,11 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
           const rating = book.rating || 0;
           const roundedRating = Math.floor(rating * 2)/2;
           const fullStars = Math.floor(roundedRating);
-          const hasHalfStar = rating % 1 !== 0;
+          const hasHalfStar = rating % 1 !== 0.5;
+
+          const bookAvailable = book.available;
+          const bookQuantity = book.quantity;
+          const Available = bookAvailable > 0;
 
           return (
           <div
@@ -96,19 +100,29 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
               </div>
 
               <div className="flex gap-3">
-                <p className="text-sm">
-                  <span
-                    style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
+                {Available ? (
+                  <p className="text-sm flex flex-wrap items-center">
+                    <span
+                      style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
+                      className="whitespace-nowrap"
+                    >
+                      {bookAvailable} available
+                    </span>
+                    <span
+                      className="ml-1 whitespace-nowrap"
+                      style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
+                    >
+                      of {bookQuantity}
+                    </span>
+                  </p>
+                ) : (
+                  <p
+                    className="text-sm text-red-500 whitespace-nowrap flex items-start"
+                    style={{ ...FONTS.overdue_sub3 }}
                   >
-                    {book.available} available
-                  </span>
-                  <span
-                    className="ml-1"
-                    style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
-                  >
-                    of {book.quantity}
-                  </span>
-                </p>
+                    Not Available
+                  </p>
+                )}
 
                 <img
                   src={isFavourite(book._id) ? heart : whiteheart}
@@ -174,7 +188,8 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                     </button>
 
                     <button
-                      className="w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs cursor-pointer"
+                      disabled = {!Available}
+                      className={`w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs ${!Available ? "cursor-not-allowed" : "cursor-pointer"}`}
                       style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
                       onClick={() => onRequest(book)}
                     >
