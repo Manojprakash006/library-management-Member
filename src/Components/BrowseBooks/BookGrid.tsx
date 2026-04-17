@@ -50,7 +50,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
           book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
-          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
+          book.category?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
 
   if (loading) return <p>Loading books...</p>;
   if (error) return <p>{error}</p>;    
@@ -86,12 +86,12 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                 <h2
                   style={{ ...FONTS.browseBooks_cardhead, color: COLORS.black1 }}
                 >
-                  {book.title}
+                  {(book.title).toUpperCase()}
                 </h2>
                 <p
                   style={{ ...FONTS.section_column2, color: COLORS.sub_head }}
                 >
-                  {book.author}
+                  {(book.author).toUpperCase()}
                 </p>
               </div>
 
@@ -117,7 +117,6 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                   onClick={() => handleToggleFavourite(book)}
                 />
               </div>
-
             </div>
 
             <div className="flex items-center mt-2">
@@ -147,7 +146,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                 className="rounded-lg bg-[#DCE3FF] px-3 py-1 "
                 style={{ ...FONTS.section_column2, color: COLORS.sf_blue, background: BACKGROUND.bg_lightblue1 }}
               >
-                {book.rackNumber}
+                {(book.rackNumber.toUpperCase())}
               </span>
             </div>
 

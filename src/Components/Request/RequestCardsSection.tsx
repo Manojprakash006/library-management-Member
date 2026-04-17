@@ -4,19 +4,13 @@ import type { BookRequest } from "../../DataTypes/Request";
 
 interface Props {
   onCancel: (req: Request) => void;
-  
   onViewDetails: (req: BookRequest) => void;
   onViewRejected: () => void;
   onViewEmail: () => void;
   onViewDecline: () => void;
 }
 
-const RequestCardsSection = ({
-  onCancel,
-  onViewDetails,
-}: Props) => {
-
-  const test: BookRequest | null = null;
+const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
 
   const requests = useAppSelector((state) => state.recentRequests.data);
   const formattedDate = (data: string): string => { return new Date(data).toLocaleDateString('en-GB').replace(/\//g, '-');};
@@ -43,12 +37,30 @@ const RequestCardsSection = ({
                 >
                   {req.bookId.title}
                 </h3>
+                
+
                 <span
-                  className="px-3 py-1 rounded-full  ml-4  whitespace-nowrap"
+                  className="px-3 py-1 rounded-full ml-4 whitespace-nowrap"
                   style={{
                     ...FONTS.section_column2,
-                    color: COLORS.light_yellow,
-                    background: BACKGROUND.bg_lightyellow2,
+
+                    color:
+                      req.status === "Approved"
+                        ? "#00A63E"
+                        : req.status === "Rejected"
+                          ? "#842029"
+                          : req.status === "Cancelled"
+                            ? "#BD1414"
+                            : "#894B00",
+
+                    background:
+                      req.status === "Approved"
+                        ? "#CBF9DD"
+                        : req.status === "Rejected"
+                          ? "f8d7da"
+                          : req.status === "Cancelled"
+                            ? "#FDCED0"
+                            : "#FEF9C2",
                   }}
                 >
                   {req.status}
