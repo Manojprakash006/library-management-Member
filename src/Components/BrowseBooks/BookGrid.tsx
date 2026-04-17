@@ -117,7 +117,6 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                   onClick={() => handleToggleFavourite(book)}
                 />
               </div>
-
             </div>
 
             <div className="flex items-center mt-2">
