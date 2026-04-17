@@ -12,6 +12,7 @@ import {
   fetchMemberFines,
   payMemberFine,
 } from "../features/payments/thunks/paymentThunks";
+import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooksThunk";
 import type { Fine } from "../features/payments/services";
 import Client from "../api";
 import toast from "react-hot-toast";
@@ -34,6 +35,7 @@ export const PaymentHistory = () => {
     (state: RootState) => state.payments,
   );
   const { footerStats } = useSelector((state: RootState) => state.member);
+  const { books } = useSelector((state: RootState) => state.browseBooks);
 
   // Get current member ID from store
   const currentMemberId = footerStats.memberId || footerStats.memId;
@@ -77,9 +79,26 @@ export const PaymentHistory = () => {
     }
 
     return () => {
-      dispatch(clearFines());
+      // Only clear if component is actually unmounting or member changes
+      // dispatch(clearFines());
     };
   }, [dispatch, currentMemberId]);
+
+  useEffect(() => {
+    if (!books || books.length === 0) {
+      dispatch(fetchBrowseBooksData());
+    }
+  }, [dispatch, books]);
+
+  const booksMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    if (books && Array.isArray(books)) {
+      books.forEach((b: any) => {
+        map[b._id || b.id] = b.title;
+      });
+    }
+    return map;
+  }, [books]);
 
   const handleProcessRazorpay = async () => {
     if (!currentMemberId || selectedMemberFines.length === 0) return;
@@ -319,10 +338,10 @@ export const PaymentHistory = () => {
                       >
                         <td className="py-4">
                           <div className="text-sm text-gray-800 font-medium">
-                            {fine.bookId || "Miscellaneous"}
+                            {booksMap[fine.bookId || ""] || fine.bookId || "Miscellaneous"}
                           </div>
                           <div className="text-[10px] text-gray-400 font-mono">
-                            {fine._id || fine.id}
+                            {fine.fineId || (fine._id || fine.id || "").slice(-6).toUpperCase()}
                           </div>
                         </td>
                         <td className="py-4 text-sm text-gray-600">
@@ -482,7 +501,7 @@ export const PaymentHistory = () => {
                                 {fine.reason}
                               </p>
                               <p className="text-[9px] text-gray-400 font-mono">
-                                {fine._id || fine.id}
+                                {fine.fineId || (fine._id || fine.id || "").slice(-6).toUpperCase()}
                               </p>
                             </div>
                             <span className="text-green-600 font-bold">

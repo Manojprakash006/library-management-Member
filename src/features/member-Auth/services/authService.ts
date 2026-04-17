@@ -7,3 +7,8 @@ export const registerMemberApi = async (data: any) => {
 
   return response.data;
 };
+
+export const logoutMemberApi = async () => {
+  const response = await httpClient.post(API_END_POINTS.auth.logout);
+  return response.data;
+};
