@@ -84,7 +84,7 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
                     })}
 
                     <span className="ml-2 text-sm" style={{ color: COLORS.close }}>
-                      {rating}
+                      {rating}   
                     </span>
                   </div>
 
