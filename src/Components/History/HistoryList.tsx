@@ -35,7 +35,7 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
       <div className="space-y-3">
         {books.map((book) => { 
 
-          const rating = book.bookId.rating || 0;
+          const rating = book.bookId?.rating || 0;
           const fullStars = Math.floor(rating);
           const hasHalfStar = rating % 1 !== 0;
           

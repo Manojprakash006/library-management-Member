@@ -204,8 +204,8 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
                   onReview(book);
                 }}
                 disabled = {book.reviewed}
-                className={`flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg 
-                  ${book.reviewed ? "cursor-not-allowed" : "cursor-pointer"}`}
+                className={`flex items-center gap-2 px-4 py-2  text-white rounded-lg 
+                  ${book.reviewed ? "cursor-not-allowed bg-gray-500" : "cursor-pointer bg-purple-600"}`}
               >
                 <img src={review} className="w-4 h-4" />
                 {book.reviewed ? "Reviewed" : "Write Review"}
