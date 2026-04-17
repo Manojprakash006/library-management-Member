@@ -1,5 +1,5 @@
 import toast from "react-hot-toast";
-import { FONTS, BACKGROUND } from "../../UiConstants";
+import { FONTS, BACKGROUND, COLORS } from "../../UiConstants";
 import review from "../../assets/review.png";
 import warningicon from "../../assets/warningicon.png";
 
@@ -168,17 +168,17 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
-                <p>Issue ID</p>
+                <p style={{color: COLORS.gray}}>Issue ID</p>
                 <p>{book.issueId}</p>
               </div>
 
-              <div>
-                <p>Issue Date</p>
+              <div >
+                <p style={{color: COLORS.gray}}>Issue Date</p>
                 <p>{formatDate(book.issueDate)}</p>
               </div>
 
               <div>
-                <p>Due Date</p>
+                <p style={{color: COLORS.gray}}>Due Date</p>
                 <p className={isOverdue ? "text-red-600" : ""}>
                   {formatDate(book.dueDate)}
                 </p>
@@ -186,8 +186,8 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
               {(
                 <div>
-                  <p>Rack</p>
-                  <p>{book.bookId?.rackNumber || "N/A"}</p>
+                  <p style={{color: COLORS.gray}}>Category</p>
+                  <p>{book.bookId?.category || "N/A"}</p>
                 </div>
               )}
             </div>

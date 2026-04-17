@@ -7,8 +7,7 @@ interface Props {
   request: BookRequest;
 }
 
-const RequestDetailsPopup = ({ onClose,request }: Props) => {
-
+const RequestDetailsPopup = ({ onClose, request }: Props) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
@@ -208,9 +207,9 @@ const RequestDetailsPopup = ({ onClose,request }: Props) => {
                   color: COLORS.green,
                 }}
               >
-                {request.processedDate
-                  ? new Date(request.processedDate).toLocaleDateString("en-GB")
-                  : "N/A"}
+                {request.status === "Rejected" || request.status === "Cancelled" ? 
+                  request.status : request.processedDate ? 
+                  new Date(request.processedDate).toLocaleDateString("en-GB") : "Pending"}
               </p>
             </div>
           </div>

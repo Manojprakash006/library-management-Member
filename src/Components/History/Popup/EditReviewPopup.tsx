@@ -227,8 +227,6 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
             {isEditing ? (
               <button
                 onClick={ async () => {
-                  setIsEditing(false);
-
                   await dispatch(
                     updateReviewThunk({
                       reviewId: review._id,
@@ -239,6 +237,8 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
                       },
                     })
                   );
+                  
+                  setIsEditing(false);
                   toast.success("Review updated sucessfully")
                   onSave();
                 }}
@@ -255,16 +255,6 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
               <button
                 onClick={async() => {
                   setIsEditing(true);
-
-                  await dispatch(updateReviewThunk({
-                    reviewId: review._id,
-                    data: {
-                      rating,
-                      reviewTitle: title,
-                      review: reviewText
-                    }
-                  }));
-                  onSave();
                 }}
                 className="flex-1 py-2.5 rounded-md cursor-pointer"
                 style={{

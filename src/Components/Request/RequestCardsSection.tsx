@@ -4,19 +4,13 @@ import type { BookRequest } from "../../DataTypes/Request";
 
 interface Props {
   onCancel: (req: Request) => void;
-  
   onViewDetails: (req: BookRequest) => void;
   onViewRejected: () => void;
   onViewEmail: () => void;
   onViewDecline: () => void;
 }
 
-const RequestCardsSection = ({
-  onCancel,
-  onViewDetails,
-}: Props) => {
-
-  const test: BookRequest | null = null;
+const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
 
   const requests = useAppSelector((state) => state.recentRequests.data);
   const formattedDate = (data: string): string => { return new Date(data).toLocaleDateString('en-GB').replace(/\//g, '-');};
