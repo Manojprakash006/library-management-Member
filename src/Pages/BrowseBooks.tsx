@@ -11,6 +11,7 @@ import { fetchDashboardData } from "../features/dashboard/thunks/dashboardThunk"
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { useLocation } from "react-router-dom";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
+import { fetchBookReviewsData } from "../features/browseBooks/thunks/bookReviewsThunk";
 
 export default function BrowsePage() {
 
@@ -26,10 +27,8 @@ export default function BrowsePage() {
   const location = useLocation();
 
   useEffect(() => {
-    if(location.pathname === "/books") {
       dispatch(fetchBooksData());
-    }
-  }, [location, dispatch]);
+  }, [location.pathname]);
 
   const handleViewReviews = (book: Book) => {
     setSelectedBook(book);
