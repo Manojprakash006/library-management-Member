@@ -33,28 +33,29 @@ const Register = () => {
     confirmPassword?: string
   }
   const [error, setError] = useState<formError>({});
-    
-    
-      const Validate = () => { 
-    
-        let newError: formError = {};
-    
-        if(!formData.name.trim()) newError.name = "Please Enter the FullName";
-        if(!formData.email.trim()) newError.email = "Please Enter the Email";
-        if(!formData.phone.trim()) newError.phone = "Please Enter the Phone Number";
-        if(!formData.address.trim()) newError.address = "Please Enter the Address";
-        if(!formData.password.trim()) newError.password = "Please Enter the Password";
-        if(!formData.confirmPassword.trim()) newError.confirmPassword = "Please confirm the Password";
-        if (formData.password.trim() && formData.confirmPassword.trim() && formData.password !== formData.confirmPassword) {
-            newError.confirmPassword = "Password Mismatched";}
-  
-        if(Object.keys(newError).length > 0) {
-             setError(newError);
-             return false;
-          }
-          setError({});
-          return true;
-      }
+
+
+  const Validate = () => {
+
+    let newError: formError = {};
+
+    if (!formData.name.trim()) newError.name = "Please Enter the FullName";
+    if (!formData.email.trim()) newError.email = "Please Enter the Email";
+    if (!formData.phone.trim()) newError.phone = "Please Enter the Phone Number";
+    if (!formData.address.trim()) newError.address = "Please Enter the Address";
+    if (!formData.password.trim()) newError.password = "Please Enter the Password";
+    if (!formData.confirmPassword.trim()) newError.confirmPassword = "Please confirm the Password";
+    if (formData.password.trim() && formData.confirmPassword.trim() && formData.password !== formData.confirmPassword) {
+      newError.confirmPassword = "Password Mismatched";
+    }
+
+    if (Object.keys(newError).length > 0) {
+      setError(newError);
+      return false;
+    }
+    setError({});
+    return true;
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -64,7 +65,7 @@ const Register = () => {
 
     e.preventDefault();
 
-    if(!Validate()) return;
+    if (!Validate()) return;
 
     const payload = {
       name: formData.name,
@@ -77,7 +78,7 @@ const Register = () => {
     try {
       const resultAction = await dispatch(registerMemberThunk(payload));
 
-      if(registerMemberThunk.fulfilled.match(resultAction)) {
+      if (registerMemberThunk.fulfilled.match(resultAction)) {
 
 
 
@@ -88,16 +89,16 @@ const Register = () => {
           address: '',
           password: '',
           confirmPassword: '',
-          });
-          setError({});
+        });
+        setError({});
 
 
-          navigate("/login");
+        navigate("/login");
       }
-    } catch(error) {
+    } catch (error) {
       console.error("Registration Failed", error);
     }
-    
+
   };
 
   const handleCancel = () => {
@@ -129,7 +130,7 @@ const Register = () => {
             </svg>
           </button>
 
-          {apiError && ( <p className='text-red-500 text-sm mb-2'>{apiError}</p>)}
+          {apiError && (<p className='text-red-500 text-sm mb-2'>{apiError}</p>)}
 
           <form onSubmit={handleSubmit} className="px-6 pt-5 pb-5">
             <div className="flex items-start gap-3 mb-1 pr-6">
@@ -369,7 +370,7 @@ const Register = () => {
               >
                 Cancel
               </button>
-              <button type='submit' disabled = {loading}
+              <button type='submit' disabled={loading}
                 className="flex items-center gap-2 px-5 py-2 rounded-lg text-sm font-medium transition-colors"
                 style={{
                   backgroundColor: '#16A34A',
@@ -386,7 +387,7 @@ const Register = () => {
                   />
                   <path d="M12 5.5l1.5 1.5-3 3" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                {loading? "Registering" : "Register Now"}
+                {loading ? "Registering" : "Register Now"}
               </button>
             </div>
           </form>

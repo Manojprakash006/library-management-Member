@@ -21,6 +21,10 @@ import { fetchUnreadNotifications } from "../features/notifications/thunks/notif
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import { APP_CONFIG } from "../Config/appConfig";
 import { ClearLocalStorage } from "../utils/localStorage";
+import { logoutMemberThunk } from "../features/member-Auth/thunks/authThunk";
+import LogoutConfirmPopup from "../Components/Dashboard/LogoutConfirmPopup";
+import { toast } from "react-hot-toast";
+import { resetLogoutState } from "../store/slices/authSlice";
 
 
 const DashboardLayout = () => {
@@ -39,36 +43,69 @@ const DashboardLayout = () => {
   }, []);
 
   useEffect(() => {
-      let userId = "";
-      const token = localStorage.getItem("authToken");
-  
-      if(token) {
-        const decoded: any = jwtDecode(token);
-         userId = decoded.userId;
-      }
+    let userId = "";
+    const token = localStorage.getItem("authToken");
 
-      if(status === "idle") {
-        dispatch(fetchDashboardData());
-        dispatch(fetchOverdueBooksData()); 
-        dispatch(fetchRecentRequestData());
-        dispatch(fetchborrowedBooksData());
-        dispatch(fetchBrowseBooksData());
-        dispatch(fetchUnreadNotifications());
-        dispatch(fetchBooksData());
-        if(userId) {
-          dispatch(fetchFavourites(userId));
-        }
+    if (token) {
+      const decoded: any = jwtDecode(token);
+      userId = decoded.userId;
+    }
+
+    if (status === "idle") {
+      dispatch(fetchDashboardData());
+      dispatch(fetchOverdueBooksData());
+      dispatch(fetchRecentRequestData());
+      dispatch(fetchborrowedBooksData());
+      dispatch(fetchBrowseBooksData());
+      dispatch(fetchUnreadNotifications());
+      dispatch(fetchBooksData());
+      if (userId) {
+        dispatch(fetchFavourites(userId));
       }
+    }
   }, [dispatch]);
-  
+
   const { name, memberSince, email, memberId, memId } = useAppSelector(
     (state) => state.member.footerStats);
+  const { logoutLoading, logoutSuccess, logoutError } = useAppSelector(
+    (state) => state.auth);
 
   const navigate = useNavigate();
 
   const [showToast, setShowToast] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const location = useLocation();
+
+  useEffect(() => {
+    if (logoutSuccess) {
+      toast.success("Logged out successfully");
+      ClearLocalStorage();
+      localStorage.removeItem("authToken");
+      dispatch(resetLogoutState());
+      window.location.href = `${APP_CONFIG.WEBSITE_URL}/?login=true`;
+    }
+  }, [logoutSuccess, dispatch]);
+
+  useEffect(() => {
+    if (logoutError) {
+      toast.error(logoutError);
+      dispatch(resetLogoutState());
+    }
+  }, [logoutError, dispatch]);
+
+  const handleLogoutClick = () => {
+    setShowLogoutConfirm(true);
+  };
+
+  const handleLogoutConfirm = () => {
+    dispatch(logoutMemberThunk());
+    setShowLogoutConfirm(false);
+  };
+
+  const handleLogoutCancel = () => {
+    setShowLogoutConfirm(false);
+  };
 
   const hideStatsRoutes = ["/Favourite"];
   const shouldHideStats = hideStatsRoutes.includes(location.pathname);
@@ -141,12 +178,7 @@ const DashboardLayout = () => {
               </button>
 
               <button
-                onClick={() => {
-                  ClearLocalStorage();
-                  localStorage.removeItem("authToken");
-
-                  window.location.href = `${APP_CONFIG.WEBSITE_URL}/?login=true`;
-                }}
+                onClick={handleLogoutClick}
                 className="flex items-center gap-2 cursor-pointer px-3 sm:px-4 py-2 sm:text-base rounded-lg border border-[#D12323]"
                 style={{ background: BACKGROUND.bg_red, color: COLORS.white }}
               >
@@ -187,6 +219,13 @@ const DashboardLayout = () => {
           Logged out successfully
         </div>
       )}
+
+      <LogoutConfirmPopup
+        isOpen={showLogoutConfirm}
+        onClose={handleLogoutCancel}
+        onConfirm={handleLogoutConfirm}
+        loading={logoutLoading}
+      />
     </div>
   );
 };

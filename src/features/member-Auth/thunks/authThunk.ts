@@ -20,3 +20,14 @@ export const registerMemberThunk = createAsyncThunk<any, RegisterPayload, { reje
     }
   }
 );
+
+export const logoutMemberThunk = createAsyncThunk<any, void, { rejectValue: string }>(
+  "auth/logoutMember", async(_, {rejectWithValue}) => {
+    try {
+      const response = await httpClient.post(API_END_POINTS.auth.logout);
+      return response.data;
+    } catch (error: any) {
+      return rejectWithValue(error?.response?.data?.message || "Logout Failed");
+    }
+  }
+);
