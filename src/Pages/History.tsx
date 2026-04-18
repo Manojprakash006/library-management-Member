@@ -49,7 +49,7 @@ useEffect(() => {
           onReview={async (book) => {
             setSelectedBook(book);
 
-            if(book.reviewed) {
+            if(book.reviewed && book.bookId) {
               const res = await dispatch(fetchBookReviewsData(book.bookId._id)).unwrap();
               const myReview = res.find((review: any) => review.isCurrentUser);              
               setSelectedReview(myReview);

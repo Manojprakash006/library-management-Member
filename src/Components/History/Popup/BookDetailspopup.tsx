@@ -30,7 +30,7 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
     return `${diffInDays} day${diffInDays > 1 ? "s" : ""}`;
   };
 
-  const rating = book.bookId.rating || 0;
+  const rating = book.bookId?.rating || 0;
   const roundedRating = Math.floor(rating * 2)/2;
   const fullStars = Math.floor(roundedRating);
   const hasHalfStar = rating % 1 !== 0;

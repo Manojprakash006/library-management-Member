@@ -39,6 +39,11 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
       const decoded: any = jwtDecode(token);
       const memberId = decoded.userId;
 
+      if (!book.bookId) {
+        toast.error("Book information is missing");
+        return;
+      }
+
       const payload = {
         bookId: book.bookId._id,
         memberId,
