@@ -25,7 +25,7 @@ const LogoutConfirmPopup: React.FC<LogoutConfirmPopupProps> = ({
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
             Confirm Logout
           </h2>
-          <button onClick={onClose} className="cursor-pointer">
+          <button onClick={onClose} className="cursor-pointer hover:bg-red-200 transition-all duration-200 p-1 rounded-full">
             <img src={close} className="w-4 h-4" alt="Close" />
           </button>
         </div>

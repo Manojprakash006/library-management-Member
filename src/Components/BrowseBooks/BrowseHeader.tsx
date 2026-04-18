@@ -34,7 +34,7 @@ const BrowseHeader = ({ searchText, setSearchText }: Props) => {
           <div className="relative grow">
             <input
               type="text"
-              placeholder="Search by title, author or ISBN..."
+              placeholder="Search by title, author or category..."
               className="w-full bg-white rounded-lg shadow-[0_0_4px_0_rgba(0,0,0,0.25)] pl-10 pr-4 py-2 outline-none"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
