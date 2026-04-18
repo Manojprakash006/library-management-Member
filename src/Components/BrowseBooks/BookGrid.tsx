@@ -74,7 +74,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
           const rating = book.rating || 0;
           const roundedRating = Math.floor(rating * 2)/2;
           const fullStars = Math.floor(roundedRating);
-          const hasHalfStar = rating % 1 !== 0.5;
+          const hasHalfStar = rating % 1 !== 0;
 
           const bookAvailable = book.available;
           const bookQuantity = book.quantity;
