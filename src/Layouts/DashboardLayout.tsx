@@ -112,7 +112,7 @@ const DashboardLayout = () => {
 
   return (
     <div
-      className="flex flex-col w-full h-screen overflow-y-auto "
+      className="flex flex-col w-full min-h-screen "
       style={{ background: BACKGROUND.bg_white }}
     >
       <div className="sticky top-0 z-50 bg-white">
