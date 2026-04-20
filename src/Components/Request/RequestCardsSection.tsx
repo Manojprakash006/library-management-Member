@@ -14,10 +14,13 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
 
   const requests = useAppSelector((state) => state.recentRequests.data);
   const formattedDate = (data: string): string => { return new Date(data).toLocaleDateString('en-GB').replace(/\//g, '-');};
-  
+
   return (
     <div className="space-y-4 pt-1 ">
       {requests.map((req) => {
+
+        const typeOfReq = req.requestType === "Taking Home" ? "Home" : "In-Library"
+        
         return (
           <div
             key={req._id}
@@ -27,7 +30,7 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
             }}
           >
             <div className="w-full sm:w-auto">
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap items-center mb-2 gap-6">
                 <h3
                   className="wrap-break-word "
                   style={{
@@ -67,7 +70,7 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                 </span>
               </div>
               <p
-                className="text-xs text-gray-500 mt-1"
+                className="text-xs text-gray-500 mt-1 mb-2"
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.sub_head,
@@ -76,7 +79,7 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                 by {req.bookId.author}
               </p>
               <p
-                className="mt-2 "
+                className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm"
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.gray,
@@ -102,6 +105,19 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                     }}
                   >
                     {formattedDate(req.createdAt)}
+                  </span>
+                </span>
+
+                <span className="ml-4">
+                  Request Type:
+                  <span
+                    className="ml-4"
+                    style={{
+                      ...FONTS.section_column2,
+                      color: COLORS.black1,
+                    }}
+                  >
+                    {typeOfReq}
                   </span>
                 </span>
               </p>

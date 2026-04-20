@@ -38,7 +38,8 @@ export const PaymentHistory = () => {
   const { books } = useSelector((state: RootState) => state.browseBooks);
 
   // Get current member ID from store
-  const currentMemberId = footerStats.memberId || footerStats.memId;
+  const currentMemberId = footerStats.memberId;
+  const memId = footerStats.memId;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<"pending" | "paid">("pending");
@@ -194,7 +195,6 @@ export const PaymentHistory = () => {
 
   return (
     <div className="p-6 min-h-screen">
-      {/* Title Bar */}
       <div className="bg-white rounded-xl shadow-sm p-4 px-6 mb-6 flex items-center justify-between border border-[#0000001A]">
         <h1
           className="text-xl font-bold text-gray-800"
@@ -218,7 +218,6 @@ export const PaymentHistory = () => {
         </div>
       </div>
 
-      {/* Messages */}
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 flex justify-between items-center">
           <span className="text-red-600 text-sm">{error}</span>
@@ -242,7 +241,6 @@ export const PaymentHistory = () => {
         </div>
       )}
 
-      {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-xl shadow-sm p-4 border border-[#0000001A]">
           <p className="text-sm text-gray-500">Total Records</p>
@@ -262,9 +260,7 @@ export const PaymentHistory = () => {
         </div>
       </div>
 
-      {/* Two Panel Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Panel: Fines Directory */}
         <div className="bg-white rounded-xl shadow-sm p-6 border border-[#0000001A] lg:col-span-2">
           <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
             <div>
@@ -330,7 +326,6 @@ export const PaymentHistory = () => {
                 ) : displayedFines.length > 0 ? (
                   displayedFines.map((fine: Fine) => {
                     const status = getStatusDisplay(fine.status);
-                    console.log("fine :", fine)
                     return (
                       <tr
                         key={fine._id || fine.id}
@@ -400,7 +395,7 @@ export const PaymentHistory = () => {
                     </span>
 
                     <span className="opacity-60 font-normal text-xs break-all">
-                      ({currentMemberId})
+                      ({memId})
                     </span>
                   </div>
                 </div>
