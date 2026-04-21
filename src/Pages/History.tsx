@@ -49,14 +49,12 @@ useEffect(() => {
           onReview={async (book) => {
             setSelectedBook(book);
 
-            if(book.reviewed) {
+            if(book.reviewed && book.bookId) {
               const res = await dispatch(fetchBookReviewsData(book.bookId._id)).unwrap();
               const myReview = res.find((review: any) => review.isCurrentUser);              
               setSelectedReview(myReview);
               setReviewMode("view");
-              // setShowReviewPopup(true);
             } else {
-              // setShowReviewPopup(true);
               setReviewMode("write");
             }
             setShowReviewPopup(true);
@@ -143,10 +141,13 @@ useEffect(() => {
           book = {selectedBook}
           review = {selectedReview}
           onClose={() => setShowEditPopup(false)}
-          onSave={() => {
+          onSave={async () => {
             setShowEditPopup(false);
+            const res = await dispatch(getMyReviewsThunk()).unwrap();
+            const updatedReview = res.find((review: any) =>
+              review._id === selectedReview._id);
+            setSelectedReview(updatedReview);
             dispatch(fetchBooksData());
-            dispatch(getMyReviewsThunk());
           }}
         />
       )}

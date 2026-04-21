@@ -150,7 +150,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
               <button
                 onClick={() => onViewReview(review)}
-                className="px-4 py-2 0 hover:bg-purple-700  rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
+                className="px-4 py-2 0 hover:bg-purple-700 cursor-pointer rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
                 style={{
                   ...FONTS.overdue_sub3,
                   color: COLORS.white,
@@ -162,7 +162,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
               </button>
               <button
                 onClick={() => onEditReview(review)}
-                className="bg-gray-200 hover:bg-gray-300 text-gray-600 text-xs px-4 py-2 rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
+                className="bg-gray-200 cursor-pointer hover:bg-gray-300 text-gray-600 text-xs px-4 py-2 rounded-md flex items-center justify-center gap-1 whitespace-nowrap transition-colors w-full sm:w-auto"
                 style={{
                   ...FONTS.overdue_sub3,
                   color: COLORS.black2,

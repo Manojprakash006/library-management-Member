@@ -39,6 +39,11 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
       const decoded: any = jwtDecode(token);
       const memberId = decoded.userId;
 
+      if (!book.bookId) {
+        toast.error("Book information is missing");
+        return;
+      }
+
       const payload = {
         bookId: book.bookId._id,
         memberId,
@@ -235,7 +240,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
 
             <div className="px-5 py-4">
               <label
-                className="block  mb-1 "
+                className="block  mb-1 cursor-pointer "
                 style={{
                   ...FONTS.section_column2,
                   color: COLORS.sub_head,
@@ -262,7 +267,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
             <button
               onClick={onClose}
-              className="flex-1  hover:bg-gray-300  py-2.5 rounded-md transition-colors"
+              className="flex-1  hover:bg-gray-300  py-2.5 rounded-md transition-colors cursor-pointer"
               style={{
                 ...FONTS.overdue_sub3_pop,
                 background: BACKGROUND.bg_dark_gray,
@@ -273,7 +278,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
             <button
               onClick={handleSubmit}
               disabled ={loading}
-              className="flex-1   text-white py-2.5 rounded-md transition-colors"
+              className="flex-1   text-white py-2.5 rounded-md transition-colors cursor-pointer"
               style={{
                 ...FONTS.overdue_sub3_pop,
                 background: BACKGROUND.bg_purple,

@@ -50,7 +50,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
           book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
-          (book as any).isbn?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
+          book.category?.toLowerCase().includes(searchText.toLowerCase()) ) : [];
 
   if (loading) return <p>Loading books...</p>;
   if (error) return <p>{error}</p>;    
@@ -76,6 +76,10 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
           const fullStars = Math.floor(roundedRating);
           const hasHalfStar = rating % 1 !== 0;
 
+          const bookAvailable = book.available;
+          const bookQuantity = book.quantity;
+          const Available = bookAvailable > 0;
+
           return (
           <div
             key={book._id}
@@ -86,29 +90,39 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                 <h2
                   style={{ ...FONTS.browseBooks_cardhead, color: COLORS.black1 }}
                 >
-                  {book.title}
+                  {(book.title).toUpperCase()}
                 </h2>
                 <p
                   style={{ ...FONTS.section_column2, color: COLORS.sub_head }}
                 >
-                  {book.author}
+                  {(book.author).toUpperCase()}
                 </p>
               </div>
 
               <div className="flex gap-3">
-                <p className="text-sm">
-                  <span
-                    style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
+                {Available ? (
+                  <p className="text-sm flex flex-wrap items-center">
+                    <span
+                      style={{ ...FONTS.overdue_sub3, color: COLORS.green }}
+                      className="whitespace-nowrap"
+                    >
+                      {bookAvailable} available
+                    </span>
+                    <span
+                      className="ml-1 whitespace-nowrap"
+                      style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
+                    >
+                      of {bookQuantity}
+                    </span>
+                  </p>
+                ) : (
+                  <p
+                    className="text-sm text-red-500 whitespace-nowrap flex items-start"
+                    style={{ ...FONTS.overdue_sub3 }}
                   >
-                    {book.available} available
-                  </span>
-                  <span
-                    className="ml-1"
-                    style={{ ...FONTS.overdue_sub3, color: COLORS.gray3 }}
-                  >
-                    of {book.quantity}
-                  </span>
-                </p>
+                    Not Available
+                  </p>
+                )}
 
                 <img
                   src={isFavourite(book._id) ? heart : whiteheart}
@@ -117,7 +131,6 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                   onClick={() => handleToggleFavourite(book)}
                 />
               </div>
-
             </div>
 
             <div className="flex items-center mt-2">
@@ -147,7 +160,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                 className="rounded-lg bg-[#DCE3FF] px-3 py-1 "
                 style={{ ...FONTS.section_column2, color: COLORS.sf_blue, background: BACKGROUND.bg_lightblue1 }}
               >
-                {book.rackNumber}
+                {(book.rackNumber.toUpperCase())}
               </span>
             </div>
 
@@ -157,7 +170,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                 <>
                   <div>
                     <button
-                      className="text-sm text-purple-600 underline mt-2"
+                      className="text-sm text-purple-600 underline mt-2 cursor-pointer"
                       onClick={() => onViewReviews(book)}
                     >
                       View Reviews ({book.totalReviews || 0})
@@ -167,7 +180,7 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                   <div className="flex gap-3 w-full sm:w-auto justify-end">
                     <button
                       className="w-full sm:w-auto border border-[#99A1AF]
-                      rounded-lg px-3 py-2 text-xs"
+                      rounded-lg px-3 py-2 text-xs cursor-pointer"
                       style={{ ...FONTS.section_column2, color: COLORS.black1 }}
                       onClick={() => onView(book)}
                     >
@@ -175,7 +188,8 @@ const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchTex
                     </button>
 
                     <button
-                      className="w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs"
+                      disabled = {!Available}
+                      className={`w-full sm:w-auto text-white rounded-lg px-3 py-2 text-xs ${!Available ? "cursor-not-allowed" : "cursor-pointer"}`}
                       style={{ ...FONTS.Request, background: BACKGROUND.bg_purple }}
                       onClick={() => onRequest(book)}
                     >

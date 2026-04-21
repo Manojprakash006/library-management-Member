@@ -256,7 +256,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           <select
             value={requestType}
             onChange={(e) => setRequestType(e.target.value)}
-            className="w-full rounded-lg bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full rounded-lg cursor-pointer bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
           >
             <option value="" disabled>
               Select request type
@@ -271,7 +271,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
         <div className="flex gap-3 px-5 pb-5">
           <button
             onClick={onClose}
-            className="w-1/2 rounded-lg border border-[#99A1AF] py-2"
+            className="w-1/2 rounded-lg border border-[#99A1AF] py-2 cursor-pointer"
             style={{
               ...FONTS.section_column2,
             }}
@@ -281,7 +281,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           <button
             disabled={loading}
             onClick={handleSubmit}
-            className="w-1/2 rounded-lg bg-purple-600 py-2 text-white hover:bg-purple-700"
+            className="w-1/2 rounded-lg bg-purple-600 py-2 text-white hover:bg-purple-700 cursor-pointer"
             style={{
               ...FONTS.Request,
               color: COLORS.white,

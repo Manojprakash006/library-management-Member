@@ -133,8 +133,11 @@ export default function MyBooks() {
               if(!selectedBook) return;
 
               if (data.rating === 0) {
-                alert("Please select rating");
-                return;
+                toast.error("Please select rating");
+              }
+
+              if(data.reviewTitle === "" || data.review === "" ) {
+                toast.error("Enter review title or description");
               }
 
               const token = localStorage.getItem("authToken");

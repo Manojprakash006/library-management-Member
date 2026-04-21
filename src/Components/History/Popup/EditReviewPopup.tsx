@@ -214,7 +214,7 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
           <div className="flex gap-4">
             <button
               onClick={onClose}
-              className="flex-1 py-2.5 rounded-md"
+              className="flex-1 py-2.5 rounded-md cursor-pointer"
               style={{
                 ...FONTS.overdue_sub3_pop,
                 background: BACKGROUND.bg_dark_gray,
@@ -227,8 +227,6 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
             {isEditing ? (
               <button
                 onClick={ async () => {
-                  setIsEditing(false);
-
                   await dispatch(
                     updateReviewThunk({
                       reviewId: review._id,
@@ -239,10 +237,12 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
                       },
                     })
                   );
+                  
+                  setIsEditing(false);
                   toast.success("Review updated sucessfully")
                   onSave();
                 }}
-                className="flex-1 py-2.5 rounded-md"
+                className="flex-1 py-2.5 rounded-md cursor-pointer"
                 style={{
                   ...FONTS.overdue_sub3_pop,
                   background: BACKGROUND.bg_his_pop4,
@@ -255,18 +255,8 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
               <button
                 onClick={async() => {
                   setIsEditing(true);
-
-                  await dispatch(updateReviewThunk({
-                    reviewId: review._id,
-                    data: {
-                      rating,
-                      reviewTitle: title,
-                      review: reviewText
-                    }
-                  }));
-                  onSave();
                 }}
-                className="flex-1 py-2.5 rounded-md"
+                className="flex-1 py-2.5 rounded-md cursor-pointer"
                 style={{
                   ...FONTS.overdue_sub3_pop,
                   background: BACKGROUND.bg_his_pop4,

@@ -1,5 +1,5 @@
 import toast from "react-hot-toast";
-import { FONTS, BACKGROUND } from "../../UiConstants";
+import { FONTS, BACKGROUND, COLORS } from "../../UiConstants";
 import review from "../../assets/review.png";
 import warningicon from "../../assets/warningicon.png";
 
@@ -123,18 +123,18 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
               </div>
 
               <div className="flex gap-2">
-                {!isReturned && !isOverdue && (
+                {!isReturned && !isOverdue && isTakingHome && (
                   <button
                     onClick={() => onRenew(book)}
                     disabled = {book.renewCount >= 2}
-                    className={`px-4 py-2 rounded-lg ${book.renewCount >= 2 ? 
+                    className={`px-4 py-2 rounded-lg cursor-pointer ${book.renewCount >= 2 ? 
                       "bg-gray-400 cursor-not-allowed" : "bg-blue-600 text-white"}`}
                   >
                     {book.renewCount >= 2? "Limit Reached" : "Renew"}
                   </button>
                 )}
 
-                {!isReturned && isOverdue && (
+                {!isReturned && isOverdue &&  (
                   <button
                     onClick={() => onPayFine(book)}
                     className="px-4 py-2 bg-red-600 text-white rounded-lg"
@@ -145,7 +145,7 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
                 <button
                   onClick={() => onView(book)}
-                  className="px-4 py-2 rounded-lg shadow"
+                  className="px-4 py-2 rounded-lg shadow cursor-pointer"
                 >
                   View Details
                 </button>
@@ -168,17 +168,17 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div>
-                <p>Issue ID</p>
+                <p style={{color: COLORS.gray}}>Issue ID</p>
                 <p>{book.issueId}</p>
               </div>
 
-              <div>
-                <p>Issue Date</p>
+              <div >
+                <p style={{color: COLORS.gray}}>Issue Date</p>
                 <p>{formatDate(book.issueDate)}</p>
               </div>
 
               <div>
-                <p>Due Date</p>
+                <p style={{color: COLORS.gray}}>Due Date</p>
                 <p className={isOverdue ? "text-red-600" : ""}>
                   {formatDate(book.dueDate)}
                 </p>
@@ -186,8 +186,8 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
 
               {(
                 <div>
-                  <p>Rack</p>
-                  <p>{book.bookId?.rackNumber || "N/A"}</p>
+                  <p style={{color: COLORS.gray}}>Category</p>
+                  <p>{book.bookId?.category || "N/A"}</p>
                 </div>
               )}
             </div>
@@ -204,8 +204,8 @@ function BookCard({ onRenew, onView, onReview, onPayFine, books }: Props) {
                   onReview(book);
                 }}
                 disabled = {book.reviewed}
-                className={`flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg 
-                  ${book.reviewed ? "cursor-not-allowed" : "cursor-pointer"}`}
+                className={`flex items-center gap-2 px-4 py-2  text-white rounded-lg 
+                  ${book.reviewed ? "cursor-not-allowed bg-gray-500" : "cursor-pointer bg-purple-600"}`}
               >
                 <img src={review} className="w-4 h-4" />
                 {book.reviewed ? "Reviewed" : "Write Review"}

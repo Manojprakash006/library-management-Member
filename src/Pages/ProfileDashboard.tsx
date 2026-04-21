@@ -3,16 +3,12 @@ import pendingIcon from "../assets/clockcard.png";
 import reserveIcon from "../assets/calendorcard.png";
 import overdueIcon from "../assets/notcard.png";
 import fineIcon from "../assets/dollrcard.png";
-
 import mail from "../assets/mail.png";
-
 import bookcard from "../assets/bookcard.png";
 import request from "../assets/request.png";
 import clockcard from "../assets/clockcard.png";
 import whitestar from "../assets/whitestar.png";
-
 import profile2 from "../assets/profile2.png";
-import profile from "../assets/profile.png";
 import profile1 from "../assets/profile1.png";
 import member from "../assets/member.png";
 import emailIcon from "../assets/emailIcon.png";
@@ -23,10 +19,7 @@ import viewall from "../assets/viewall.png";
 import calender from "../assets/calender.png";
 import book from "../assets/book.png";
 import whitedoller from "../assets/whitedoller.png";
-import whitemember from "../assets/whitemember.png";
 import whitetick from "../assets/whitetick.png";
-import member1 from "../assets/member1.png";
-import send from "../assets/send.png";
 import progress from "../assets/progress.png";
 import { FONTS, COLORS, BACKGROUND } from "../UiConstants";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
@@ -39,7 +32,7 @@ const ProfileDashboard = () => {
 
   const dispatch = useAppDispatch();
 
-  const { name, email, memberSince, phone, address, memberId, booksRead, memId, paidFines, fineHistory } = useAppSelector(
+  const { name, email, memberSince, phone, address, booksRead, memId, paidFines, fineHistory } = useAppSelector(
     (state) => state.member.footerStats);
 
   const { dashboardStats } = useAppSelector((state) => state.dashboard);
@@ -53,7 +46,7 @@ const ProfileDashboard = () => {
     year: "numeric",
   }) : "--";
 
-  const memberYear = memberSince ? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric" }) : "--";
+  const currentYear = new Date().getFullYear();
 
   const goal = 20;
   const progressPercentage = (booksRead / goal) * 100;
@@ -116,91 +109,6 @@ const ProfileDashboard = () => {
       gradient: "bg-gradient-to-br from-[#FF3B30] to-[#C40000]",
     },
   ], [dashboardStats.issuedBooks, booksRead, dashboardStats.pendingRequests, paidFines]);
-
-  const badges = useMemo(() => [
-    {
-      id: 1,
-      title: "Bookworm",
-      subtitle: "10+ books",
-      icon: book,
-      gradient: "bg-gradient-to-br from-[#FDC700] to-[#FF6900]",
-      active: true,
-    },
-    {
-      id: 2,
-      title: "On Fire",
-      subtitle: "30 day streak",
-      icon: request,
-      gradient: "bg-gradient-to-br from-[#51A2FF] to-[#155DFC]",
-      active: true,
-    },
-    {
-      id: 3,
-      title: "Reviewer",
-      subtitle: "5+ reviews",
-      icon: whitestar,
-      gradient: "bg-gradient-to-br from-[#C27AFF] to-[#9810FA]",
-      active: true,
-    },
-    {
-      id: 4,
-      title: "Early Bird",
-      subtitle: "No overdue",
-      icon: whitetick,
-      gradient: "bg-gradient-to-br from-[#C27AFF] to-[#9810FA]",
-      active: true,
-    },
-    {
-      id: 5,
-      title: "Scholar",
-      subtitle: "Locked",
-      icon: whitemember,
-      active: false,
-    },
-    {
-      id: 6,
-      title: "Contributor",
-      subtitle: "Locked",
-      icon: whitedoller,
-      active: false,
-    },
-  ], []);
-
-  const stats = useMemo(() => [
-    {
-      id: 1,
-      value: "12",
-      label: "Books Read",
-      icon: request,
-      bg: "bg-green-100",
-      border: "border-green-300",
-      iconBg: "bg-green-500",
-      text: "text-green-700",
-      subText: "text-green-600",
-    },
-    {
-      id: 2,
-      value: "18",
-      label: "Total Requests",
-      icon: send,
-      bg: "bg-blue-100",
-      border: "border-blue-300",
-      iconBg: "bg-blue-500",
-      text: "text-blue-700",
-      subText: "text-blue-600",
-    },
-    {
-      id: 3,
-      value: "Jan 2024",
-      label: "Member Since",
-      icon: profile,
-      bg: "bg-purple-100",
-      border: "border-purple-300",
-      iconBg: "bg-purple-500",
-      text: "text-purple-700",
-      subText: "text-purple-600",
-    },
-  ], []);
 
   return (
     <div className="space-y-8 px-4 sm:px-6 lg:px-0 ">
@@ -343,17 +251,6 @@ const ProfileDashboard = () => {
                 </p>
               </div>
             </div>
-
-            <button
-              className="  text-xs px-4 py-1 rounded-full"
-              style={{
-                ...FONTS.overdue_sub3,
-                color: COLORS.white,
-                background: BACKGROUND.bg_purple,
-              }}
-            >
-              Edit
-            </button>
           </div>
 
           <div className="p-6 space-y-5">
@@ -517,8 +414,7 @@ const ProfileDashboard = () => {
                     color: COLORS.blue,
                   }}
                 >
-                  To update your personal information, click the "Edit" button
-                  above.
+                  To update your personal information, visit Library.
                 </p>
               </div>
             </div>
@@ -613,7 +509,7 @@ const ProfileDashboard = () => {
                     color: COLORS.black1,
                   }}
                 >
-                  Reading Progress - {memberYear}
+                  Reading Progress - {currentYear}
                 </h3>
               </div>
 

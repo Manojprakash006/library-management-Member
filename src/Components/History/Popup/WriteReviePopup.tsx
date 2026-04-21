@@ -66,6 +66,11 @@ export default function WriteReviewPopup({
       const decoded: any = jwtDecode(token);
       const memberId = decoded.userId;
 
+      if (!book.bookId) {
+        toast.error("Book information is missing");
+        return;
+      }
+
       const payload = {
         bookId: book.bookId._id,
         memberId,
@@ -298,7 +303,7 @@ export default function WriteReviewPopup({
         <div className="flex gap-4 p-6 pt-0">
           <button
             onClick={onClose}
-            className="w-1/2 border border-[#99A1AF] hover:bg-gray-50 rounded-lg py-2 "
+            className="w-1/2 border cursor-pointer border-[#99A1AF] hover:bg-gray-50 rounded-lg py-2 "
             style={{
               ...FONTS.section_column2,
             }}
@@ -308,7 +313,7 @@ export default function WriteReviewPopup({
           <button
             disabled = {loading}
             onClick={handleSubmit}
-            className="w-1/2  hover:bg-blue-700  rounded-lg py-2 flex items-center justify-center gap-2  transition-colors"
+            className="w-1/2  hover:bg-blue-700 cursor-pointer rounded-lg py-2 flex items-center justify-center gap-2  transition-colors"
             style={{
               ...FONTS.Request,
               color: COLORS.white,

@@ -46,6 +46,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
 
     const daysLeft = getDaysLeft(book.dueDate);
     const isOverdue = daysLeft < 0;
+    const isReadingLibrary = book.issueType === "Reading Inside Library";
     
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-3 sm:px-0">
@@ -112,7 +113,10 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
               <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
                 Days Remaining
               </p>
-              <p style={{ ...FONTS.Filter, color: COLORS.green }}>{daysLeft}</p>
+              { !isReadingLibrary ? (
+                <p style={{ ...FONTS.Filter, color: COLORS.green }}>{daysLeft}</p>
+                ) : (<p>N/A</p>)
+              }
             </div>
 
             <div className="space-y-3">
@@ -143,21 +147,24 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
         <div className="flex gap-4 p-8 pt-0">
           <button
             onClick={onClose}
-            className="w-1/2 border border-gray-300 hover:bg-gray-50 rounded-lg py-2 text-sm font-medium"
+            className="w-1/2 border border-gray-300 cursor-pointer hover:bg-gray-50 rounded-lg py-2 text-sm font-medium"
           >
             Close
           </button>
 
-          <button
-            onClick={onRenew}
-            disabled = {isOverdue}
-            className= {`w-1/2 text-white rounded-lg py-2 ${
-              isOverdue? "bg-gray-500 text-gray-500 cursor-not-allowed" : "text-white"
-            }`}
-            style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
-          >
-            {isOverdue ? "Renew (Overdue)" : "Renew Book"}
-          </button>
+          {!isReadingLibrary ? (
+            <button
+              onClick={onRenew}
+              disabled = {isOverdue}
+              className= {`w-1/2 text-white rounded-lg py-2  ${
+                isOverdue? "bg-gray-500 text-gray-500 cursor-not-allowed" : "text-white cursor-pointer"
+              }`}
+              style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
+            >
+              {isOverdue ? "Renew (Overdue)" : "Renew Book"}
+            </button>
+            ) : (<button></button>)
+          }
         </div>
       </div>
     </div>
