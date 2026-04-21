@@ -28,7 +28,7 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
       const token = localStorage.getItem("authToken");
 
       if (!token) {
-        console.log("No token found");
+
         return;
       }
 

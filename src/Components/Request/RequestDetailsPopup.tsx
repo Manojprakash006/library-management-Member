@@ -9,7 +9,7 @@ interface Props {
 
 const RequestDetailsPopup = ({ onClose,request }: Props) => {
 
-  console.log(request); 
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">

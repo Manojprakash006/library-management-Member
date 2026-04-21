@@ -29,7 +29,7 @@ const cards = [
     bg: "bg-gradient-to-tr from-[#FF6702] to-[#B94914]",
   },
   {
-    title: "Active Reservations",
+    title: "Active Reading",
     value: totalMyBooks,
     subtitle: "In queue",
     icon: reserveIcon,

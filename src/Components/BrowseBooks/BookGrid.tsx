@@ -2,7 +2,8 @@ import heart from "../../assets/heart.png";
 import type { Book } from "../../DataTypes/type";
 import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import whiteheart from "../../assets/whiteheart.png";
-import star from "../../assets/star.png";
+import halfStarIcon from "../../assets/halfStarIcon.webp";
+import star from "../../assets/star.png"
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
 import { fetchFavourites, toggleFavourite } from "../../features/favourites/thunks/favouriteThunk";
 import { jwtDecode } from "jwt-decode";
@@ -16,13 +17,7 @@ interface Props {
   searchText: string;
 }
 
-const BookGrid = ({
-  onView,
-  onRequest,
-  onViewReviews,
-  isFavouritePage,
-  searchText,
-}: Props) => {
+const BookGrid = ({ onView, onRequest, onViewReviews, isFavouritePage, searchText }: Props) => {
   const dispatch = useAppDispatch();
   const { books, loading, error } = useAppSelector(
     (state) => state.browseBooks,
@@ -35,8 +30,7 @@ const BookGrid = ({
   };
 
   const token = localStorage.getItem("authToken");
-  
-    const userId = token? (jwtDecode(token) as any).userId : null;
+  const userId = token? (jwtDecode(token) as any).userId : null;
   
   const handleToggleFavourite = async (book: Book) => {
     if(!userId) return;
@@ -51,7 +45,7 @@ const BookGrid = ({
 
   const sourceBooks = isFavouritePage ? favouriteBooks
     .map((fav) => fav.book).filter((book) => book != null) : books;
-    console.log("source book :", sourceBooks);
+
 
   const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter( (book) =>
           book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -75,7 +69,14 @@ const BookGrid = ({
       )}
 
       {Array.isArray(filteredBooks) &&
-        filteredBooks.map((book) => (
+        filteredBooks.map((book) => { 
+
+          const rating = book.rating || 0;
+          const roundedRating = Math.floor(rating * 2)/2;
+          const fullStars = Math.floor(roundedRating);
+          const hasHalfStar = rating % 1 !== 0;
+
+          return (
           <div
             key={book._id}
             className="rounded-xl bg-[#F9FAFB] p-5 shadow-[0_0_4px_0_rgba(0,0,0,0.25)]"
@@ -120,14 +121,18 @@ const BookGrid = ({
             </div>
 
             <div className="flex items-center mt-2">
-              {[...Array(5)].map((_, i) => (
-                <img key={i} src={i < Math.round(book.rating || 0)? star : star1} className="w-4 h-4" />
-              ))}
-              <span
-                className="ml-2 text-sm "
-                style={{ color: COLORS.close }}
-              >
-                {book.rating || 0}
+              {[...Array(5)].map((_, i) => {
+                if (i < fullStars) {
+                  return <img key={i} src={star} className="w-4 h-4" />;
+                } else if (i === fullStars && hasHalfStar) {
+                  return <img key={i} src={halfStarIcon} className="w-4 h-4" />;
+                } else {
+                  return <img key={i} src={star1} className="w-4 h-4" />;
+                }
+              })}
+
+              <span className="ml-2 text-sm" style={{ color: COLORS.close }}>
+                {rating}
               </span>
             </div>
 
@@ -181,7 +186,7 @@ const BookGrid = ({
               )}
             </div>
           </div>
-        ))}
+        )})}
     </div>
   );
 };

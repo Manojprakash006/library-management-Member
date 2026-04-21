@@ -47,7 +47,6 @@ const DashboardTop = () => {
             setShowConfirmPopup(false);
           }}
           onConfirm={(data) => {
-            console.log("Log after confirm to payment :", data);
             setShowConfirmPopup(false);
             setShowFinalConfirm(true);
           }}

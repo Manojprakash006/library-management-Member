@@ -17,7 +17,7 @@ interface Props {
   onSave: () => void;
 }
 
-const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
+const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
 
   const dispatch = useAppDispatch();
 
@@ -45,7 +45,8 @@ const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
                 Your Review
               </h2>
               <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>
-                Review submitted on 2023-12-21
+                Review submitted on {review.createdAt ? new Date(review.createdAt).toLocaleDateString() :
+                  "(No Date available)"}
               </p>
             </div>
           </div>
@@ -69,13 +70,14 @@ const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
 
             <div>
               <p style={{ ...FONTS.Request, color: COLORS.black1 }}>
-                The Pragmatic Programmer
+                {book?.bookId?.title}
               </p>
               <p style={{ ...FONTS.overdue_sub3, color: COLORS.black2 }}>
-                Andrew Hunt
+                {book?.bookId?.author}
               </p>
               <p style={{ ...FONTS.cardsub_heading, color: COLORS.gray }}>
-                Read: 2023-12-01 - 2023-12-20
+                Read: {book.issueDate ? new Date(book.issueDate).toLocaleDateString() : "N/A"} - 
+                {book.returnDate ? new Date(book.returnDate).toLocaleDateString() : "N/A"}
               </p>
             </div>
           </div>
@@ -106,7 +108,7 @@ const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
             </div>
           </div>
 
-          <div className="bg-[#F9FAFB] border rounded-lg p-4">
+          <div className="bg-[#F9FAFB] border-[1.17px] border-[#E5E7EB] rounded-lg p-4">
             <p
               className="mb-1"
               style={{ ...FONTS.cardheading, color: COLORS.black2 }}
@@ -126,7 +128,7 @@ const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
             )}
           </div>
 
-          <div className="bg-white border rounded-lg p-4">
+          <div className="bg-white border-[1.17px] border-[#E9D4FF] rounded-lg p-4">
             <p style={{ ...FONTS.cardheading, color: COLORS.black2 }}>
               Your Review
             </p>
@@ -146,23 +148,56 @@ const EditReviewPopup = ({ onClose, onSave, review }: Props) => {
             )}
           </div>
 
-          <div
-            className="border rounded-lg p-4 flex gap-3"
-            style={{ background: BACKGROUND.bg_lightgreen3 }}
-          >
-            <img src={tick} className="w-5 h-5 mt-1" />
-            <div>
-              <p style={{ ...FONTS.cardheading, color: COLORS.green3 }}>
-                You recommended this book
-              </p>
-              <p style={{ ...FONTS.cardsub_heading, color: COLORS.green }}>
-                You marked this book as recommended to other readers
-              </p>
+          {review.recommended ? (
+            <div
+              className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-start gap-3"
+              style={{
+                background: BACKGROUND.bg_lightgreen3,
+              }}
+            >
+              <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.cardheading,
+                    color: COLORS.green3,
+                  }}
+                >
+                  You recommended this book
+                </p>
+                <p
+                  style={{
+                    ...FONTS.cardsub_heading,
+                    color: COLORS.green,
+                  }}
+                >
+                  You marked this book as recommended to other readers
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div
+              className=" border-[1.17px] border-[#B9F8CF] rounded-lg p-4 flex items-center gap-3"
+              style={{
+                background: BACKGROUND.bg_lightgreen3,
+              }}
+            >
+              <img src={tick} className="w-5 h-5 mt-1 shrink-0" alt="tick" />
+              <div>
+                <p
+                  style={{
+                    ...FONTS.cardheading,
+                    color: "red",
+                  }}
+                >
+                  You didn't recommended this book
+                </p>
+              </div>
+            </div>
+          )}
 
           <div
-            className="border rounded-lg p-4 flex gap-3"
+            className="border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-start gap-3"
             style={{ background: BACKGROUND.bg_lightblue3 }}
           >
             <img src={alerticon1} className="w-5 h-5 mt-1" />
