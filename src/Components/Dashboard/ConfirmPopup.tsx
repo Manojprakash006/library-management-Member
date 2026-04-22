@@ -25,24 +25,6 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType 
   const bookAmount = paymentData?.bookAmount || 0;
   const totalAmount = paymentData?.totalAmount || totalFine;
 
-  const logData = {
-    issueId: book._id,
-    bookId: book?.bookId?._id,
-    title: book?.bookId?.title,
-    author: book?.bookId?.author,
-    memberId: memId,
-    memberName: name,
-    emial: email,
-    phone: phone,
-    reason: damageType,
-    overdueDays: book.overDue,
-    fine: totalFine,
-    bookAmount: bookAmount,
-    totalAmount: totalAmount,
-    dueDate: book.dueDate,
-    status: book.status,
-  }
-
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
       <div
@@ -86,7 +68,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType 
                     color: COLORS.black1,
                   }}
                 >
-                  {book?.bookRequestId}
+                  {book?.issueId}
                 </p>
               </div>
               <div>

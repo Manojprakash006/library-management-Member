@@ -113,7 +113,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                   color: COLORS.black1,
                 }}
               >
-                {book?.bookRequestId}
+                {book?.issueId}
               </p>
             </div>
             <div>
@@ -277,7 +277,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                 Status
               </p>
               <p
-                className="mt-1 "
+                className="mt-1 text-lg"
                 style={{
                  
                   color: COLORS.red,

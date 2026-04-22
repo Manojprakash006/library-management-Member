@@ -12,6 +12,7 @@ type OverdueBook = {
   bookRequestId: string;
   dueDate: string;
   overDue: number;
+  issueId: string;
 };
 
 interface OverdueState {

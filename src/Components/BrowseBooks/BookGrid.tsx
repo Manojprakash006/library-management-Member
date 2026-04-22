@@ -116,7 +116,7 @@ const BookGrid = ({
                   </p>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex items-start gap-3">
                   {Available ? (
                     <p className="text-sm flex flex-wrap items-center">
                       <span
