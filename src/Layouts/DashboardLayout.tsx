@@ -25,6 +25,8 @@ import { logoutMemberThunk } from "../features/member-Auth/thunks/authThunk";
 import LogoutConfirmPopup from "../Components/Dashboard/LogoutConfirmPopup";
 import { toast } from "react-hot-toast";
 import { resetLogoutState } from "../store/slices/authSlice";
+import { socketService } from "../api/socketService";
+import { addNotification, setUnreadCount } from "../store/slices/notifications/notificationsSlice";
 
 
 const DashboardLayout = () => {
@@ -63,6 +65,23 @@ const DashboardLayout = () => {
         dispatch(fetchFavourites(userId));
       }
     }
+  }, [dispatch]);
+
+  useEffect(() => {
+    socketService.connect();
+
+    socketService.on('newNotification', (notification) => {
+      dispatch(addNotification(notification));
+      toast.success(notification.message || 'New notification');
+    });
+
+    socketService.on('unreadCount', (count) => {
+      dispatch(setUnreadCount(count));
+    });
+
+    return () => {
+      // socketService.disconnect();
+    };
   }, [dispatch]);
 
   const { name, memberSince, email, memberId, memId } = useAppSelector(
