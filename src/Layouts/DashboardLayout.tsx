@@ -75,8 +75,8 @@ const DashboardLayout = () => {
       toast.success(notification.message || 'New notification');
     });
 
-    socketService.on('unreadCount', (data) => {
-      dispatch(setUnreadCount(data.count));
+    socketService.on('unreadCount', (count) => {
+      dispatch(setUnreadCount(count));
     });
 
     return () => {
