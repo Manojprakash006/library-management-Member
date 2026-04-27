@@ -111,11 +111,14 @@ const DashboardLayout = () => {
   const shouldHideStats = hideStatsRoutes.includes(location.pathname);
 
   return (
+   
+
     <div
-      className="flex flex-col w-full min-h-screen "
+      className="flex flex-col w-full h-screen overflow-hidden"
       style={{ background: BACKGROUND.bg_white }}
     >
-      <div className="sticky top-0 z-50 bg-white">
+      
+      <div className="sticky top-0 z-999 bg-white shrink-0">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
           style={{ background: BACKGROUND.bg_white }}
@@ -192,40 +195,40 @@ const DashboardLayout = () => {
           <Navbar />
         </div>
       </div>
+      <div className="flex-1 min-h-0 overflow-y-auto  scrollbar-hide ">
+        {!shouldHideStats && (
+          <div className="space-y-6 mt-5 px-3 sm:px-4 md:px-12">
+            <StatusCard />
+          </div>
+        )}
 
-      {!shouldHideStats && (
-        <div className="space-y-6 mt-5 px-3 sm:px-4 md:px-12">
-          <StatusCard />
-        </div>
-      )}
-
-      <div className="flex-1 w-full px-3 sm:px-4 md:px-6 ">
+        
         <div className="w-full p-4 sm:p-6">
           <Outlet />
         </div>
+
+        {!shouldHideStats && (
+          <div className="   space-y-6 px-3 sm:px-4 md:px-12 mb-8">
+            <UserStats />
+          </div>
+        )}
+
+        {showToast && (
+          <div
+            className="fixed top-5 right-5  px-6 py-3 rounded-lg shadow-lg z-999"
+            style={{ background: BACKGROUND.bg_green, color: COLORS.white }}
+          >
+            Logged out successfully
+          </div>
+        )}
+
+        <LogoutConfirmPopup
+          isOpen={showLogoutConfirm}
+          onClose={handleLogoutCancel}
+          onConfirm={handleLogoutConfirm}
+          loading={logoutLoading}
+        />
       </div>
-
-      {!shouldHideStats && (
-        <div className="space-y-6 px-3 sm:px-4 md:px-12 mb-8">
-          <UserStats />
-        </div>
-      )}
-
-      {showToast && (
-        <div
-          className="fixed top-5 right-5  px-6 py-3 rounded-lg shadow-lg z-999"
-          style={{ background: BACKGROUND.bg_green, color: COLORS.white }}
-        >
-          Logged out successfully
-        </div>
-      )}
-
-      <LogoutConfirmPopup
-        isOpen={showLogoutConfirm}
-        onClose={handleLogoutCancel}
-        onConfirm={handleLogoutConfirm}
-        loading={logoutLoading}
-      />
     </div>
   );
 };
