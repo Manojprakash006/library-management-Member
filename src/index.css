@@ -5,22 +5,28 @@
 }
 
 html,
-body {
-  overflow-y: auto;
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  width: 0px;   
-  height: 0px;
-}
-
-html {
+.scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.custom-scrollbar {
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
