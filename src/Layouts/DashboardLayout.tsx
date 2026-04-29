@@ -18,6 +18,7 @@ import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooks
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
+import { registerPushNotifications } from "../services/pushService";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import { APP_CONFIG } from "../Config/appConfig";
 import { ClearLocalStorage } from "../utils/localStorage";
@@ -68,11 +69,26 @@ const DashboardLayout = () => {
   }, [dispatch]);
 
   useEffect(() => {
+    if ("Notification" in window) {
+      Notification.requestPermission().then(permission => {
+        if (permission === "granted") {
+          registerPushNotifications();
+        }
+      });
+    }
     socketService.connect();
 
     socketService.on('newNotification', (notification) => {
       dispatch(addNotification(notification));
       toast.success(notification.message || 'New notification');
+
+      // Browser Desktop Notification
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(notification.title || "Library Member Update", {
+          body: notification.message,
+          icon: "/favicon.ico"
+        });
+      }
     });
 
     socketService.on('unreadCount', (count) => {

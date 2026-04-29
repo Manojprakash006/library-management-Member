@@ -42,6 +42,10 @@ class Client {
       getFines: (memberId: string) => httpClient.get(API_END_POINTS.payments.get.replace(':id', memberId)),
       createOrder: (fineId: string) => httpClient.post(API_END_POINTS.payments.createPayment.replace(':id', fineId)),
       verifyPayment: (data: any) => httpClient.post(API_END_POINTS.payments.verifyPayment, data),
+    },
+
+    notifications: {
+      subscribePush: (subscription: any) => httpClient.post(API_END_POINTS.Notifications.subscribePush, subscription),
     }
   }
 }
