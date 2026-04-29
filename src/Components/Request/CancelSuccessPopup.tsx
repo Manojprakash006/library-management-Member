@@ -4,9 +4,10 @@ import close from "../../assets/close.png";
 
 interface Props {
   onClose: () => void;
+  request: any;
 }
 
-const CancelSuccessPopup = ({ onClose }: Props) => {
+const CancelSuccessPopup = ({ onClose, request }: Props) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 py-6">
       <div className="w-full max-w-xl bg-white rounded-xl shadow-lg overflow-hidden mx-auto">
@@ -56,10 +57,10 @@ const CancelSuccessPopup = ({ onClose }: Props) => {
             />
 
             <p className="wrap-break-words">
-              Request <span className="font-semibold">REQ-145</span> for
+              Request{" "}<span className="font-semibold">{request?.requestId }</span> for
               <span className="font-semibold">
                 {" "}
-                “The Art of Computer Programming”
+                {request?.bookId?.title}
               </span>{" "}
               has been cancelled successfully.
             </p>

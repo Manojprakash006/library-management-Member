@@ -146,7 +146,7 @@ export default function WriteReviewPopup({
           </button>
         </div>
 
-        <div className="p-6 space-y-5 overflow-y-auto">
+        <div className="p-6 space-y-5 overflow-y-auto custom-scrollbar">
           <div
             className="flex items-center gap-3 shadow-[0_0_4px_0_rgba(0,0,0,0.25)] rounded-lg p-4 bg-blue-50"
             style={{
