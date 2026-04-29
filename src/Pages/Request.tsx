@@ -66,8 +66,10 @@ export default function MyRequests() {
         />
       )}
 
-      {showCancelSuccess && (
-        <CancelSuccessPopup onClose={() => setShowCancelSuccess(false)} />
+      {showCancelSuccess && selectedRequest && (
+        <CancelSuccessPopup 
+          onClose={() => setShowCancelSuccess(false)}
+          request = {selectedRequest} />
       )}
 
       

@@ -137,7 +137,7 @@ const DashboardLayout = () => {
       style={{ background: BACKGROUND.bg_white }}
     >
       
-      <div className="sticky top-0 z-999 bg-white shrink-0">
+      <div className="sticky top-0 z-40 bg-white shrink-0">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
           style={{ background: BACKGROUND.bg_white }}

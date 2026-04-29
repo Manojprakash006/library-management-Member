@@ -80,7 +80,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
         </div>
       ) : (
         <div
-          className="space-y-4 overflow-y-auto h-64 pr-2"
+          className="space-y-4 overflow-y-auto h-64 pr-2 custom-scrollbar"
           onScroll={(e) => {
             const target = e.currentTarget;
 

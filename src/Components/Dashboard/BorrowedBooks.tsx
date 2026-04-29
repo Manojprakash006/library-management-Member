@@ -73,7 +73,7 @@ const CurrentlyBorrowed = () => {
 
       <div
         ref={containerRef}
-        className="space-y-3 max-h-102.5 overflow-y-auto pr-2"
+        className="space-y-3 max-h-102.5 overflow-y-auto pr-2 custom-scrollbar"
         onScroll={handleScroll}
       >
         {limitedBooks &&

@@ -56,7 +56,7 @@ const EditReviewPopup = ({ onClose, onSave, review, book }: Props) => {
           </button>
         </div>
 
-        <div className="p-5 space-y-5 overflow-y-auto flex-1">
+        <div className="p-5 space-y-5 overflow-y-auto flex-1 custom-scrollbar">
           <div
             className="border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-center gap-4"
             style={{ background: BACKGROUND.bg_his_pop3 }}

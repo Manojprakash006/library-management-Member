@@ -67,7 +67,7 @@ const ReviewPopupView = ({ onClose, onEdit, book, review }: Props) => {
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1">
+        <div className="p-5 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1 custom-scrollbar">
           <div
             className="border-[1.17px] border-[#BEDBFF] rounded-lg p-4 flex items-center gap-4"
             style={{
