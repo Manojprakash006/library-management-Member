@@ -79,6 +79,26 @@ const DashboardLayout = () => {
       dispatch(setUnreadCount(count));
     });
 
+    socketService.on('BOOKS_UPDATED', () => {
+      dispatch(fetchDashboardData());
+      dispatch(fetchBrowseBooksData());
+      dispatch(fetchBooksData());
+    });
+
+    socketService.on('ISSUES_UPDATED', () => {
+      dispatch(fetchDashboardData());
+      dispatch(fetchborrowedBooksData());
+      dispatch(fetchOverdueBooksData());
+    });
+
+    socketService.on('REQUESTS_UPDATED', () => {
+      dispatch(fetchRecentRequestData());
+    });
+
+    socketService.on('FINES_UPDATED', () => {
+      dispatch(fetchDashboardData());
+    });
+
     return () => {
       // socketService.disconnect();
     };
