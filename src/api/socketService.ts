@@ -1,9 +1,8 @@
 import { io, Socket } from 'socket.io-client';
 
-
 class SocketService {
   private socket: Socket | null = null;
-  private readonly gatewayUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+  private readonly gatewayUrl = import.meta.env.VITE_PUBLIC_API_URL || 'http://localhost:3000';
 
   connect() {
     const token = localStorage.getItem('authToken');
@@ -17,7 +16,19 @@ class SocketService {
       auth: {
         token: token,
       },
-      transports: ['websocket'],
+      reconnection: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 2000,
+      timeout: 10000,
+    });
+
+    this.socket.on('connect', () => {
+    });
+
+    this.socket.on('connect_error', () => {
+    });
+
+    this.socket.on('disconnect', () => {
     });
   }
 
