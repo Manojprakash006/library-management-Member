@@ -10,7 +10,7 @@ class SocketService {
 
     if (this.socket?.connected) return;
 
-    const url = `${this.gatewayUrl}notifications`.replace(/([^:]\/)\/+/g, "$1");
+    const url = new URL('notifications', this.gatewayUrl.endsWith('/') ? this.gatewayUrl : `${this.gatewayUrl}/`).toString();
     this.socket = io(url, {
       path: '/library/members/socket.io',
       auth: {
