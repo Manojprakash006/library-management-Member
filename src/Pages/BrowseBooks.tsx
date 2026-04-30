@@ -30,14 +30,13 @@ export default function BrowsePage() {
   const lastFetchRef = useRef<{page:number, limit:number}>({page: 0, limit: 0});
 
   useEffect(() => {
-    if(location.pathname === "/books") {
-      const lastFetch = lastFetchRef.current;
-      if (lastFetch.page !== page || lastFetch.limit !== limit) {
-        dispatch(fetchBrowseBooksData({ page, limit }));
-        lastFetchRef.current = { page, limit };
-      }
-    }
-  }, [location, dispatch, page, limit]);
+    // Debounce search
+    const delayDebounceFn = setTimeout(() => {
+      dispatch(fetchBrowseBooksData({ page, limit, search: searchText }));
+    }, 500);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [dispatch, page, limit, searchText]);
 
   const handlePageChange = (newPage: number) => {
     dispatch(setPagination({ page: newPage, limit }));
