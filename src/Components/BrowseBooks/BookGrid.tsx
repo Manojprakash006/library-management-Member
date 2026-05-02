@@ -56,7 +56,16 @@ const BookGrid = ({
     ? favouriteBooks.map((fav) => fav.book).filter((book) => book != null)
     : books;
 
-  const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks : [];
+  const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks.filter((book) => {
+    const search = searchText.toLowerCase();
+
+      return (
+        book.title?.toLowerCase().includes(search) ||
+        book.author?.toLowerCase().includes(search) ||
+        book.category?.toLowerCase().includes(search) ||
+        String(book.rating || 0).includes(search)
+      );
+      }) : [];
 
   if (loading) return <p>Loading books...</p>;
   if (error) return <p>{error}</p>;
@@ -79,7 +88,7 @@ const BookGrid = ({
           const rating = book.rating || 0;
           const roundedRating = Math.floor(rating * 2) / 2;
           const fullStars = Math.floor(roundedRating);
-          const hasHalfStar = rating % 1 !== 0;
+          const hasHalfStar = roundedRating % 1 !== 0;
 
           const bookAvailable = book.available;
           const bookQuantity = book.quantity;
