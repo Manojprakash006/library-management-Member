@@ -2,7 +2,7 @@ import { io, Socket } from 'socket.io-client';
 
 class SocketService {
   private socket: Socket | null = null;
-  private readonly gatewayUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+  private readonly gatewayUrl = import.meta.env.VITE_PUBLIC_API_URL || 'http://localhost:3000';
 
   connect() {
     const token = localStorage.getItem('authToken');
