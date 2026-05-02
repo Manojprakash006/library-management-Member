@@ -2,7 +2,7 @@ import axios from "axios";
 import { ClearLocalStorage, GetLocalStorage } from "../utils/localStorage";
 import { APP_CONFIG } from "../Config/appConfig"; 
 
-const backEndUrl: string = import.meta.env.VITE_PUBLIC_API_URL;
+const backEndUrl: string = import.meta.env.VITE_API_URL;
 
 const httpClient = axios.create({
   baseURL: backEndUrl,

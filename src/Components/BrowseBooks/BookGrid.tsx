@@ -56,14 +56,7 @@ const BookGrid = ({
     ? favouriteBooks.map((fav) => fav.book).filter((book) => book != null)
     : books;
 
-  const filteredBooks = Array.isArray(sourceBooks)
-    ? sourceBooks.filter(
-        (book) =>
-          book.title?.toLowerCase().includes(searchText.toLowerCase()) ||
-          book.author?.toLowerCase().includes(searchText.toLowerCase()) ||
-          book.category?.toLowerCase().includes(searchText.toLowerCase()),
-      )
-    : [];
+  const filteredBooks = Array.isArray(sourceBooks) ? sourceBooks : [];
 
   if (loading) return <p>Loading books...</p>;
   if (error) return <p>{error}</p>;
