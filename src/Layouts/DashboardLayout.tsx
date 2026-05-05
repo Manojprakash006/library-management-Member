@@ -28,6 +28,7 @@ import { toast } from "react-hot-toast";
 import { resetLogoutState } from "../store/slices/authSlice";
 import { socketService } from "../api/socketService";
 import { addNotification, setUnreadCount } from "../store/slices/notifications/notificationsSlice";
+import { fetchLibraryInfo, setLibraryInfo } from "../store/slices/libraryInfoSlice";
 
 
 const DashboardLayout = () => {
@@ -35,9 +36,11 @@ const DashboardLayout = () => {
   const dispatch = useAppDispatch();
   const { status } = useAppSelector((state) => state.dashboard);
   const { unreadCount } = useAppSelector((state) => state.notifications);
+  const { info: libInfo } = useAppSelector((state) => state.libraryInfo);
 
 
   useEffect(() => {
+    dispatch(fetchLibraryInfo());
     const token = localStorage.getItem("authToken");
 
     if (!token) {
@@ -89,6 +92,14 @@ const DashboardLayout = () => {
           icon: "/favicon.ico"
         });
       }
+    });
+
+    socketService.on("setUnreadCount", (count: number) => {
+      dispatch(setUnreadCount(count));
+    });
+
+    socketService.on("library_info_updated", (updatedConfig: any) => {
+      dispatch(setLibraryInfo(updatedConfig));
     });
 
     socketService.on('unreadCount', (count) => {
@@ -186,14 +197,14 @@ const DashboardLayout = () => {
 
               <div>
                 <h1
-                  className="sm:text-2xl leading-8 tracking-normal"
+                  className="sm:text-3xl font-bold leading-8 tracking-normal"
                   style={{ ...FONTS.main_head, color: COLORS.black1 }}
                 >
-                  Member Portal
+                  {libInfo?.libraryName || "Member Portal"}
                 </h1>
 
                 <p
-                  className="sm:text-sm"
+                  className="sm:text-lg font-semibold"
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
                   Welcome back, {name.toUpperCase()}!
