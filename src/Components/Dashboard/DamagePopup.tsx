@@ -32,7 +32,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
   const totalAmount = totalFine + bookAmount;
   
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 ">
       <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[85vh]">
         <div className="flex items-center justify-between px-5 py-3 border-b">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
@@ -44,7 +44,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto flex-1">
+        <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto flex-1 custom-scrollbar">
           <div>
             <h2
               className="text-base "
@@ -113,7 +113,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                   color: COLORS.black1,
                 }}
               >
-                {book?.bookRequestId}
+                {book?.issueId}
               </p>
             </div>
             <div>
@@ -277,7 +277,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                 Status
               </p>
               <p
-                className="mt-1 "
+                className="mt-1 text-lg"
                 style={{
                  
                   color: COLORS.red,

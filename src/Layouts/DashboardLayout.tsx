@@ -18,6 +18,7 @@ import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooks
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
 import { fetchFavourites } from "../features/favourites/thunks/favouriteThunk";
 import { fetchUnreadNotifications } from "../features/notifications/thunks/notificationsThunk";
+import { registerPushNotifications } from "../services/pushService";
 import { fetchBooksData } from "../features/myBooks/thunks/myBooksThunk";
 import { APP_CONFIG } from "../Config/appConfig";
 import { ClearLocalStorage } from "../utils/localStorage";
@@ -25,6 +26,9 @@ import { logoutMemberThunk } from "../features/member-Auth/thunks/authThunk";
 import LogoutConfirmPopup from "../Components/Dashboard/LogoutConfirmPopup";
 import { toast } from "react-hot-toast";
 import { resetLogoutState } from "../store/slices/authSlice";
+import { socketService } from "../api/socketService";
+import { addNotification, setUnreadCount } from "../store/slices/notifications/notificationsSlice";
+import { fetchLibraryInfo, setLibraryInfo } from "../store/slices/libraryInfoSlice";
 
 
 const DashboardLayout = () => {
@@ -32,9 +36,11 @@ const DashboardLayout = () => {
   const dispatch = useAppDispatch();
   const { status } = useAppSelector((state) => state.dashboard);
   const { unreadCount } = useAppSelector((state) => state.notifications);
+  const { info: libInfo } = useAppSelector((state) => state.libraryInfo);
 
 
   useEffect(() => {
+    dispatch(fetchLibraryInfo());
     const token = localStorage.getItem("authToken");
 
     if (!token) {
@@ -63,6 +69,66 @@ const DashboardLayout = () => {
         dispatch(fetchFavourites(userId));
       }
     }
+  }, [dispatch]);
+
+  useEffect(() => {
+    if ("Notification" in window) {
+      Notification.requestPermission().then(permission => {
+        if (permission === "granted") {
+          registerPushNotifications();
+        }
+      });
+    }
+    socketService.connect();
+
+    socketService.on('newNotification', (notification) => {
+      dispatch(addNotification(notification));
+      toast.success(notification.message || 'New notification');
+
+      // Browser Desktop Notification
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(notification.title || "Library Member Update", {
+          body: notification.message,
+          icon: "/favicon.ico"
+        });
+      }
+    });
+
+    socketService.on("setUnreadCount", (count: number) => {
+      dispatch(setUnreadCount(count));
+    });
+
+    socketService.on("library_info_updated", (updatedConfig: any) => {
+      dispatch(setLibraryInfo(updatedConfig));
+    });
+
+    socketService.on('unreadCount', (count) => {
+      dispatch(setUnreadCount(count));
+    });
+
+    socketService.on('BOOKS_UPDATED', () => {
+      dispatch(fetchDashboardData());
+      dispatch(fetchBrowseBooksData());
+      dispatch(fetchBooksData());
+    });
+
+    socketService.on('ISSUES_UPDATED', () => {
+      dispatch(fetchDashboardData());
+      dispatch(fetchborrowedBooksData());
+      dispatch(fetchOverdueBooksData());
+    });
+
+    socketService.on('REQUESTS_UPDATED', () => {
+      dispatch(fetchRecentRequestData());
+    });
+
+    socketService.on('FINES_UPDATED', () => {
+      dispatch(fetchDashboardData());
+    });
+
+    return () => {
+      // socketService.disconnect();
+    };
   }, [dispatch]);
 
   const { name, memberSince, email, memberId, memId } = useAppSelector(
@@ -111,11 +177,14 @@ const DashboardLayout = () => {
   const shouldHideStats = hideStatsRoutes.includes(location.pathname);
 
   return (
+   
+
     <div
-      className="flex flex-col w-full min-h-screen "
+      className="flex flex-col w-full h-screen overflow-hidden"
       style={{ background: BACKGROUND.bg_white }}
     >
-      <div className="sticky top-0 z-50 bg-white">
+      
+      <div className="sticky top-0 z-40 bg-white shrink-0">
         <div
           className="py-2 sm:py-5 shadow-md px-3 sm:px-4 md:px-6"
           style={{ background: BACKGROUND.bg_white }}
@@ -128,14 +197,14 @@ const DashboardLayout = () => {
 
               <div>
                 <h1
-                  className="sm:text-2xl leading-8 tracking-normal"
+                  className="sm:text-3xl font-bold leading-8 tracking-normal"
                   style={{ ...FONTS.main_head, color: COLORS.black1 }}
                 >
-                  Member Portal
+                  {libInfo?.libraryName || "Member Portal"}
                 </h1>
 
                 <p
-                  className="sm:text-sm"
+                  className="sm:text-lg font-semibold"
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
                   Welcome back, {name.toUpperCase()}!
@@ -192,40 +261,40 @@ const DashboardLayout = () => {
           <Navbar />
         </div>
       </div>
+      <div className="flex-1 min-h-0 overflow-y-auto  scrollbar-hide ">
+        {!shouldHideStats && (
+          <div className="space-y-6 mt-5 px-3 sm:px-4 md:px-12">
+            <StatusCard />
+          </div>
+        )}
 
-      {!shouldHideStats && (
-        <div className="space-y-6 mt-5 px-3 sm:px-4 md:px-12">
-          <StatusCard />
-        </div>
-      )}
-
-      <div className="flex-1 w-full px-3 sm:px-4 md:px-6 ">
+        
         <div className="w-full p-4 sm:p-6">
           <Outlet />
         </div>
+
+        {!shouldHideStats && (
+          <div className="   space-y-6 px-3 sm:px-4 md:px-12 mb-8">
+            <UserStats />
+          </div>
+        )}
+
+        {showToast && (
+          <div
+            className="fixed top-5 right-5  px-6 py-3 rounded-lg shadow-lg z-999"
+            style={{ background: BACKGROUND.bg_green, color: COLORS.white }}
+          >
+            Logged out successfully
+          </div>
+        )}
+
+        <LogoutConfirmPopup
+          isOpen={showLogoutConfirm}
+          onClose={handleLogoutCancel}
+          onConfirm={handleLogoutConfirm}
+          loading={logoutLoading}
+        />
       </div>
-
-      {!shouldHideStats && (
-        <div className="space-y-6 px-3 sm:px-4 md:px-12 mb-8">
-          <UserStats />
-        </div>
-      )}
-
-      {showToast && (
-        <div
-          className="fixed top-5 right-5  px-6 py-3 rounded-lg shadow-lg z-999"
-          style={{ background: BACKGROUND.bg_green, color: COLORS.white }}
-        >
-          Logged out successfully
-        </div>
-      )}
-
-      <LogoutConfirmPopup
-        isOpen={showLogoutConfirm}
-        onClose={handleLogoutCancel}
-        onConfirm={handleLogoutConfirm}
-        loading={logoutLoading}
-      />
     </div>
   );
 };

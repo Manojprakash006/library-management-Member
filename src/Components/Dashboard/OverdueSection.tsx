@@ -80,7 +80,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
         </div>
       ) : (
         <div
-          className="space-y-4 overflow-y-auto h-64 pr-2"
+          className="space-y-4 overflow-y-auto h-64 pr-2 custom-scrollbar"
           onScroll={(e) => {
             const target = e.currentTarget;
 
@@ -167,7 +167,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs mt-4">
               <div>
                 <p style={{ ...FONTS.cardsub_heading }}>Issue ID</p>
-                <p>{book.bookRequestId}</p>
+                <p>{book.issueId}</p>
               </div>
 
               <div>

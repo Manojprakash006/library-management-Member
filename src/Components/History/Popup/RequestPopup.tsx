@@ -3,7 +3,7 @@ import send from "../../../assets/send.png";
 import close from "../../../assets/close.png";
 import alerticon1 from "../../../assets/alerticon1.png";
 import type { BookInfo } from "../../../DataTypes/type";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 import { fetchBookRequestThunk } from "../../../features/browseBooks/thunks/bookRequestThunk";
 import { jwtDecode } from "jwt-decode";
@@ -16,15 +16,35 @@ interface Props {
 }
 
 const RequestPopup = ({book, onClose, onSubmit }: Props) => {
+  console.log("log from history :", book.bookId);
 
   const dispatch = useAppDispatch();
   const loading = useAppSelector((state) => state.bookRequest.loading);
 
   const [requestType, setRequestType] = useState("");
 
+  useEffect(() => {
+    if (book.bookId.bookType === "Reference Book") {
+      setRequestType("Reading Inside Library");
+    } else {
+      setRequestType("");
+    }
+  }, [book.bookId.bookType]);
+
+
   const handleSubmit = async () => {
     if (!requestType) {
       toast.error("Please select request type");
+      return;
+    }
+
+     if (
+      book.bookIdbookType === "Reference Book" &&
+      requestType === "Taking Home"
+    ) {
+      toast.error(
+        "Reference books cannot be issued for taking home."
+      );
       return;
     }
 
@@ -55,6 +75,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
       if (fetchBookRequestThunk.fulfilled.match(resultAction)) {
         toast.success("Book requested successfully");
         onSubmit();
+
       } else {
         const errorMessage =
           resultAction.payload || "Something went wrong";
@@ -256,7 +277,10 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
                 <option value="" disabled>
                   Select request type
                 </option>
-                <option value="Taking Home">Taking Home</option>
+                <option 
+                  value="Taking Home"
+                  disabled={book.bookId.bookType === "Reference Book"}>Taking Home
+                </option>
                 <option value="Reading Inside Library">
                   Reading Inside Library
                 </option>

@@ -12,6 +12,7 @@ interface Props {
 }
 
 const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
+  console.log("Books :", book);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-3 sm:px-4">
     
@@ -89,8 +90,7 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
               background: BACKGROUND.bg_litegray,
             }}
           >
-            A comprehensive guide to becoming a pragmatic programmer with
-            timeless principles.
+            {book.description}
           </div>
 
          
@@ -99,7 +99,7 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
               <p style={{ ...FONTS.overdue_sub4, color: COLORS.gray }}>
                 Book ID
               </p>
-              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>BOOK-089</p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>{book.bookId}</p>
             </div>
 
             <div>
@@ -114,7 +114,7 @@ const BookDetailsPopup = ({ book, onClose, onRequest }: Props) => {
             <div>
               <p style={{ ...FONTS.overdue_sub4, color: COLORS.gray }}>ISBN</p>
               <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>
-                978-0135957059
+                {book.isbn}
               </p>
             </div>
 

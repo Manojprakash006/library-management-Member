@@ -59,8 +59,8 @@ export const PaymentHistory = () => {
     [fines],
   );
   const displayedFines = activeTab === "pending" ? pendingFines : paidFines;
+  console.log("lof grom payment :", displayedFines);
 
-  // Since it's member view, we only show their fines
   const selectedMemberFines = pendingFines;
   const selectedMemberPaidFines = paidFines;
 

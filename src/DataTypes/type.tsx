@@ -16,6 +16,9 @@ export interface BookInfo {
 
 
 export interface Book {
+  bookType: string;
+  isbn: ReactNode;
+  description: ReactNode;
   bookId: any;
   _id: string;
   rackNumber: string;

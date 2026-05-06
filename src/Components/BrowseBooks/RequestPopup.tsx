@@ -4,7 +4,7 @@ import close from "../../assets/close.png";
 import alerticon1 from "../../assets/alerticon1.png";
 import send from "../../assets/send.png";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchBookRequestThunk } from "../../features/browseBooks/thunks/bookRequestThunk";
 import { jwtDecode } from "jwt-decode";
 import toast from "react-hot-toast";
@@ -22,6 +22,12 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
     state.bookRequest.loading);
 
   const [requestType, setRequestType] = useState("");
+
+  useEffect(() => {
+    if (book.bookType === "Reference Book") {
+      setRequestType("Reading Inside Library");
+    }
+  }, [book.bookType]);
 
   const handleSubmit = async () => {
     try {
@@ -46,6 +52,16 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
       if (fetchBookRequestThunk.fulfilled.match(resultAction)) {
         onSubmit();
         toast.success("Book Requested successfully");
+
+        if (
+          book.bookType === "Reference Book" &&
+          requestType === "Taking Home"
+        ) {
+          toast.error(
+            "Reference books cannot be issued for taking home."
+          );
+          return;
+        }
       } else {
         const errorMessage =
           resultAction.payload || "Something went wrong";
@@ -261,7 +277,10 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
             <option value="" disabled>
               Select request type
             </option>
-            <option value="Taking Home">Taking Home</option>
+            <option 
+              value="Taking Home" 
+              disabled={book.bookType === "Reference Book"}>Taking Home
+            </option>
             <option value="Reading Inside Library">
               Reading Inside Library
             </option>
