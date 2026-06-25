@@ -10,6 +10,7 @@ type Props = {
 };
 
 export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
+  console.log(book)
 
   const { loading, error } = useAppSelector((state) => state.borrowBooks);
   
@@ -47,6 +48,7 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
     const daysLeft = getDaysLeft(book.dueDate);
     const isOverdue = daysLeft < 0;
     const isReadingLibrary = book.issueType === "Reading Inside Library";
+    const isRenewLimitReached = book.renewCount >= 1;
     
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 px-3 sm:px-0">
@@ -141,6 +143,13 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
                 {book?.issueType}
               </span>
             </div>
+
+            <div className="space-y-3">
+              <p style={{ ...FONTS.section_column1, color: COLORS.gray }}>
+                Copy ID (Accession)
+              </p>
+              <p style={{ ...FONTS.Filter, color: COLORS.black1 }}>{book?.copyNumber || "N/A"}</p>
+            </div>
           </div>
         </div>
 
@@ -155,13 +164,15 @@ export default function BookDetailsPopup({ onClose, onRenew, book }: Props) {
           {!isReadingLibrary ? (
             <button
               onClick={onRenew}
-              disabled = {isOverdue}
+              disabled = {isOverdue || book.renewCount >= 1}
               className= {`w-1/2 text-white rounded-lg py-2  ${
-                isOverdue? "bg-gray-500 text-gray-500 cursor-not-allowed" : "text-white cursor-pointer"
+                isOverdue || isRenewLimitReached ? "bg-gray-500 text-gray-500 cursor-not-allowed" : 
+                "text-white cursor-pointer"
               }`}
-              style={!isOverdue ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
+              style={!isOverdue || isRenewLimitReached ? {...FONTS.Request, background: BACKGROUND.bg_blue } : {}}
             >
-              {isOverdue ? "Renew (Overdue)" : "Renew Book"}
+              {isOverdue ? "Renew (Overdue)" : isRenewLimitReached ? "No Renew available" : 
+              "Renew Book"}
             </button>
             ) : (<button></button>)
           }

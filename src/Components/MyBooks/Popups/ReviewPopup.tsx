@@ -6,7 +6,8 @@ import reviewStar from "../../../assets/star.png";
 import send from "../../../assets/send.png";
 import { FONTS, COLORS, BACKGROUND } from "../../../UiConstants";
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
+
+
 
 type Props = {
   book: any;

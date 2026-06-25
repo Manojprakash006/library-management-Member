@@ -10,6 +10,7 @@ import historyIcon from "../assets/history.png";
 import { COLORS, FONTS, BACKGROUND } from "../UiConstants/index";
 import { useAppSelector } from "../store/hooks";
 import paymentIcon from "../assets/paymentIcon.png";
+import progressIcon from "../assets/progressicon111.png";
 
 const navItems = [
   { name: "Dashboard", path: "/", icon: dashboardIcon },
@@ -18,7 +19,8 @@ const navItems = [
   { name: "My Requests", path: "/requests", icon: requestIcon },
   { name: "Payment", path: "/payment", icon: paymentIcon },
   { name: "Favourite", path: "/Favourite", icon: userIcon },
-  { name: "History", path: "/history", icon: historyIcon },
+  { name: "Return History", path: "/history", icon: historyIcon },
+  { name: "My Progress", path: "/my-progress", icon: progressIcon },
 ];
 
 const Navbar = () => {
@@ -75,6 +77,8 @@ const Navbar = () => {
                                 ? "Fav"
                                 : item.name === "Dashboard"
                                   ? "Home"
+                                  : item.name === "My Progress"
+                                    ? "Progress"
                                   : item.name}
                   </span>
 

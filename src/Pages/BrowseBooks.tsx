@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import BrowseHeader from "../Components/BrowseBooks/BrowseHeader";
 import BookGrid from "../Components/BrowseBooks/BookGrid";
 import BookDetailsPopup from "../Components/BrowseBooks/BookDetailsPopup";
@@ -6,10 +6,11 @@ import RequestPopup from "../Components/BrowseBooks/RequestPopup";
 import SuccessPopup from "../Components/BrowseBooks/successPopup";
 import type { Book } from "../DataTypes/type";
 import ReviewPopup from "../Components/BrowseBooks/ReviewPopup";
+import SuggestBookPopup from "../Components/BrowseBooks/SuggestBookPopup";
+import SuggestionsCardsSection from "../Components/BrowseBooks/SuggestionsCardsSection";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { fetchDashboardData } from "../features/dashboard/thunks/dashboardThunk";
 import { fetchRecentRequestData } from "../features/dashboard/thunks/recentRequestThunk";
-import { useLocation } from "react-router-dom";
 import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooksThunk";
 import { setPagination } from "../store/slices/browseBooks/browseBooksSlice";
 import Pagination from "../Shared/Pagination";
@@ -23,20 +24,28 @@ export default function BrowsePage() {
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
   const [requestedBook, setRequestedBook] = useState<string | null>(null);
   const [showReviewList, setShowReviewList] = useState(false);
+  const [showSuggestPopup, setShowSuggestPopup] = useState(false);
+  const [activeTab, setActiveTab] = useState< "books" | "suggestions" >("books");
 
   const dispatch = useAppDispatch();
-  const location = useLocation();
-  const { total, page, limit, totalPages } = useAppSelector((state) => state.browseBooks);
-  const lastFetchRef = useRef<{page:number, limit:number}>({page: 0, limit: 0});
+
+  const { total, page, limit, totalPages } = useAppSelector( (state) => state.browseBooks );
 
   useEffect(() => {
-    // Debounce search
+    if (activeTab !== "books") return;
+
     const delayDebounceFn = setTimeout(() => {
-      dispatch(fetchBrowseBooksData({ page, limit, search: searchText }));
+      dispatch(
+        fetchBrowseBooksData({
+          page,
+          limit,
+          search: searchText,
+        })
+      );
     }, 500);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [dispatch, page, limit, searchText]);
+  }, [dispatch, page, limit, searchText, activeTab]);
 
   const handlePageChange = (newPage: number) => {
     dispatch(setPagination({ page: newPage, limit }));
@@ -45,35 +54,48 @@ export default function BrowsePage() {
   const handleViewReviews = (book: Book) => {
     setSelectedBook(book);
     setShowReviewList(true);
-  }
+  };
 
   return (
-    <div className=" space-y-6 pb-8">
-
-      <BrowseHeader searchText={searchText} setSearchText={setSearchText} />
-
-      <BookGrid
-        onViewReviews={handleViewReviews}
-        onView={(book) => {
-          setSelectedBook(book);
-          setShowReviewList(false);
-          setShowDetailsPopup(true);
-        }}
-        onRequest={(book) => {
-          setSelectedBook(book);
-          setShowRequestPopup(true);
-        }}
+    <div className="space-y-6 pb-8">
+      <BrowseHeader
         searchText={searchText}
+        setSearchText={setSearchText}
+        onSuggestClick={() => setShowSuggestPopup(true)}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
       />
 
-      {totalPages > 1 && (
-        <Pagination
-          currentPage={page}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-          totalEntries={total}
-          limit={limit}
-        />
+      {activeTab === "books" && (
+        <>
+          <BookGrid
+            onViewReviews={handleViewReviews}
+            onView={(book) => {
+              setSelectedBook(book);
+              setShowReviewList(false);
+              setShowDetailsPopup(true);
+            }}
+            onRequest={(book) => {
+              setSelectedBook(book);
+              setShowRequestPopup(true);
+            }}
+            searchText={searchText}
+          />
+
+          {totalPages > 1 && (
+            <Pagination
+              currentPage={page}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+              totalEntries={total}
+              limit={limit}
+            />
+          )}
+        </>
+      )}
+
+      {activeTab === "suggestions" && (
+        <SuggestionsCardsSection />
       )}
 
       {showDetailsPopup && selectedBook && (
@@ -96,11 +118,12 @@ export default function BrowsePage() {
             setShowRequestPopup(false);
             setRequestedBook(selectedBook.title);
             setShowSuccessPopup(true);
+
             await dispatch(fetchDashboardData()).unwrap();
             await dispatch(fetchRecentRequestData()).unwrap();
           }}
         />
-      )}   
+      )}
 
       {showSuccessPopup && (
         <SuccessPopup
@@ -110,15 +133,23 @@ export default function BrowsePage() {
       )}
 
       {showReviewList && selectedBook && (
-        <ReviewPopup 
+        <ReviewPopup
           book={selectedBook}
           onClose={() => {
             setSelectedBook(null);
             setShowReviewList(false);
-          }} 
+          }}
         />
       )}
 
+      {showSuggestPopup && (
+        <SuggestBookPopup
+          onClose={() => setShowSuggestPopup(false)}
+          onSuccess={() => {
+            setActiveTab("suggestions");
+          }}
+        />
+      )}
     </div>
   );
 }

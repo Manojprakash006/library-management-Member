@@ -2,16 +2,14 @@ import React, { useState } from 'react'
 import { FONT, COLORS } from "../UiConstants/constantRegister";
 import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { registerMemberThunk } from '../store/thunks/authThunk';
+import { registerMemberThunk } from '../features/member-Auth/thunks/authThunk';
 import type { RootState, AppDispatch } from '../store/store';
 
 const Register = () => {
 
   const dispatch = useDispatch<AppDispatch>();
 
-  const { loading, success, error: apiError } = useSelector(
-    (state: RootState) => state.auth
-  )
+  const { loading, error: apiError } = useSelector((state: RootState) => state.auth);
 
   const navigate = useNavigate();
 

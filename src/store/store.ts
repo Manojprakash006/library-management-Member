@@ -18,6 +18,7 @@ import cancelRequestReducer from "./slices/bookRequest/cancelRequestSlice";
 import editReviewReducer from "./slices/history/editReviewSlice";
 import getMyReviewReducer from "./slices/history/getMyReviewSlice";
 import libraryInfoReducer from "./slices/libraryInfoSlice";
+import memberProgressReducer from "./slices/myProgress/myProgressSlice";
 
 export const Store = configureStore({
   reducer: {
@@ -40,6 +41,7 @@ export const Store = configureStore({
     editReview: editReviewReducer,
     getMyReview: getMyReviewReducer,
     libraryInfo: libraryInfoReducer,
+    myProgress: memberProgressReducer,
   },
 });
 

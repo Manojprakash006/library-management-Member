@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { Search, User, Receipt } from "lucide-react";
+import { Search, User, Receipt, Download } from "lucide-react";
 import { FONTS } from "../UiConstants";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../store/store";
@@ -14,7 +14,9 @@ import {
 import { fetchBrowseBooksData } from "../features/browseBooks/thunks/browseBooksThunk";
 import type { Fine } from "../features/payments/services";
 import Client from "../api";
-import toast from "react-hot-toast";
+import { toast } from "react-hot-toast";
+
+
 
 const api = new Client();
 
@@ -36,12 +38,12 @@ export const PaymentHistory = () => {
   const { footerStats } = useSelector((state: RootState) => state.member);
   const { books } = useSelector((state: RootState) => state.browseBooks);
 
-  // Get current member ID from store
   const currentMemberId = footerStats.memberId;
   const memId = footerStats.memId;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<"pending" | "paid">("pending");
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
   const pendingFines = useMemo(
     () =>
@@ -59,7 +61,6 @@ export const PaymentHistory = () => {
     [fines],
   );
   const displayedFines = activeTab === "pending" ? pendingFines : paidFines;
-  console.log("lof grom payment :", displayedFines);
 
   const selectedMemberFines = pendingFines;
   const selectedMemberPaidFines = paidFines;
@@ -180,6 +181,36 @@ export const PaymentHistory = () => {
     } catch (err: any) {
       console.error("Checkout Error:", err);
       toast.error(err.message || "Failed to initiate payment.");
+    }
+  };
+
+  const handleDownloadInvoice = async (id: string) => {
+    try {
+      setDownloadingId(id);
+      const response = await fetch(`http://localhost:3000/library/payments/fines/${id}/pdf`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+        }
+      });
+      
+      if (!response.ok) throw new Error('Failed to download invoice');
+      
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Invoice_${id.slice(-6).toUpperCase()}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      toast.success("Invoice downloaded successfully");
+    } catch (err) {
+      console.error('Download error:', err);
+      toast.error("Failed to download invoice");
+    } finally {
+      setDownloadingId(null);
     }
   };
 
@@ -499,15 +530,29 @@ export const PaymentHistory = () => {
                               ₹{fine.amount.toFixed(2)}
                             </span>
                           </div>
-                          <div className="flex justify-between items-center text-[10px]">
+                          <div className="flex justify-between items-center text-[10px] mt-2">
                             <span className="text-green-700 bg-green-50 px-2 py-0.5 rounded-full border border-green-100 font-medium">
                               {fine.paymentMethod || "RAZORPAY"}
                             </span>
-                            <span className="text-gray-400">
-                              {fine.createdAt
-                                ? new Date(fine.createdAt).toLocaleDateString()
-                                : "Paid"}
-                            </span>
+                            <div className="flex items-center gap-2">
+                              <span className="text-gray-400">
+                                {fine.createdAt
+                                  ? new Date(fine.createdAt).toLocaleDateString()
+                                  : "Paid"}
+                              </span>
+                              <button
+                                onClick={() => handleDownloadInvoice(fine._id || fine.id || '')}
+                                disabled={downloadingId === (fine._id || fine.id)}
+                                className="p-1 hover:bg-gray-100 rounded text-blue-600 transition disabled:opacity-50"
+                                title="Download PDF"
+                              >
+                                {downloadingId === (fine._id || fine.id) ? (
+                                  <div className="w-3.5 h-3.5 border-2 border-blue-600/30 border-t-blue-600 rounded-full animate-spin"></div>
+                                ) : (
+                                  <Download size={14} />
+                                )}
+                              </button>
+                            </div>
                           </div>
                         </div>
                       ))

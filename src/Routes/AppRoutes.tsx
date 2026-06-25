@@ -10,6 +10,7 @@ import History from "../Pages/History";
 import Notifications from "../Pages/Notifications";
 import ProtectedRoute from "../Components/ProtectedRoutes";
 import PaymentHistory from "../Pages/PaymentHistory";
+import { MyProgress } from "../Pages/MyProgress";
 
 const AppRoutes = () => {
   return (
@@ -34,6 +35,7 @@ const AppRoutes = () => {
         <Route path="favourite" element={<Favourite />} />
         <Route path="history" element={<History />} />
         <Route path="notifications" element={<Notifications />} />
+        <Route path="my-progress" element={<MyProgress />} />
       </Route>
     </Routes>
   );

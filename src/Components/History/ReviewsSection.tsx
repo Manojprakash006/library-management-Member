@@ -18,7 +18,7 @@ interface Props {
 const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
 
   const dispatch = useAppDispatch();
-  const { myReviews, loading } = useAppSelector((state) => state.getMyReview);
+  const { myReviews } = useAppSelector((state) => state.getMyReview);
 
 
   useEffect(() => {
@@ -43,7 +43,7 @@ const ReviewsSection = ({ onViewReview, onEditReview }: Props) => {
         </div>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-4 max-h-[520px] overflow-y-auto pr-1 custom-scrollbar">
         {myReviews?.map((review: any, index: number) => { 
           return  (
           <div

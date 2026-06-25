@@ -24,10 +24,12 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
   const [requestType, setRequestType] = useState("");
 
   useEffect(() => {
-    if (book.bookType === "Reference Book") {
-      setRequestType("Reading Inside Library");
-    }
-  }, [book.bookType]);
+  if (book.bookType === "Reference Book") {
+    setRequestType("READING_INSIDE_LIBRARY");
+  } else {
+    setRequestType("");
+  }
+}, [book.bookType]);
 
   const handleSubmit = async () => {
     try {
@@ -79,6 +81,13 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
         ) {
           toast.error(
             "You already requested this book. Your request is still pending."
+          );
+        }
+        else if (
+          errorMessage.includes("already approved")
+        ) {
+          toast.error(
+            "Book request already approved. Please visit the library to collect the book."
           );
         } else {
           toast.error(errorMessage);
@@ -259,33 +268,53 @@ const RequestPopup = ({ book, onClose, onSubmit }: Props) => {
           </div>
         </div>
 
-        <div className="px-5 py-4">
-          <label
-            className="block  mb-1 "
-            style={{
-              ...FONTS.section_column2,
-              color: COLORS.sub_head,
-            }}
-          >
-            Request Type
-          </label>
-          <select
-            value={requestType}
-            onChange={(e) => setRequestType(e.target.value)}
-            className="w-full rounded-lg cursor-pointer bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
-          >
-            <option value="" disabled>
-              Select request type
-            </option>
-            <option 
-              value="Taking Home" 
-              disabled={book.bookType === "Reference Book"}>Taking Home
-            </option>
-            <option value="Reading Inside Library">
+        {book.bookType === "Reference Book" ? (
+          <div className="px-5 py-4">
+            <label
+              className="block mb-1"
+              style={{
+                ...FONTS.section_column2,
+                color: COLORS.sub_head,
+              }}
+            >
+              Request Type
+            </label>
+
+            <div className="w-full rounded-lg bg-gray-100 px-3 py-2">
               Reading Inside Library
-            </option>
-          </select>
-        </div>
+            </div>
+          </div>
+            ) : (
+              <div className="px-5 py-4">
+                <label
+                  className="block mb-1"
+                  style={{
+                    ...FONTS.section_column2,
+                    color: COLORS.sub_head,
+                  }}
+                >
+                  Request Type
+                </label>
+
+                <select
+                  value={requestType}
+                  onChange={(e) => setRequestType(e.target.value)}
+                  className="w-full rounded-lg cursor-pointer bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+                >
+                  <option value="" disabled>
+                    Select request type
+                  </option>
+
+                  <option value="TAKE_HOME">
+                    Taking Home
+                  </option>
+
+                  <option value="READING_INSIDE_LIBRARY">
+                    Reading Inside Library
+                  </option>
+                </select>
+              </div>
+            )}
 
         <div className="flex gap-3 px-5 pb-5">
           <button

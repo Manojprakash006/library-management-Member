@@ -1,6 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { getBrowseBooksApi} from "../services/browseBooks"; 
-import type { Book } from "../../../DataTypes/type";
+
+
 
 export const fetchBrowseBooksData = createAsyncThunk<any, { page?: number; limit?: number; search?: string } | void>(
   "browseBooks/fetchBrowseBooksData", async (params, thunkAPI) => {

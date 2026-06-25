@@ -28,7 +28,6 @@ export default function ReadingHistory() {
 useEffect(() => {
   dispatch(fetchBooksData());
 }, [dispatch]);
-
   
   const returnedBooks = useMemo(() => myBooks?.filter((book) => book.status === "Returned") || [], [myBooks]); 
 

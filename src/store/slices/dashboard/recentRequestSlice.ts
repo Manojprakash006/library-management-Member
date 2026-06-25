@@ -11,6 +11,8 @@ type RecentRequest = {
   createdAt: string;
   status: string;
   priority: string;
+  requestType: string;
+  requestDate: string;
 };
 
 interface RecentRequestState {

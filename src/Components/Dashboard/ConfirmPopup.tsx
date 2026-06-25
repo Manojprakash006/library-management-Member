@@ -5,7 +5,7 @@ import { useAppSelector } from "../../store/hooks";
 import { toast } from "react-hot-toast";
 
 interface Props {
-  book: any
+  book: any;
   onClose: () => void;
   onBack: () => void;
   onConfirm: (data: any) => void;
@@ -14,9 +14,9 @@ interface Props {
 }
 
 
-const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType , paymentData, book}) => {
+const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm: _onConfirm, onBack, damageType , paymentData, book}) => {
 
-  const { name, email, memberSince, phone, address, memberId, booksRead, memId } = useAppSelector(
+  const { name, email, memberSince, phone, memId } = useAppSelector(
         (state) => state.member.footerStats);
 
   const memberYear = memberSince? new Date(memberSince).toLocaleDateString("en-us", { year: "numeric"}) : "--";
@@ -41,7 +41,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType 
           </button>
         </div>
 
-        <div className="overflow-y-auto px-6 py-5 space-y-6 text-sm">
+        <div className="overflow-y-auto px-6 py-5 space-y-6 text-sm custom-scrollbar">
           <div>
             <h3
               className=" mb-3"
@@ -364,7 +364,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType 
                 <span
                  
                   style={{
-                    ...FONTS.requestbutton,
+                    ...FONTS.overdue_sub3,
                     color: COLORS.red,
                   }}
                 >
@@ -403,7 +403,7 @@ const ConfirmPopup: React.FC<Props> = ({ onClose, onConfirm, onBack, damageType 
             Go Back
           </button>
           <button
-            onClick = {() => { toast.error("Please return the book at library before Pay")}}
+            onClick={() => { toast.error("Please return the book at library before Pay")}}
             className="px-6 py-2 text-xs rounded-md cursor-pointer"
             style={{
               ...FONTS.requestbutton,

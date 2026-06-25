@@ -3,7 +3,10 @@ import { postRenewBooksAPI } from "../services/renewBooks";
 
 export const fetchRenewBooksData = createAsyncThunk(
   "myBooks/fetchRenewBooksData",
-  async (data: { issueId: string }, thunkAPI) => {
+  async (data: { 
+    issueId: string;
+    renewDays?: number;
+    reason?: string; }, thunkAPI) => {
     try {
       const response = await postRenewBooksAPI(data);
       return response;

@@ -33,7 +33,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
   
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 ">
-      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl flex flex-col max-h-[85vh]">
+      <div className="bg-white w-full max-w-2xl rounded-lg shadow-xl max-h-[85vh] overflow-y-auto custom-scrollbar">
         <div className="flex items-center justify-between px-5 py-3 border-b">
           <h2 style={{ ...FONTS.page_heading, color: COLORS.black }}>
             Book Details
@@ -44,7 +44,7 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
           </button>
         </div>
 
-        <div className="px-6 py-5 space-y-4 text-sm overflow-y-auto flex-1 custom-scrollbar">
+        <div className="px-6 py-5 space-y-4 text-sm">
           <div>
             <h2
               className="text-base "
@@ -239,10 +239,9 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
                 Issue Type
               </p>
               <p
-                className="bg-[#DBEAFE] mt-1 px-2 py-0.5 rounded-full text-xs inline-block w-fit"
+                className="bg-[#DBEAFE] mt-1 px-2 py-0.5 rounded-full text-[10px] sm:text-lg inline-block w-fit max-w-full wrap-break-word"
                 style={{
                   color: COLORS.blue,
-                  ...FONTS.overdue_sub3_pop,
                 }}
               >
                 {book.issueType}
@@ -379,18 +378,21 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
           </div>
         </div>
 
-        <div className="flex justify-between gap-3 px-6 py-4 bg-white">
+        <div className="flex flex-col sm:flex-row sm:justify-between gap-3 px-4 sm:px-6 py-4 bg-white">
+  
           <button
             onClick={handleReset}
-              className="px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF] bg-blue-500  text-white"
-              style={{ ...FONTS.close}}>
-                Reset
+            className="w-full sm:w-auto px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF] bg-blue-500 text-white"
+            style={{ ...FONTS.close }}
+          >
+            Reset
           </button>
 
-          <div className="flex gap-3">
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            
             <button
               onClick={onClose}
-              className="px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF]"
+              className="w-full sm:w-auto px-9 py-2 rounded-md border cursor-pointer border-[#99A1AF]"
               style={{ ...FONTS.close, color: COLORS.close }}
             >
               Close
@@ -398,12 +400,18 @@ const DamagePopup: React.FC<Props> = ({ onClose, onProcess, book }) => {
 
             <button
               onClick={() => {
-                onProcess({ type: selectedType, fine: totalFine, bookAmount, totalAmount });
+                onProcess({
+                  type: selectedType,
+                  fine: totalFine,
+                  bookAmount,
+                  totalAmount,
+                });
               }}
-              className={`px-5 py-2 rounded-md text-white transition-all duration-200 bg-gray-600`}
+              className="w-full sm:w-auto px-5 py-2 rounded-md text-white transition-all duration-200 bg-gray-600"
             >
               Proceed
             </button>
+
           </div>
         </div>
       </div>

@@ -39,8 +39,8 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
     }
 
      if (
-      book.bookIdbookType === "Reference Book" &&
-      requestType === "Taking Home"
+      book.bookId.bookType === "Reference Book" &&
+      requestType === "TAKE_HOME"
     ) {
       toast.error(
         "Reference books cannot be issued for taking home."
@@ -95,10 +95,10 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
   };
   
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white w-full max-w-175 rounded-xl shadow-xl overflow-hidden mx-4">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-2 sm:p-4">
+      <div className="bg-white w-full max-w-175 rounded-xl shadow-xl mx-4 max-h-[90vh] flex flex-col">
         <div
-          className=" px-5 sm:px-6 py-4 flex justify-between items-center"
+          className="px-4 sm:px-5 md:px-6 py-3 sm:py-4 flex justify-between items-center"
           style={{
             background: BACKGROUND.bg_his_pop1,
           }}
@@ -129,7 +129,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 space-y-5 sm:space-y-6">
+        <div className="p-5 sm:p-6 space-y-5 sm:space-y-6 overflow-y-auto flex-1">
           <div
             className=" border-t-[1.17px] border-t-[#BEDBFF] rounded-lg p-3 sm:p-4"
             style={{
@@ -166,7 +166,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
           </div>
 
           <div className="space-y-3 sm:space-y-4 text-sm">
-            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1">
+            <div className="flex flex-col sm:flex-row justify-between border-b-[1.17px] border-b-[#F3F4F6] pb-2 gap-1 sm:gap-2">
               <span
                 style={{
                   ...FONTS.overdue_sub3,
@@ -176,7 +176,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
                 Book Title:
               </span>
               <span
-                className="font-medium text-gray-800"
+                className="font-medium text-gray-800 break-words sm:text-right max-w-full sm:max-w-[60%]"
                 style={{
                   ...FONTS.cardheading,
                   color: COLORS.black1,
@@ -259,7 +259,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
               </span>
             </div>
 
-            <div className="px-5 py-4">
+            <div className="px- py-4">
               <label
                 className="block  mb-1 cursor-pointer "
                 style={{
@@ -272,13 +272,13 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
               <select
                 value={requestType}
                 onChange={(e) => setRequestType(e.target.value)}
-                className="w-full rounded-lg bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-full rounded-lg bg-white shadow-[inset_0px_0px_4px_rgba(0,0,0,0.25)] px-3 py-2 text-sm sm:text-base outline-none focus:ring-2 focus:ring-purple-500"
               >
                 <option value="" disabled>
                   Select request type
                 </option>
                 <option 
-                  value="Taking Home"
+                  value="TAKE_HOME"
                   disabled={book.bookId.bookType === "Reference Book"}>Taking Home
                 </option>
                 <option value="Reading Inside Library">
@@ -288,7 +288,7 @@ const RequestPopup = ({book, onClose, onSubmit }: Props) => {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-3 sm:pt-4">
             <button
               onClick={onClose}
               className="flex-1  hover:bg-gray-300  py-2.5 rounded-md transition-colors cursor-pointer"

@@ -28,8 +28,8 @@ export const API_END_POINTS = {
   },
 
   history: {
-    // memberHistory: "/library/members/member-history/history",
-    // borrowAgain: "/library/members/member-history/request-again",
+    memberHistory: "/library/members/member-history/history",
+    borrowAgain: "/library/members/member-history/request-again",
     editReview: "library/members/member-dashboard/update-review",
     myReviews: "library/members/member-dashboard/my-reviews",
   },
@@ -55,6 +55,15 @@ export const API_END_POINTS = {
     get: "/library/payments/fines/member/:id",
     createPayment: "/library/payments/fines/:id/create-razorpay-order",
     verifyPayment: "/library/payments/fines/verify-razorpay-payment",
+  },
+
+  myProgress : {
+    getSummaryCards: "/library/members/member-progress/summary",
+    damageHistory: "library/members/member-progress/damage-history",
+    readingActivity: "library/members/member-progress/reading-activity",
+    finePayments: "library/members/member-progress/fine-payments",
+    overdueBooks: "library/members/member-progress/overdue-books",
+    achievements: "library/members/member-progress/achievements",
   }
 
 }

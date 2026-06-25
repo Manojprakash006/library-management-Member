@@ -63,8 +63,9 @@ export default function RenewSuccessPopup({ onClose, book }: Props) {
             <img src={success} alt="success" className="w-5 h-5 mt-1" />
             <p>
               Book <span className="font-semibold">{book?.bookId.title}</span> has
-              been renewed successfully! New due date: {getNewDueDate(book?.dueDate)}
-              <p>Renew Count : {book?.renewCount}/2</p>
+              been requested for <span className="font-bold">Renewal</span>.
+              Wait for the Approval.
+              <p>Renew Count : {book?.renewCount}/1</p>
             </p>
           </div>
         </div>

@@ -38,7 +38,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
 
   return (
     <div
-      className=" rounded-xl p-4 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] space-y-8"
+      className=" rounded-xl p-4 border border-red-600 shadow-[0px_0px_4px_0px_rgba(0,0,0,0.25)] space-y-8"
       style={{
         background: BACKGROUND.bg_white,
       }}
@@ -228,7 +228,7 @@ const OverdueSection = ({ onViewDetails }: Props) => {
             color: COLORS.f_policy_sub,
           }}
         >
-          Overdue fines are calculated at ₹5 per day. Please return books on
+          Overdue fines are calculated at ₹10 per day. Please return books on
           time to avoid fines.
         </p>
       </div>

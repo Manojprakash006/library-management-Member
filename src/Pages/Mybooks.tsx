@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import book1 from "../assets/book1.png";
 import RenewPopup from "../Components/MyBooks/Popups/RenewPopup";
 import RenewSuccessPopup from "../Components/MyBooks/Popups/RenewSuccessPopup";
@@ -33,6 +33,10 @@ export default function MyBooks() {
   const { data: myBooks, loading, error } = useAppSelector((state) => state.myBooks);
 
   const totalMyBooks = useMemo(() => myBooks?.filter((book) => book.status !== "Returned").length || 0, [myBooks]);
+
+  useEffect(() => {
+    dispatch(fetchBooksData());
+  }, [dispatch]);
 
   const handlePayFine = (book: any) => {
     const normalizedBook = { ...book, overDue: book.overDue ?? book.daysOverdue ?? 0 };
@@ -91,7 +95,7 @@ export default function MyBooks() {
 
         {reviewError && (
           <p className="text-red-500 text-sm px-2"> 
-            { typeof reviewError === "string"? reviewError : reviewError?.message || 
+            { typeof reviewError === "string"? reviewError : (reviewError as any)?.message || 
             "Something went wrong"} </p>
         )}
 
@@ -102,8 +106,8 @@ export default function MyBooks() {
             onConfirm={async () => {
               if (!selectedBook) return;
               try {
-                const response = await dispatch( fetchRenewBooksData({ issueId: selectedBook._id })).unwrap();
-                toast.success("Book renewed successfully");
+                await dispatch( fetchRenewBooksData({ issueId: selectedBook.issueId })).unwrap();
+                toast.success("Renew request submitted");
                 dispatch(fetchBooksData());
                 setShowRenew(false);
                 setShowRenewSuccess(true);
@@ -203,7 +207,7 @@ export default function MyBooks() {
             setShowDamagePopup(true);
             setShowConfirmPopup(false);
           }}
-          onConfirm={(data) => {
+          onConfirm={() => {
             setShowConfirmPopup(false);
           }}
         />
@@ -227,5 +231,3 @@ export default function MyBooks() {
    
   );
 }
-
-

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 
 export interface BookInfo {
   title: string;
@@ -30,6 +31,8 @@ export interface Book {
   available: number;
   rating: number;
   isFavourite?: boolean; 
+  issueId: string;
+  renewCount: number;
 };
 
 

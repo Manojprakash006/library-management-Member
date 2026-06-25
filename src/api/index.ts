@@ -34,7 +34,7 @@ class Client {
     },
 
     favourite: {
-      toggleFavouriteBooks: (data: any) => httpClient.post(API_END_POINTS.favourite.toggleFavouriteBooks),
+      toggleFavouriteBooks: (data: any) => httpClient.post(API_END_POINTS.favourite.toggleFavouriteBooks, data),
       getFavouriteBooks: () => httpClient.get(API_END_POINTS.favourite.getFavouriteBooks),
     },
 
@@ -46,6 +46,15 @@ class Client {
 
     notifications: {
       subscribePush: (subscription: any) => httpClient.post(API_END_POINTS.Notifications.subscribePush, subscription),
+    },
+
+    myProgress: {
+      getSummaryCards: (memberId: string) => httpClient.get(`${API_END_POINTS.myProgress.getSummaryCards}/${memberId}`),
+      damageHistory: (memberId: string) => httpClient.get(`${API_END_POINTS.myProgress.damageHistory}/${memberId}`),
+      readingActivity: (memberId: string, year: number) => httpClient.get(`${API_END_POINTS.myProgress.readingActivity}/${memberId}?year=${year}`),
+      finePayments: (memberId: string, year: number) => httpClient.get(`${API_END_POINTS.myProgress.finePayments}/${memberId}?year=${year}`),
+      overdueBooks: (memberId: string) => httpClient.get(`${API_END_POINTS.myProgress.overdueBooks}/${memberId}`),
+      achievements: () => httpClient.get(`${API_END_POINTS.myProgress.achievements}`),
     }
   }
 }

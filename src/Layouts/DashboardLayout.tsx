@@ -29,6 +29,7 @@ import { resetLogoutState } from "../store/slices/authSlice";
 import { socketService } from "../api/socketService";
 import { addNotification, setUnreadCount } from "../store/slices/notifications/notificationsSlice";
 import { fetchLibraryInfo, setLibraryInfo } from "../store/slices/libraryInfoSlice";
+import { fetchMemberProgressSummary, getAchievementsThunk, getDamageHistoryThunk, getOverdueBooksThunk } from "../features/myProgress/thunks/myProgressThunk";
 
 
 const DashboardLayout = () => {
@@ -49,12 +50,18 @@ const DashboardLayout = () => {
   }, []);
 
   useEffect(() => {
-    let userId = "";
     const token = localStorage.getItem("authToken");
 
-    if (token) {
+    if (!token) return;
+
+    let userId = "";
+
+    try {
       const decoded: any = jwtDecode(token);
       userId = decoded.userId;
+    } catch (error) {
+      console.error("Token decode failed", error);
+      return;
     }
 
     if (status === "idle") {
@@ -65,11 +72,17 @@ const DashboardLayout = () => {
       dispatch(fetchBrowseBooksData());
       dispatch(fetchUnreadNotifications());
       dispatch(fetchBooksData());
+
+      dispatch(fetchMemberProgressSummary(userId));
+      dispatch(getDamageHistoryThunk(userId));
+      dispatch(getOverdueBooksThunk(userId));
+      dispatch(getAchievementsThunk());
+
       if (userId) {
         dispatch(fetchFavourites(userId));
       }
     }
-  }, [dispatch]);
+  }, [dispatch, status]);
 
   useEffect(() => {
     if ("Notification" in window) {
@@ -131,14 +144,13 @@ const DashboardLayout = () => {
     };
   }, [dispatch]);
 
-  const { name, memberSince, email, memberId, memId } = useAppSelector(
+  const { name, email, memId } = useAppSelector(
     (state) => state.member.footerStats);
   const { logoutLoading, logoutSuccess, logoutError } = useAppSelector(
     (state) => state.auth);
 
   const navigate = useNavigate();
 
-  const [showToast, setShowToast] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const location = useLocation();
@@ -173,7 +185,7 @@ const DashboardLayout = () => {
     setShowLogoutConfirm(false);
   };
 
-  const hideStatsRoutes = ["/Favourite"];
+  const hideStatsRoutes = ["/Favourite", "/my-progress"];
   const shouldHideStats = hideStatsRoutes.includes(location.pathname);
 
   return (
@@ -207,7 +219,7 @@ const DashboardLayout = () => {
                   className="sm:text-lg font-semibold"
                   style={{ ...FONTS.section_column2, color: COLORS.gray }}
                 >
-                  Welcome back, {name.toUpperCase()}!
+                  Welcome back, {name.toUpperCase() || 'Member'}!
                 </p>
               </div>
             </div>
@@ -279,14 +291,8 @@ const DashboardLayout = () => {
           </div>
         )}
 
-        {showToast && (
-          <div
-            className="fixed top-5 right-5  px-6 py-3 rounded-lg shadow-lg z-999"
-            style={{ background: BACKGROUND.bg_green, color: COLORS.white }}
-          >
-            Logged out successfully
-          </div>
-        )}
+
+
 
         <LogoutConfirmPopup
           isOpen={showLogoutConfirm}

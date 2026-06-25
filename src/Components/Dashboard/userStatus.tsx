@@ -1,5 +1,5 @@
 
-import { BACKGROUND, COLORS, FONTS} from "../../UiConstants";
+import { BACKGROUND, COLORS} from "../../UiConstants";
 import send from "../../assets/send.png";
 import request from "../../assets/request.png";
 import profile from "../../assets/profile.png";

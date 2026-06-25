@@ -6,7 +6,8 @@ import RecentRequests from "../Components/Dashboard/RecentRequest";
 import ConfirmPopup from "../Components/Dashboard/ConfirmPopup";
 import DamagePopup from "../Components/Dashboard/DamagePopup";
 import FinalConfirmPopup from "../Components/Dashboard/FinalConfirmPopup";
-    
+import ReadingStreakBanner from "../Components/MemberProgress/ReadingStreakBanner";
+
 const DashboardTop = () => {
   const [damageType, setDamageType] = useState<"damaged" | "lost" | null>(null);
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
@@ -17,6 +18,8 @@ const DashboardTop = () => {
 
   return (
     <div className="   space-y-6  ">
+
+      <ReadingStreakBanner />
 
       <OverdueAlert />
 
@@ -46,7 +49,7 @@ const DashboardTop = () => {
             setShowDamagePopup(true);
             setShowConfirmPopup(false);
           }}
-          onConfirm={(data) => {
+          onConfirm={() => {
             setShowConfirmPopup(false);
             setShowFinalConfirm(true);
           }}

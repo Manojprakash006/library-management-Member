@@ -3,7 +3,7 @@ import { FONTS, COLORS, BACKGROUND } from "../../UiConstants";
 import type { BookRequest } from "../../DataTypes/Request";
 
 interface Props {
-  onCancel: (req: Request) => void;
+  onCancel: (req: BookRequest) => void;
   onViewDetails: (req: BookRequest) => void;
   onViewRejected: () => void;
   onViewEmail: () => void;
@@ -19,7 +19,7 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
     <div className="space-y-4 pt-1 ">
       {requests.map((req) => {
 
-        const typeOfReq = req.requestType === "Taking Home" ? "Home" : "In-Library"
+        const typeOfReq = req.requestType === "TAKE_HOME" ? "Taking Home" : "In-Library"
         
         return (
           <div
@@ -38,7 +38,7 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                     color: COLORS.black1,
                   }}
                 >
-                  {req.bookId.title}
+                  {req?.bookId?.title}
                 </h3>
                 
 
@@ -48,20 +48,20 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                     ...FONTS.section_column2,
 
                     color:
-                      req.status === "Approved"
+                      req.status === "APPROVED"
                         ? "#00A63E"
-                        : req.status === "Rejected"
+                        : req.status === "REJECTED"
                           ? "#842029"
-                          : req.status === "Cancelled"
+                          : req.status === "CANCELLED"
                             ? "#BD1414"
                             : "#894B00",
 
                     background:
-                      req.status === "Approved"
+                      req.status === "APPROVED"
                         ? "#CBF9DD"
-                        : req.status === "Rejected"
+                        : req.status === "REJECTED"
                           ? "f8d7da"
-                          : req.status === "Cancelled"
+                          : req.status === "CANCELLED"
                             ? "#FDCED0"
                             : "#FEF9C2",
                   }}
@@ -76,29 +76,30 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                   color: COLORS.sub_head,
                 }}
               >
-                by {req.bookId.author}
+                by {req?.bookId?.author}
               </p>
-              <p
-                className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm"
+              <div
+                className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm"
                 style={{
                   ...FONTS.section_column1,
                   color: COLORS.gray,
                 }}
               >
-                Request ID:
-                <span
-                  className="ml-4"
-                  style={{
-                    ...FONTS.section_column2,
-                    color: COLORS.black1,
-                  }}
-                >
-                  {req.requestId}
-                </span>
-                <span className="ml-4">
-                  Date:
+                <div className="flex items-center gap-4">
+                  <span>Request ID:</span>
                   <span
-                    className="ml-4"
+                    style={{
+                      ...FONTS.section_column2,
+                      color: COLORS.black1,
+                    }}
+                  >
+                    {req.requestId}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <span>Date:</span>
+                  <span
                     style={{
                       ...FONTS.section_column2,
                       color: COLORS.black1,
@@ -106,12 +107,11 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                   >
                     {formattedDate(req.createdAt)}
                   </span>
-                </span>
+                </div>
 
-                <span className="ml-4">
-                  Request Type:
+                <div className="flex items-center gap-4">
+                  <span>Request Type:</span>
                   <span
-                    className="ml-4"
                     style={{
                       ...FONTS.section_column2,
                       color: COLORS.black1,
@@ -119,8 +119,8 @@ const RequestCardsSection = ({ onCancel, onViewDetails }: Props) => {
                   >
                     {typeOfReq}
                   </span>
-                </span>
-              </p>
+                </div>
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-3 w-full sm:w-auto">

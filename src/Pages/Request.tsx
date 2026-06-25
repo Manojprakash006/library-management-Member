@@ -13,17 +13,17 @@ import { fetchRecentRequestData } from "../features/dashboard/thunks/recentReque
 
 export default function MyRequests() {
   const dispatch = useAppDispatch();
+
   const [showCancel, setShowCancel] = useState(false);
   const [showCancelSuccess, setShowCancelSuccess] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [showRejected, setShowRejected] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const [showDecline, setShowDecline] = useState(false);
- const [selectedRequest, setSelectedRequest] = useState<any | null>(
-   null,
- );
 
-  const handleViewDetails = (req:any) => {
+  const [selectedRequest, setSelectedRequest] = useState<any | null>(null);
+
+  const handleViewDetails = (req: any) => {
     setSelectedRequest(req);
     setShowDetails(true);
   };
@@ -34,12 +34,11 @@ export default function MyRequests() {
   };
 
   return (
-    <div className=" bg-white space-y-6">
+    <div className="bg-white space-y-6">
       <RequesrHeader />
 
       <RequestCardsSection
         onCancel={handleCancelClick}
-       
         onViewDetails={handleViewDetails}
         onViewRejected={() => setShowRejected(true)}
         onViewEmail={() => setShowEmail(true)}
@@ -67,12 +66,11 @@ export default function MyRequests() {
       )}
 
       {showCancelSuccess && selectedRequest && (
-        <CancelSuccessPopup 
+        <CancelSuccessPopup
           onClose={() => setShowCancelSuccess(false)}
-          request = {selectedRequest} />
+          request={selectedRequest}
+        />
       )}
-
-      
 
       {showDetails && selectedRequest && (
         <RequestDetailsPopup
@@ -85,7 +83,9 @@ export default function MyRequests() {
         <RejectedDetailsPopup onClose={() => setShowRejected(false)} />
       )}
 
-      {showEmail && <EmailPreviewPopup onClose={() => setShowEmail(false)} />}
+      {showEmail && (
+        <EmailPreviewPopup onClose={() => setShowEmail(false)} />
+      )}
 
       {showDecline && (
         <DeclineEmailPopup onClose={() => setShowDecline(false)} />

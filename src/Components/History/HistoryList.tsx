@@ -32,8 +32,19 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
         </div>
       </div>
 
-      <div className="space-y-3">
-        {books.map((book) => { 
+      <div className="space-y-3 max-h-105 overflow-y-auto pr-1 custom-scrollbar">
+        {[...books].sort((firstReturn, nextReturn) => {
+            const dateA = firstReturn.returnDate
+              ? new Date(firstReturn.returnDate).getTime()
+              : 0;
+
+            const dateB = nextReturn.returnDate
+              ? new Date(nextReturn.returnDate).getTime()
+              : 0;
+
+            return dateB - dateA;
+          })
+          .map((book) => {
 
           const rating = book.bookId?.rating || 0;
           const fullStars = Math.floor(rating);
@@ -69,7 +80,7 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
                       ...FONTS.histort_home,
                     }}
                   >
-                    {book.issueType === "Taking Home" ? "Home" : "In-Library"}
+                    {book.issueType === "Taking Home" ? "Taking Home" : "In-Library"}
                   </span>
 
                   <div className="flex items-center mt-2">
@@ -178,6 +189,31 @@ const HistoryList = ({ books, onView, onBorrow, onReview }: Props) => {
                         : "N/A"}
                     </p>
                   </div>
+
+                  {(book.condition === 'Damaged' || book.condition === 'Lost') && (
+                    <div className="space-y-1 sm:space-y-2 col-span-2 sm:col-span-1">
+                      <p
+                        style={{
+                          ...FONTS.cardsub_heading,
+                          color: COLORS.gray,
+                        }}
+                      >
+                        Condition / Reason
+                      </p>
+                      <div className="flex flex-col gap-1">
+                        <span className={`px-2 py-0.5 text-[10px] font-bold rounded w-fit ${
+                          book.condition === 'Lost' ? 'bg-red-100 text-red-700' : 'bg-orange-100 text-orange-700'
+                        }`}>
+                          {book.condition}
+                        </span>
+                        {book.remarks && (
+                          <p className="text-[11px] text-gray-500 italic line-clamp-2" title={book.remarks}>
+                            {book.remarks}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 

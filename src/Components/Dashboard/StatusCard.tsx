@@ -11,7 +11,10 @@ const StatusCard = () => {
 
   const { dashboardStats } = useAppSelector((state) => state.dashboard);
   const { data: myBooks } = useAppSelector((state) => state.myBooks);
+  const requests = useAppSelector((state) => state.recentRequests.data);
+
   const totalMyBooks = myBooks?.filter((book) => book.status !== "Returned").length || 0;
+  const pendingCount = requests?.filter((book) => book.status === "PENDING").length || 0;
 
 const cards = [
   {
@@ -23,7 +26,7 @@ const cards = [
   },
   {
     title: "Pending Requests",
-    value: dashboardStats.pendingRequests,
+    value: pendingCount,
     subtitle: "Awaiting approval",
     icon: pendingIcon,
     bg: "bg-gradient-to-tr from-[#FF6702] to-[#B94914]",
@@ -60,7 +63,7 @@ const cards = [
             key={index}
             className={`${item.bg} text-white rounded-xl p-6
              w-full min-h-37.5
-             flex flex-col justify-between`}
+             flex flex-col justify-between hover:shadow-lg transition-all duration-300`}
           >
             <div className="flex justify-between items-start">
               <img

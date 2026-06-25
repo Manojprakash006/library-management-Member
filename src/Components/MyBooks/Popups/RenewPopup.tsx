@@ -94,8 +94,8 @@ export default function RenewPopup({ onClose, onConfirm, book }: Props) {
                   color: COLORS.light_yellow1,
                 }}
               >
-                Renewing will extend your due date by 7 days. You can renew up
-                to 2 times per book. 
+                Renew request will be sent for admin approval.
+                Default renewal period is 7 days .
                 RenewCount : {book.renewCount}/2
               </p>
             </div>
@@ -220,7 +220,7 @@ export default function RenewPopup({ onClose, onConfirm, book }: Props) {
               background: BACKGROUND.bg_blue,
             }}
           >
-            Confirm Renewal
+            Submit Renew Request
           </button>
         </div>
       </div>

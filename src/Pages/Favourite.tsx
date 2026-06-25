@@ -21,7 +21,7 @@ export default function App() {
   }
 }, []);
 
-  const [searchText, setSearchText] = useState("");
+  const [searchText] = useState("");
   
   return (
     <div className=" bg-white p-4  space-y-2  sm:p-6">
@@ -43,6 +43,7 @@ export default function App() {
           onView={() => {}}
           onRequest={() => {}}
           isFavouritePage={true}
+          onViewReviews={() => {}}
           searchText={searchText}
         />
       </div>

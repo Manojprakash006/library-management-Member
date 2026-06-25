@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import { fetchOverdueBooksData } from "../../../features/dashboard/thunks/overDueBooksThunk";
 
 type OverdueBook = {
-  status: ReactNode;
+  status: string;
   _id: string;
   bookId: {
     title: string;

@@ -15,7 +15,6 @@ interface Props {
 const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
 
   const getReadingDuration = (issueDate?: string, returnDate?: string) => {
-    
     if (!issueDate || !returnDate) return "N/A";
 
     const issue = new Date(issueDate);
@@ -25,9 +24,19 @@ const BookDetailsPopup = ({ book, onClose, onBorrow }: Props) => {
 
     if (diffInMs < 0) return "Invalid dates";
 
-    const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+    const minutes = Math.floor(diffInMs / (1000 * 60));
+    const hours = Math.floor(diffInMs / (1000 * 60 * 60));
+    const days = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
 
-    return `${diffInDays} day${diffInDays > 1 ? "s" : ""}`;
+    if (hours < 1) {
+      return `${minutes} minute${minutes !== 1 ? "s" : ""}`;
+    }
+
+    if (days < 1) {
+      return `${hours} hour${hours !== 1 ? "s" : ""}`;
+    }
+
+    return `${days} day${days !== 1 ? "s" : ""}`;
   };
 
   const rating = book.bookId?.rating || 0;

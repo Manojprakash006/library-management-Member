@@ -88,9 +88,9 @@ export default function WriteReviewPopup({
         onSubmit(); 
       } else {
         const errorMessage =
-          resultAction.payload || "Something went wrong";
+          (resultAction.payload as any)?.message || resultAction.payload || "Something went wrong";
 
-        toast.error(errorMessage);
+        toast.error(String(errorMessage));
       }
     } catch (err) {
       console.error(err);

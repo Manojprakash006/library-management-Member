@@ -2,16 +2,23 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-const params = new URLSearchParams(window.location.search);
-const token = params.get("token");
+  const loader = document.getElementById("initial-loader");
 
-if (token) {
-  localStorage.clear();
-  localStorage.setItem("authToken", token);
+  if (loader) {
+    loader.remove();
+  }
+  
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get("token");
 
-  window.history.replaceState({}, document.title, "/");
-}
+  if (token) {
+    localStorage.clear();
 
-createRoot(document.getElementById('root')!).render(
+    localStorage.setItem("authToken", token);
+
+    window.history.replaceState({}, document.title, "/");
+  }
+
+  createRoot(document.getElementById('root')!).render(
     <App />
-)
+  )

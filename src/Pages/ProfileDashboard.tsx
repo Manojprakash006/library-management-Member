@@ -1,13 +1,7 @@
-import booksIcon from "../assets/bookcard.png";
-import pendingIcon from "../assets/clockcard.png";
-import reserveIcon from "../assets/calendorcard.png";
-import overdueIcon from "../assets/notcard.png";
-import fineIcon from "../assets/dollrcard.png";
 import mail from "../assets/mail.png";
 import bookcard from "../assets/bookcard.png";
 import request from "../assets/request.png";
 import clockcard from "../assets/clockcard.png";
-import whitestar from "../assets/whitestar.png";
 import profile2 from "../assets/profile2.png";
 import profile1 from "../assets/profile1.png";
 import member from "../assets/member.png";
@@ -48,7 +42,7 @@ const ProfileDashboard = () => {
 
   const currentYear = new Date().getFullYear();
 
-  const goal = 20;
+  const goal = 50;
   const progressPercentage = (booksRead / goal) * 100;
   const remainingBooks = goal - booksRead;
   const isCompletedGoal = booksRead >= goal;
